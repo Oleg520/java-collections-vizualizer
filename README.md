@@ -45,7 +45,8 @@ Git и POSIX shell (`sh`). Maven Wrapper сам скачает Maven 3.9.11;
 Windows: используйте WSL или Git Bash; для `mvnw.cmd` также нужен `sh` в PATH.
 JDK выбирается через `JAVA_HOME` либо `java` в PATH.
 
-Клонируйте репозиторий и установите зависимости из его корня:
+Репозиторий приватный: для клонирования необходим доступ к нему. Установите
+зависимости из корня проекта:
 
 ```bash
 git clone https://github.com/Oleg520/java-collections-vizualizer.git
@@ -95,7 +96,7 @@ npm --prefix frontend run dev
 ## Проверка
 
 ```bash
-./mvnw verify
+./mvnw -B clean verify
 npm --prefix frontend run build
 npm --prefix frontend test
 npm --prefix frontend run format:check
@@ -104,10 +105,26 @@ python3 -m unittest discover -s scripts/tests -v
 
 Команды выполняются из корня после установки зависимостей.
 `verify` запускает Java-тесты и собирает исполняемый backend JAR.
-Python 3 нужен только для проверок Git-версий и упаковки.
+Python 3.12+ нужен для проверок релизных контрактов и упаковки.
 Автоматические браузерные тесты удалены в #76; визуальная приёмка проводится
 вручную на локальном стенде. Проверки Java, API, Vitest и образа сохранены.
 [Проверки и измерения](docs/TESTING.md) · [CI/CD и выпуск](docs/CI_CD.md).
+
+### Форматирование исходников
+
+Java: придерживайтесь существующего стиля и `.editorconfig`; обязательного
+автоматического форматтера в Maven и CI нет.
+
+Frontend: Verify проверяет Prettier только для изменённых файлов. Чтобы
+локально применить форматирование ко всему frontend, выполните из корня:
+
+```bash
+npm --prefix frontend run format
+```
+
+Проверьте diff перед коммитом; не включайте несвязанные изменения. Для проверки
+без изменения файлов используйте `npm --prefix frontend run format:check`.
+Подробнее: [CONTRIBUTING.md](CONTRIBUTING.md#source-formatting).
 
 ## Отдельный статический hosting
 

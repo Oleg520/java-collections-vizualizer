@@ -5,7 +5,7 @@
 Linux Docker с AppArmor. Chromium и автоматические браузерные тесты не нужны.
 
 ```bash
-./mvnw -B -Djava.format=check clean verify
+./mvnw -B clean verify
 npm --prefix frontend ci
 npm --prefix frontend run format:check
 npm --prefix frontend run build
@@ -38,7 +38,7 @@ python3 scripts/package-image.py --jar "$(sh scripts/backend-jar.sh)" \
 | Trace и представление | `arraylist.test.ts`, `hashmap.test.ts`, graph/layout/identity/transitions, `collectionViews.test.ts`, `history.test.ts`, `DetailValue.test.tsx`: malformed refs, физические связи, результаты только на последнем кадре, 12 trace и границы навигации |
 | Dev split | `splitScenarios.test.ts`: обе подготовки, один UUID и последовательная revision, остановка при смене коллекции и потерянном ответе |
 | RU/EN | Java localization fixtures и Vitest в `src/i18n`: semantic events, ключи/параметры, fallback, сохранение языка, escaping |
-| Релиз | Python fixtures: точные Git-версии, formatter tooling, release gate, manifest и image identity; реальный образ проверяет security/runtime |
+| Релиз | Python fixtures: точные Git-версии, release gate, manifest, image identity и Docker smoke command; реальный образ проверяет security/runtime |
 
 Покрыты 2400 псевдослучайных операций HashMap против Java 21, структурные
 инварианты после каждой операции и все восемь сценариев при capacity 0/16/32/64.

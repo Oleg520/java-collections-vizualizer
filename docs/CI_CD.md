@@ -56,8 +56,9 @@ docker system df
 Проверить [GitHub Runners](https://github.com/Oleg520/java-collections-vizualizer/settings/actions/runners)
 перед запуском; не выключать VM/службу во время job. Checkout очищает workspace,
 Maven выполняет clean verify, npm ci переустанавливает зависимости. Tool cache,
-Maven/npm/IDEA и Docker base/cache могут сохраняться. Холодный IDEA cache требует
-~1.6 GB. Не увеличивать timeout без замеров и разрешения. Smoke использует
+Maven/npm и Docker base/cache могут сохраняться. Java Formatter и IDE не нужны;
+Verify проверяет Prettier для изменённых frontend-файлов (см. [README](../README.md#форматирование-исходников)).
+Не увеличивать timeout без замеров и разрешения. Smoke использует
 уникальные disposable container/network с job ownership label. Cleanup удаляет
 только их, точный SHA-тег JCV и локальные bundles. После аварийной остановки
 проверить остатки по run ID/attempt; не делать глобальный prune.

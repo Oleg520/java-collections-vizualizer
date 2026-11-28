@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run src",
-    "format": "prettier --write src vite.config.ts",
+    "format": "prettier --write src vite.config.ts package.json tsconfig.json",
     "format:check": "bash ../scripts/check-frontend-format.sh"
   },
   "dependencies": {
