@@ -1,0 +1,45 @@
+name: Verify image
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: >-
+      ${{ github.repository == 'Oleg520/java-collections-vizualizer' && github.actor == 'Oleg520' &&
+          github.triggering_actor == 'Oleg520' && github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' &&
+          (github.ref_name == 'main' ||
+           startsWith(github.ref_name, 'feat/') ||
+           startsWith(github.ref_name, 'fix/') ||
+           startsWith(github.ref_name, 'refactor/') ||
+           startsWith(github.ref_name, 'chore/') ||
+           startsWith(github.ref_name, 'docs/') ||
+           startsWith(github.ref_name, 'ci/') ||
+           startsWith(github.ref_name, 'test/')) &&
+          fromJSON('["self-hosted","linux","x64","devport-local"]') || 'ubuntu-24.04' }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verify Java and build exact JAR
+        timeout-minutes: 15
+        run: ./mvnw -B clean verify
+      - name: Verify exact JAR in the bounded Java container
+        timeout-minutes: 8
+        run: python3 scripts/package-image.py --jar "$(sh scripts/backend-jar.sh)" --revision "$GITHUB_SHA" --verify-only
+      - name: Clean job-owned image and bundles
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          rm -rf -- release-bundle image-bundle
+          if [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]] && docker image inspect "jcv-backend:$GITHUB_SHA" >/dev/null 2>&1; then
+            docker image rm "jcv-backend:$GITHUB_SHA"
+          fi

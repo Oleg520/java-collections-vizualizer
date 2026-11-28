@@ -1,4 +1,4 @@
-name: Build release artifacts
+name: Build release
 
 on:
   workflow_dispatch:
@@ -10,14 +10,20 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
-  group: release-build-${{ github.sha }}
+  group: jcv-build-release
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-24.04
+  release:
+    runs-on: >-
+      ${{ github.repository == 'Oleg520/java-collections-vizualizer' && github.actor == 'Oleg520' &&
+          github.triggering_actor == 'Oleg520' && github.event_name == 'workflow_dispatch' &&
+          github.ref == 'refs/heads/main' &&
+          fromJSON('["self-hosted","linux","x64","devport-local"]') ||
+          fromJSON('["self-hosted","jcv-ci-release-blocked"]') }}
     timeout-minutes: 35
     steps:
       - name: Require main dispatch
@@ -43,6 +49,12 @@ jobs:
           version=$(sh scripts/require-frontend-release.sh)
           printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
           printf 'Frontend commit: `%s`\n\nVersion: `%s`\n' "$GITHUB_SHA" "$version" >> "$GITHUB_STEP_SUMMARY"
+      - name: Require exact current main, unique tag and successful owner manual Verify
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: python3 scripts/release_gate.py
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
@@ -58,31 +70,14 @@ jobs:
           python3 -m unittest discover -s scripts/tests -v
           timestamp=$(git show -s --format=%cI "$GITHUB_SHA")
           ./mvnw -B -Dproject.build.outputTimestamp="$timestamp" clean verify
-      - name: Build and test frontend against local backend
+      - name: Build and test frontend
         working-directory: frontend
         env:
           VITE_API_URL: ''
-          E2E_PREVIEW: '1'
         run: |
           npm ci
           npm run build
           npm test
-      # GitHub's ubuntu-24.04 runner already provides the Chromium libraries.
-      # Do not install system packages through apt for every release build.
-      - name: Install Chromium headless shell
-        timeout-minutes: 3
-        working-directory: frontend
-        env:
-          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '15000'
-        run: npx playwright install --only-shell chromium
-      - name: Verify frontend against local backend (desktop/mobile and lifecycle)
-        working-directory: frontend
-        env:
-          VITE_API_URL: ''
-          E2E_PREVIEW: '1'
-        run: |
-          npm run test:e2e
-          npm run test:e2e:lifecycle
       - name: Build release assets
         env:
           VITE_API_URL: ${{ inputs.api_origin }}
@@ -100,6 +95,12 @@ jobs:
         run: |
           python3 scripts/package-image.py --jar release-bundle/backend.jar \
             --revision "$GITHUB_SHA" --manifest release-bundle/release.json
+      - name: Recheck release gate before publishing artifacts
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: python3 scripts/release_gate.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-${{ github.sha }}
@@ -114,3 +115,11 @@ jobs:
           if-no-files-found: error
           retention-days: 90
           compression-level: 0
+      - name: Clean job-owned image and bundles
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          rm -rf -- release-bundle image-bundle
+          if [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]] && docker image inspect "jcv-backend:$GITHUB_SHA" >/dev/null 2>&1; then
+            docker image rm "jcv-backend:$GITHUB_SHA"
+          fi

@@ -24,7 +24,7 @@ def sha256(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def jar_identity(path, revision, manifest=None):
+def jar_identity(path, revision, manifest=None, *, verify_only=False):
     if not re.fullmatch('[a-f0-9]{40}', revision):
         raise ValueError('Exact source SHA required')
     path = Path(path)
@@ -46,7 +46,8 @@ def jar_identity(path, revision, manifest=None):
                 or manifest.get('files', {}).get('backend.jar') != {
                     'size': path.stat().st_size, 'sha256': digest}):
             raise ValueError('JAR/source differs from verified release manifest')
-    elif version != '0.0.0-' + revision + '-SNAPSHOT':
+    elif version != '0.0.0-' + revision + '-SNAPSHOT' and not (
+            verify_only and re.fullmatch(r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', version)):
         # Tagged/release images always require the original bundle binding.
         raise ValueError('Release manifest required for a non-snapshot JAR')
     return version, digest
@@ -77,13 +78,18 @@ def main():
     parser.add_argument('--revision', required=True)
     parser.add_argument('--manifest', type=Path)
     parser.add_argument('--output', type=Path, default=ROOT / 'image-bundle')
+    parser.add_argument('--verify-only', action='store_true', help='Smoke and inspect archive without publishing a bundle')
     args = parser.parse_args()
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     if args.revision != head or os.environ.get('GITHUB_SHA', head) != head:
         parser.error('Source SHA must equal the selected checkout')
     manifest = json.loads(args.manifest.read_text()) if args.manifest else None
-    version, digest = jar_identity(args.jar, head, manifest)
-    if args.output.exists():
+    version, digest = jar_identity(args.jar, head, manifest, verify_only=args.verify_only)
+    if args.verify_only and version != '0.0.0-' + head + '-SNAPSHOT':
+        expected = subprocess.check_output(['sh', 'scripts/git-version.sh'], cwd=ROOT, text=True).strip()
+        if version != expected:
+            parser.error('Tagged verification JAR does not match exact checkout tag')
+    if not args.verify_only and args.output.exists():
         parser.error('Output must not exist')
     image = 'jcv-backend:' + head
     with tempfile.TemporaryDirectory(prefix='jcv-image-context-') as directory:
@@ -98,8 +104,11 @@ def main():
                         '--revision', head, '--version', version, '--jar-sha256', digest],
                        check=True, timeout=180)
         archive = context / 'image.tar'
-        subprocess.run(['docker', 'image', 'save', '-o', str(archive), image], check=True, timeout=120)
+        subprocess.run(['docker', 'image', 'save', '--platform', 'linux/amd64', '-o', str(archive), image], check=True, timeout=120)
         config_digest = archive_identity(archive)
+        if args.verify_only:
+            print(f'Verified image config: {config_digest}')
+            return
         args.output.mkdir()
         target = args.output / 'image.tar.gz'
         with archive.open('rb') as source, target.open('wb') as sink:
