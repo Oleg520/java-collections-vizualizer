@@ -35,10 +35,15 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        if: runner.environment == 'github-hosted'
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
+      - name: Select and validate JDK 21
+        env:
+          JCV_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: bash scripts/ci-java.sh
       - name: Read IntelliJ formatter version
         id: formatter
         run: |

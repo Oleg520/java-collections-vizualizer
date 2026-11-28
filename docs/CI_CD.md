@@ -25,7 +25,11 @@ runtime, image packager, JDK/base image и при квалификации ин�
 `actions.runner.Oleg520-java-collections-vizualizer.devport-jcv.service`
 под пользователем runner. Один экземпляр — одна job. VM и Docker общие с
 Lesson Tracker/infra. Java 21, Node 22, Python 3.12+, Docker Engine с AppArmor,
-Buildx и platform-specific image save. Проверки маршрутизируются на runner
+Buildx и platform-specific image save. На self-hosted используется системный
+Ubuntu OpenJDK 21 (`openjdk-21-jdk-headless`), доступный через `/usr/bin/javac`;
+GitHub-hosted использует Temurin из `actions/setup-java`. Общая проверка
+валидирует java/javac major 21 и явно задаёт `JAVA_HOME`/`PATH` до Maven.
+Проверки маршрутизируются на runner
 только для owner actor и triggering_actor, same-repo PR в main или ручной
 branch, main и feat/, fix/, refactor/, chore/, docs/, ci/, test/.
 Остальные Verify/Verify image используют hosted Ubuntu 24.04; это не автоматический
@@ -40,6 +44,9 @@ socket, личные данные или реальные БД в госте. С
 При подозрении на компрометацию остановить runner и пересоздать доверенный guest.
 
 ```bash
+sudo apt install -y openjdk-21-jdk-headless
+sudo -u runner java -version
+sudo -u runner javac -version
 sudo systemctl status actions.runner.Oleg520-java-collections-vizualizer.devport-jcv.service
 sudo journalctl -u actions.runner.Oleg520-java-collections-vizualizer.devport-jcv.service -n 100 --no-pager
 df -h

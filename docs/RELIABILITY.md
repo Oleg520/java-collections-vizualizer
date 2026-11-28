@@ -135,7 +135,9 @@ reload rather than retry writes or downgrade the protocol. HashMap presentation 
 ## Зависимости CI
 
 Verify использует постоянный repository runner DevPort, JDK 21, Node 22,
-Python 3.12+ и кэши Maven/npm/IntelliJ. Нет установки Chromium или apt на job.
+Python 3.12+ и кэши Maven/npm/IntelliJ. Системный JDK 21 устанавливается
+один раз в VM; job проверяет его версию и явно задаёт JAVA_HOME. Hosted fallback
+использует setup-java. Нет установки Chromium или apt на job.
 Холодный formatter cache требует загрузки pinned архива IntelliJ (~1,6 ГБ).
 Job ограничена 35 минутами, Maven formatter/verify — 15. Сбой сети остаётся
 ошибкой; лимиты не повышаются без измерений и разрешения владельца.
