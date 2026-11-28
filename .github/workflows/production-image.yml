@@ -1,32 +1,22 @@
 name: Verify image
 on:
   workflow_dispatch:
-  # TEMPORARY: the new workflow cannot be manually dispatched before it exists on main.
-  # Remove this qualification-only trigger before merge of #76.
-  pull_request:
-    branches: [main]
 permissions:
   contents: read
 jobs:
   image:
-    if: >-
-      ${{ github.event_name == 'workflow_dispatch' ||
-          (github.event_name == 'pull_request' && github.actor == 'Oleg520' &&
-           github.triggering_actor == 'Oleg520' && github.event.pull_request.head.repo.full_name == github.repository &&
-           github.head_ref == 'ci/76-persistent-hyperv') }}
     runs-on: >-
       ${{ github.repository == 'Oleg520/java-collections-vizualizer' && github.actor == 'Oleg520' &&
           github.triggering_actor == 'Oleg520' &&
-          ((github.event_name == 'workflow_dispatch' && github.ref_type == 'branch') ||
-           (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == 'main' && github.head_ref == 'ci/76-persistent-hyperv')) &&
-          ((github.head_ref || github.ref_name) == 'main' ||
-           startsWith((github.head_ref || github.ref_name), 'feat/') ||
-           startsWith((github.head_ref || github.ref_name), 'fix/') ||
-           startsWith((github.head_ref || github.ref_name), 'refactor/') ||
-           startsWith((github.head_ref || github.ref_name), 'chore/') ||
-           startsWith((github.head_ref || github.ref_name), 'docs/') ||
-           startsWith((github.head_ref || github.ref_name), 'ci/') ||
-           startsWith((github.head_ref || github.ref_name), 'test/')) &&
+          github.event_name == 'workflow_dispatch' && github.ref_type == 'branch' &&
+          (github.ref_name == 'main' ||
+           startsWith(github.ref_name, 'feat/') ||
+           startsWith(github.ref_name, 'fix/') ||
+           startsWith(github.ref_name, 'refactor/') ||
+           startsWith(github.ref_name, 'chore/') ||
+           startsWith(github.ref_name, 'docs/') ||
+           startsWith(github.ref_name, 'ci/') ||
+           startsWith(github.ref_name, 'test/')) &&
           fromJSON('["self-hosted","linux","x64","devport-local"]') || 'ubuntu-24.04' }}
     timeout-minutes: 35
     steps:
