@@ -21,7 +21,9 @@ The release gate requires the exact current main, one unique tag, the latest
 owner manual Verify on that SHA to be successful, and no earlier successful
 release build of that SHA. The job runs Python fixtures, Maven verification,
 TypeScript/Vite and frontend unit tests, then builds for the supplied origin.
-It repeats the gate before uploading these unchanged artifacts:
+Both gate invocations verify the checkout-local version and the current GitHub
+release tag inventory (including annotated tags); missing, moved or ambiguous
+remote tags fail closed. It repeats the gate before uploading these unchanged artifacts:
 
 | File | Contract |
 | --- | --- |

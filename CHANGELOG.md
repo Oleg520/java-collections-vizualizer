@@ -11,3 +11,4 @@
   frontend Prettier checks and document local formatting commands.
 - Use the provisioned JDK 21 on the persistent runner and keep Docker smoke
   resource ownership labels separate from image metadata.
+- Revalidate current remote release tags before building and uploading artifacts.

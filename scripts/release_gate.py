@@ -12,6 +12,7 @@ SHA = re.compile(r'[0-9a-f]{40}')
 VERIFY = 'verify.yml'
 BUILD = 'build-release.yml'
 PAGE_SIZE = 100
+MAX_TAG_PAGES = 10
 
 
 def command(*args):
@@ -26,6 +27,7 @@ class NoRedirect(HTTPRedirectHandler):
 def github_api(endpoint):
     request = Request(f'https://api.github.com/repos/{endpoint}', headers={
         'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
         'Authorization': f'Bearer {os.environ["GH_TOKEN"]}',
     })
     # Use the guest's HTTPS proxy and system TLS trust. Never forward the token.
@@ -35,6 +37,50 @@ def github_api(endpoint):
 
 def current_main(repository):
     return github_api(f'{repository}/commits/main')['sha']
+
+
+def remote_tag_commit(repository, version):
+    # Match the infra consumer: resolve lightweight and annotated tags to commits.
+    ref = github_api(f'{repository}/git/ref/tags/{version}')
+    if ref['ref'] != f'refs/tags/{version}':
+        raise ValueError('Unexpected release tag ref')
+    obj = ref['object']
+    for _ in range(4):
+        if obj['type'] == 'commit':
+            break
+        if obj['type'] != 'tag' or not SHA.fullmatch(obj['sha']):
+            raise ValueError('Unsupported release tag object')
+        obj = github_api(f'{repository}/git/tags/{obj["sha"]}')['object']
+    if obj['type'] != 'commit' or not SHA.fullmatch(obj['sha']):
+        raise ValueError('Invalid release tag target')
+    return obj['sha']
+
+
+def require_remote_tag(repository, sha, version):
+    if remote_tag_commit(repository, version) != sha:
+        raise ValueError('Remote release tag does not point to the selected revision')
+    matching = []
+    seen = set()
+    for page in range(1, MAX_TAG_PAGES + 1):
+        tags = github_api(f'{repository}/tags?per_page={PAGE_SIZE}&page={page}')
+        if not isinstance(tags, list) or len(tags) > PAGE_SIZE:
+            raise ValueError('Incomplete remote tag inventory')
+        for tag in tags:
+            name, commit = tag['name'], tag['commit']['sha']
+            if not isinstance(name, str) or name in seen or not SHA.fullmatch(commit):
+                raise ValueError('Invalid remote tag inventory')
+            seen.add(name)
+            if SEMVER.fullmatch(name) and commit == sha:
+                matching.append(name)
+        if len(tags) < PAGE_SIZE:
+            break
+    else:
+        raise ValueError('Remote tag inventory bound exceeded')
+    if matching != [version]:
+        raise ValueError('Expected exactly one remote release version tag on this revision')
+    # Also reject a selected ref that changes while its inventory is being read.
+    if remote_tag_commit(repository, version) != sha:
+        raise ValueError('Remote release tag changed during validation')
 
 
 def workflow_runs(repository, sha, workflow):
@@ -115,6 +161,9 @@ def validate(repository, ref, sha, version):
     print(f'{VERIFY}: qualified by run {latest["id"]}, attempt {latest["run_attempt"]}')
 
     require_no_successful_build(repository, sha)
+    # Checkout-local tags bind the build, but do not reflect later remote edits.
+    # Both pre-build and pre-upload gates must query GitHub again.
+    require_remote_tag(repository, sha, version)
     if current_main(repository) != sha:
         raise ValueError('Main advanced during release validation')
 

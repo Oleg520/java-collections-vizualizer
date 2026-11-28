@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import sys
 import unittest
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -27,8 +28,10 @@ class ReleaseGateTest(unittest.TestCase):
                  main=SHA, version='1.2.3'):
         with (patch.object(gate, 'current_main', return_value=main),
               patch.object(gate, 'command', return_value=tags),
-              patch.object(gate, 'workflow_runs', side_effect=[verifies, builds])):
+              patch.object(gate, 'workflow_runs', side_effect=[verifies, builds]),
+              patch.object(gate, 'require_remote_tag') as remote):
             gate.validate(REPO, ref, SHA, version)
+            remote.assert_called_once_with(REPO, SHA, version)
 
     def test_exact_main_unique_tag_latest_success_and_no_previous_build(self):
         self.validate([run(1, conclusion='failure'), run(2)])
@@ -60,8 +63,75 @@ class ReleaseGateTest(unittest.TestCase):
         with (patch.object(gate, 'current_main', side_effect=[SHA, 'b' * 40]),
               patch.object(gate, 'command', return_value='1.2.3'),
               patch.object(gate, 'workflow_runs', side_effect=[[run()], []]),
+              patch.object(gate, 'require_remote_tag'),
               self.assertRaises(ValueError)):
             gate.validate(REPO, 'refs/heads/main', SHA, '1.2.3')
+
+    def test_remote_tag_accepts_lightweight_and_annotated_commit(self):
+        ref_path = f'{REPO}/git/ref/tags/1.2.3'
+        list_path = f'{REPO}/tags?per_page=100&page=1'
+        for annotated in (False, True):
+            with self.subTest(annotated=annotated):
+                obj = {'type': 'tag', 'sha': 'c' * 40} if annotated else {'type': 'commit', 'sha': SHA}
+                responses = {
+                    ref_path: {'ref': 'refs/tags/1.2.3', 'object': obj},
+                    list_path: [
+                        {'name': '1.2.3', 'commit': {'sha': SHA}},
+                        {'name': 'nightly', 'commit': {'sha': SHA}},
+                        {'name': '1.2.2', 'commit': {'sha': 'b' * 40}},
+                    ],
+                    f'{REPO}/git/tags/' + 'c' * 40: {'object': {'type': 'commit', 'sha': SHA}},
+                }
+                with patch.object(gate, 'github_api', side_effect=responses.__getitem__) as api:
+                    gate.require_remote_tag(REPO, SHA, '1.2.3')
+                    self.assertEqual(2, sum(call.args == (ref_path,) for call in api.call_args_list))
+
+    def test_remote_tag_rejects_deleted_retargeted_or_ambiguous_ref(self):
+        ref = {'ref': 'refs/tags/1.2.3', 'object': {'type': 'commit', 'sha': SHA}}
+        moved = {'ref': 'refs/tags/1.2.3', 'object': {'type': 'commit', 'sha': 'b' * 40}}
+        tags = [{'name': '1.2.3', 'commit': {'sha': SHA}}]
+        missing = HTTPError('https://api.github.com', 404, 'Not Found', {}, None)
+        cases = [
+            ([missing], HTTPError),
+            ([moved], ValueError),
+            ([ref, []], ValueError),
+            ([ref, tags + [{'name': '1.2.4', 'commit': {'sha': SHA}}]], ValueError),
+            ([ref, tags, moved], ValueError),
+            ([ref, tags + tags], ValueError),
+            ([ref, tags, missing], HTTPError),
+        ]
+        for responses, error in cases:
+            with self.subTest(responses=responses):
+                with patch.object(gate, 'github_api', side_effect=responses):
+                    with self.assertRaises(error):
+                        gate.require_remote_tag(REPO, SHA, '1.2.3')
+
+    def test_remote_inventory_checks_later_pages_and_fails_at_bound(self):
+        ref = {'ref': 'refs/tags/1.2.3', 'object': {'type': 'commit', 'sha': SHA}}
+        page = [{'name': f'other-{i}', 'commit': {'sha': SHA}} for i in range(100)]
+        selected = [{'name': '1.2.3', 'commit': {'sha': SHA}}]
+        with patch.object(gate, 'github_api', side_effect=[ref, page, selected, ref]):
+            gate.require_remote_tag(REPO, SHA, '1.2.3')
+        with patch.object(gate, 'github_api', side_effect=[ref, page, selected + [
+                {'name': '1.2.4', 'commit': {'sha': SHA}}]]):
+            with self.assertRaisesRegex(ValueError, 'exactly one remote'):
+                gate.require_remote_tag(REPO, SHA, '1.2.3')
+        with (patch.object(gate, 'MAX_TAG_PAGES', 1),
+              patch.object(gate, 'github_api', side_effect=[ref, page]),
+              self.assertRaisesRegex(ValueError, 'bound exceeded')):
+            gate.require_remote_tag(REPO, SHA, '1.2.3')
+
+    def test_second_gate_rejects_remote_tag_change_with_unchanged_local_checkout(self):
+        ref = {'ref': 'refs/tags/1.2.3', 'object': {'type': 'commit', 'sha': SHA}}
+        moved = {'ref': 'refs/tags/1.2.3', 'object': {'type': 'commit', 'sha': 'b' * 40}}
+        tags = [{'name': '1.2.3', 'commit': {'sha': SHA}}]
+        with (patch.object(gate, 'current_main', return_value=SHA),
+              patch.object(gate, 'command', return_value='1.2.3'),
+              patch.object(gate, 'workflow_runs', side_effect=[[run()], [], [run()], []]),
+              patch.object(gate, 'github_api', side_effect=[ref, tags, ref, moved])):
+            gate.validate(REPO, 'refs/heads/main', SHA, '1.2.3')
+            with self.assertRaisesRegex(ValueError, 'Remote release tag'):
+                gate.validate(REPO, 'refs/heads/main', SHA, '1.2.3')
 
     def test_run_inventory_rejects_wrong_identity_and_missing_rows(self):
         for rows, total in (([run(head_sha='b' * 40)], 1),

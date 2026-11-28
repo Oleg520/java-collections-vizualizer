@@ -83,5 +83,8 @@ Verify проверяет Prettier для изменённых frontend-файл
 
 Build gate отвергает missing/failed/pending latest manual Verify, чужой actor,
 неверный ref/SHA, неоднозначный тег и предыдущий successful Build release.
-Перед upload gate повторяется. Контракты [versioning](VERSIONING.md),
+При каждом вызове gate проверяет локальную версию и актуальный remote tag
+inventory через GitHub API, включая annotated tags. Удалённый, перемещённый
+или дополнительный релизный тег блокирует выпуск; перед upload gate повторяется.
+Контракты [versioning](VERSIONING.md),
 [artifacts](RELEASE_ARTIFACTS.md) и [image](../docker/README.md) неизменны.
