@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -56,8 +57,15 @@ def main():
     name = 'jcv-image-check-' + uuid.uuid4().hex[:12]
     network = name + '-net'
     created = False
+    labels = []
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        run_id = os.environ.get('GITHUB_RUN_ID', '')
+        attempt = os.environ.get('GITHUB_RUN_ATTEMPT', '')
+        if not re.fullmatch(r'[0-9]+', run_id) or not re.fullmatch(r'[0-9]+', attempt):
+            raise ValueError('Missing CI resource ownership')
+        labels = ['--label', f'dev.collectionsviz.ci-run={run_id}-{attempt}']
     try:
-        docker('network', 'create', network)
+        docker('network', 'create', *labels, network)
         gateway = json.loads(docker('network', 'inspect', network))[0]['IPAM']['Config'][0]['Gateway']
         image = json.loads(docker('image', 'inspect', args.image))[0]
         labels = image['Config']['Labels']
@@ -70,7 +78,7 @@ def main():
                '-XX:ReservedCodeCacheSize=64m -XX:MaxDirectMemorySize=32m '
                '-XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'}
         command = ['run', '-d', '--pull', 'never', '--name', name, '--network', network,
-                   '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777',
+                   *labels, '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777',
                    '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges:true',
                    '--memory', '512m', '--memory-swap', '576m', '--cpus', '1',
                    '--pids-limit', '96', '--ulimit', 'nofile=4096:4096', '-p', '127.0.0.1::8080']

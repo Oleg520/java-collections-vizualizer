@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        id: checkout
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -36,10 +37,5 @@ jobs:
         timeout-minutes: 8
         run: python3 scripts/package-image.py --jar "$(sh scripts/backend-jar.sh)" --revision "$GITHUB_SHA" --verify-only
       - name: Clean job-owned image and bundles
-        if: ${{ always() }}
-        shell: bash
-        run: |
-          rm -rf -- release-bundle image-bundle
-          if [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]] && docker image inspect "jcv-backend:$GITHUB_SHA" >/dev/null 2>&1; then
-            docker image rm "jcv-backend:$GITHUB_SHA"
-          fi
+        if: ${{ always() && steps.checkout.outcome == 'success' }}
+        run: bash scripts/cleanup-ci-image.sh
