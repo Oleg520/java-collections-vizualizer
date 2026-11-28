@@ -111,8 +111,8 @@ GC, число сессий или CPU. Изменение квот должно
 
 - Алгоритмы: сравнение с JDK, структурные инварианты и пограничные сценарии.
 - API: wire-контракт, сессии/revision, ошибки, квоты и compact encoding.
-- Frontend: Vitest, Playwright desktop/mobile, восстановление, offline playback,
-  accessibility и reduced motion.
+- Frontend: Vitest transport/session/trace/layout/presentation/i18n, ручная
+  desktop/mobile приёмка, playback, accessibility и reduced motion.
 - Сборка: точная версия Git, упаковка и неизменность артефактов.
 
 Команды: [TESTING.md](TESTING.md), [VERSIONING.md](VERSIONING.md),
@@ -134,24 +134,28 @@ reload rather than retry writes or downgrade the protocol. HashMap presentation 
 
 ## Зависимости CI
 
-PR проверяет JAR и отдельно собранный frontend на Ubuntu 24.04 без установки
-системных пакетов. Headless Chromium использует библиотеки runner; совместимость
-проверяется настоящими desktop/mobile E2E, включая recovery и строгий lifecycle.
-Обновление Playwright или образа runner может потребовать пересмотра библиотек.
-Сетевыми зависимостями остаются GitHub Actions/cache, Maven/npm repositories,
-Playwright CDN и JetBrains при отсутствии кэша форматтера. Установка браузера
-ограничена тремя минутами, Java-проверки — 15, job — 25; сбой сети остаётся ошибкой,
-а не поводом пропустить тесты. Подробности: [проверки CI](TESTING.md#ci-для-pull-request).
+Verify использует постоянный repository runner DevPort, JDK 21, Node 22,
+Python 3.12+ и кэши Maven/npm. Системный JDK 21 устанавливается
+один раз в VM; job проверяет его версию и явно задаёт JAVA_HOME. Hosted fallback
+использует setup-java. Нет установки Chromium или apt на job.
+Java Formatter удалён; Verify сохраняет проверку Prettier для изменённых frontend-файлов.
+Job ограничена 35 минутами, Maven verify — 15. Сбой сети остаётся
+ошибкой; лимиты не повышаются без измерений и разрешения владельца.
+Docker/AppArmor проверяются отдельным Verify image. Граница доверия и маршруты:
+[CI/CD](CI_CD.md).
 
 ## Локаль и состояние (#9)
 
-RU/EN переключается только в представлении. Целевые проверки подтверждают
+RU/EN переключается только в представлении. Историческая браузерная квалификация
+подтверждала
 отсутствие API-запросов при переключении и сохранение истории (включая выбранную
 старую операцию), формы, selection, zoom, настроек диаграммы, конструктора,
 свёрнутого плеера, вкладки инспектора и активного playback-таймера. Запоздалый ответ
 команды принимается один раз с прежней revision-семантикой; открытая ошибка и
 cooldown переводятся без повторного запроса.
 
+После #76 сохранены unit/contract проверки каталогов и ошибок; сохранение
+mounted UI state при переключении проверяется вручную (см. [TESTING](TESTING.md)).
 Каталоги проверяются на совпадение ключей/параметров. Отсутствующий статический
 перевод имеет безопасный текст выбранного языка; неизвестное событие или причина
 ошибки — нейтральное локализованное пояснение с сохранением технических данных.

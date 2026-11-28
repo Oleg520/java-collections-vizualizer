@@ -1,24 +1,29 @@
 # Verified release artifacts
 
-The public repository owns application source, local development, tests and
+The private application repository owns application source, local development, tests and
 credential-free builds. Delivery, environment policy, credentials and recovery
 belong to the operator. No private checkout or production access is needed to
 develop, build or test this project.
 
 ## Build once
 
-After review, successful PR CI and merge, publish one unique plain X.Y.Z tag on
-the intended main SHA. Do not move tags or rebuild an existing deployed SHA
+After review, successful PR CI and merge, run manual Verify on the exact current
+main SHA as the owner. Only after success publish one unique plain X.Y.Z tag on
+that SHA. Do not move tags or rebuild an existing deployed SHA
 under another version. See [version rules](VERSIONING.md).
 
-Run **Build release artifacts** manually on main. Supply the public HTTPS
+Run **Build release** manually on main. Supply the public HTTPS
 API origin to compile into the static frontend; it is browser-visible build
 configuration, never a credential. The tag must be on that exact dispatch SHA.
 This workflow does not deploy, create a Release or use production secrets.
 
-The same job runs version fixtures, Maven verification, TypeScript/Vite,
-frontend unit tests and both Playwright suites against a local backend.
-It then builds frontend assets for the supplied origin and packages:
+The release gate requires the exact current main, one unique tag, the latest
+owner manual Verify on that SHA to be successful, and no earlier successful
+release build of that SHA. The job runs Python fixtures, Maven verification,
+TypeScript/Vite and frontend unit tests, then builds for the supplied origin.
+Both gate invocations verify the checkout-local version and the current GitHub
+release tag inventory (including annotated tags); missing, moved or ambiguous
+remote tags fail closed. It repeats the gate before uploading these unchanged artifacts:
 
 | File | Contract |
 | --- | --- |
@@ -64,7 +69,7 @@ this repository.
 
 The frontend is static output from Vite; it needs no Node.js process in production.
 For a site at `https://visualizer.devport.ru`, supply that exact value as
-`api_origin` when dispatching **Build release artifacts**. The existing
+`api_origin` when dispatching **Build release**. The existing
 `VITE_API_URL` setting is compiled into JavaScript; requests then use
 `https://visualizer.devport.ru/api/v1/...`. Do not include `/api` or a trailing slash.
 The manifest records this origin so delivery can reject a bundle for another target.

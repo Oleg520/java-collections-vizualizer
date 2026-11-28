@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Trace } from "../api/types/index";
+import { appendTrace, clampTraceCursor, nextHistoryIndex } from "./history";
 
 export type PlaybackNavigation = "seek" | "step" | "play";
 
@@ -22,7 +23,7 @@ export function useTracePlayback() {
     }
     const timer = setTimeout(() => {
       setNavigation("play");
-      setCursor((n) => Math.min(n + 1, trace.steps.length - 1));
+      setCursor((n) => clampTraceCursor(n + 1, trace));
     }, 1000 / speed);
     return () => clearTimeout(timer);
   }, [playing, trace, cursor, speed]);
@@ -39,15 +40,15 @@ export function useTracePlayback() {
   };
   const accept = (next: Trace) => {
     setNavigation("seek");
-    setHistory((prev) => [...prev.slice(-11), next]);
-    setHistoryIndex(Math.min(history.length, 11));
+    setHistory((prev) => appendTrace(prev, next));
+    setHistoryIndex(nextHistoryIndex(history.length));
     setCursor(0);
     setPlaying(true);
   };
   const navigate = (index: number, reason: PlaybackNavigation = "seek") => {
     setNavigation(reason);
     setPlaying(false);
-    setCursor(Math.max(0, Math.min(index, (trace?.steps.length ?? 1) - 1)));
+    setCursor(clampTraceCursor(index, trace));
   };
   const togglePlay = () => {
     if (!trace) return;

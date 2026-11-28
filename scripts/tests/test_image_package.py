@@ -47,6 +47,18 @@ class ImagePackageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 package.jar_identity(path, 'b' * 40)
 
+    def test_tagged_jar_is_allowed_only_for_unpublished_verification(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.jar(Path(directory), '1.2.3')
+            with self.assertRaises(ValueError):
+                package.jar_identity(path, SHA)
+            self.assertEqual(('1.2.3', package.sha256(path)),
+                             package.jar_identity(path, SHA, verify_only=True))
+            for version in ('01.2.3', '0.0.0-' + 'b' * 40 + '-SNAPSHOT'):
+                path = self.jar(Path(directory), version)
+                with self.assertRaises(ValueError):
+                    package.jar_identity(path, SHA, verify_only=True)
+
     def test_config_identity_comes_from_saved_bytes_not_store_specific_image_id(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'image.tar'

@@ -3,8 +3,10 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
+import sys
 import time
 import uuid
 import urllib.request
@@ -12,7 +14,12 @@ import urllib.error
 
 
 def docker(*args):
-    return subprocess.check_output(['docker', *args], text=True, stderr=subprocess.PIPE, timeout=90).strip()
+    try:
+        return subprocess.check_output(['docker', *args], text=True, stderr=subprocess.PIPE, timeout=90).strip()
+    except subprocess.CalledProcessError as error:
+        if error.stderr:
+            print(error.stderr.rstrip(), file=sys.stderr, flush=True)
+        raise
 
 
 def local_daemon():
@@ -56,21 +63,28 @@ def main():
     name = 'jcv-image-check-' + uuid.uuid4().hex[:12]
     network = name + '-net'
     created = False
+    ownership_labels = []
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        run_id = os.environ.get('GITHUB_RUN_ID', '')
+        attempt = os.environ.get('GITHUB_RUN_ATTEMPT', '')
+        if not re.fullmatch(r'[0-9]+', run_id) or not re.fullmatch(r'[0-9]+', attempt):
+            raise ValueError('Missing CI resource ownership')
+        ownership_labels = ['--label', f'dev.collectionsviz.ci-run={run_id}-{attempt}']
     try:
-        docker('network', 'create', network)
+        docker('network', 'create', *ownership_labels, network)
         gateway = json.loads(docker('network', 'inspect', network))[0]['IPAM']['Config'][0]['Gateway']
         image = json.loads(docker('image', 'inspect', args.image))[0]
-        labels = image['Config']['Labels']
-        assert labels['org.opencontainers.image.revision'] == args.revision
-        assert labels['org.opencontainers.image.version'] == args.version
-        assert labels['dev.collectionsviz.jar.sha256'] == args.jar_sha256
+        image_labels = image['Config']['Labels']
+        assert image_labels['org.opencontainers.image.revision'] == args.revision
+        assert image_labels['org.opencontainers.image.version'] == args.version
+        assert image_labels['dev.collectionsviz.jar.sha256'] == args.jar_sha256
         env = {'TRUSTED_PROXIES': gateway, 'SESSION_CREATE_RATE_LIMIT': '1',
                'WORK_RATE_LIMIT': '60', 'MAX_SESSIONS': '8',
                'JAVA_TOOL_OPTIONS': '-Xms64m -Xmx256m -Xss512k -XX:MaxMetaspaceSize=128m '
                '-XX:ReservedCodeCacheSize=64m -XX:MaxDirectMemorySize=32m '
                '-XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError'}
         command = ['run', '-d', '--pull', 'never', '--name', name, '--network', network,
-                   '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777',
+                   *ownership_labels, '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777',
                    '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges:true',
                    '--memory', '512m', '--memory-swap', '576m', '--cpus', '1',
                    '--pids-limit', '96', '--ulimit', 'nofile=4096:4096', '-p', '127.0.0.1::8080']
