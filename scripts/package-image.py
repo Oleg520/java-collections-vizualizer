@@ -85,10 +85,12 @@ def main():
         parser.error('Source SHA must equal the selected checkout')
     manifest = json.loads(args.manifest.read_text()) if args.manifest else None
     version, digest = jar_identity(args.jar, head, manifest, verify_only=args.verify_only)
-    if args.verify_only and version != '0.0.0-' + head + '-SNAPSHOT':
+    if args.verify_only:
         expected = subprocess.check_output(['sh', 'scripts/git-version.sh'], cwd=ROOT, text=True).strip()
+        if expected == 'dev':
+            expected = '0.0.0-' + head + '-SNAPSHOT'
         if version != expected:
-            parser.error('Tagged verification JAR does not match exact checkout tag')
+            parser.error('Verification JAR does not match exact checkout version')
     if not args.verify_only and args.output.exists():
         parser.error('Output must not exist')
     image = 'jcv-backend:' + head
