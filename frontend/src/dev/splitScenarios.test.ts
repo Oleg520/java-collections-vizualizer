@@ -54,7 +54,9 @@ function fixture() {
     );
   const command = vi
     .spyOn(api, "command")
-    .mockImplementation(async (session, operation) => reply(session, operation));
+    .mockImplementation(async (session, operation) =>
+      reply(session, operation),
+    );
   return { connection, transport, scenario, command };
 }
 
@@ -77,8 +79,10 @@ describe("local split preparation", () => {
     expect(command).toHaveBeenCalledTimes(50);
     expect(command.mock.calls[0][1].type).toBe("CLEAR");
     const puts = command.mock.calls.slice(1).map(([, operation]) => operation);
-    expect(puts.filter((op) => op.key?.hashCodeOverride === 1)).toHaveLength(low);
-    expect(puts.filter((op) => op.key?.hashCodeOverride === 65)).toHaveLength(7);
+    const lowKeys = puts.filter((op) => op.key?.hashCodeOverride === 1);
+    const highKeys = puts.filter((op) => op.key?.hashCodeOverride === 65);
+    expect(lowKeys).toHaveLength(low);
+    expect(highKeys).toHaveLength(7);
     expect(command.mock.calls.map(([session]) => session.revision)).toEqual(
       Array.from({ length: 50 }, (_, index) => index + 1),
     );
