@@ -66,9 +66,11 @@ workaround qoomon — Maven importer VM option `-Dversioning.disable=true`.
 
 ## Релизные сборки и previews
 
-[Build release artifacts](RELEASE_ARTIFACTS.md) — ручная сборка из `main` без
-production-секретов. Workflow требует единственный точный тег на dispatch SHA,
-выполняет проверки приложения и публикует backend/frontend с manifest.
+[Build release](RELEASE_ARTIFACTS.md) — ручная сборка из `main` без
+production-секретов. Workflow требует exact current main, последний успешный owner manual Verify
+на том же SHA, единственный точный тег и отсутствие прежней успешной сборки
+этого SHA; выполняет проверки и публикует backend/frontend с manifest.
+Пошаговая процедура: [CI/CD](CI_CD.md).
 API origin — публичный параметр сборки. Формат bundle и правила проверки
 потребителем описаны в [контракте артефактов](RELEASE_ARTIFACTS.md).
 

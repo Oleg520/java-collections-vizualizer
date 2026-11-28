@@ -116,9 +116,11 @@ does not simplify complex expressions; structural changes need a separate task.
 See the [JetBrains CLI formatter documentation](https://www.jetbrains.com/help/idea/command-line-formatter.html)
 and [Spotless IDEA adapter limitations](https://github.com/diffplug/spotless/tree/main/plugin-maven#intellij-idea).
 
-Frontend retains its existing `npm --prefix frontend run format` command using
-Prettier. It currently has no `format:check` script or CI formatting check; adding
-one and reviewing its baseline belongs in a separate frontend formatting task.
+Frontend uses Prettier. Run `npm --prefix frontend run format:check` to check
+changed tracked frontend sources against the branch base (or set `PR_BASE_SHA`
+to the intended base). Fix only affected files with Prettier; avoid mass
+reformatting the historical baseline. The existing `format` command formats all
+frontend sources when explicitly desired. See [CI/CD](docs/CI_CD.md).
 
 ## Preserve existing history
 

@@ -14,11 +14,12 @@ Use a local Linux Docker daemon and build/test Java first with JDK 21:
 ```bash
 ./mvnw clean verify
 python3 scripts/package-image.py --jar "$(sh scripts/backend-jar.sh)" \
-  --revision "$(git rev-parse HEAD)"
+  --revision "$(git rev-parse HEAD)" --verify-only
 ```
 
-An untagged build must contain that SHA in its snapshot version. For a tagged
-release, provide `--manifest release-bundle/release.json` and the already-packaged
+An untagged build must contain that SHA in its snapshot version. The separate
+manual Verify image accepts the exact tagged or untagged JAR with --verify-only,
+without publishing a bundle. For a tagged release, provide `--manifest release-bundle/release.json` and the already-packaged
 `release-bundle/backend.jar`; the original manifest must match bytes/source/version.
 Output must not already exist. A temporary Docker context contains only Dockerfile
 and JAR. There is no independent second Java build. No tag or Release is created.
@@ -57,8 +58,8 @@ privileged activation. Reject PR/fork/local/failed/rerun/ambiguous artifacts.
 Checksums included by a producer do not authenticate that producer on their own.
 Do not replace the strict old bundle validator with one accepting arbitrary files.
 
-PR CI packages an untagged snapshot solely for checks. It is not an eligible
-release artifact. Keep original current/previous bundles, images and metadata
+Verify image exercises the same platform-specific Docker save and config identity
+without publishing a release artifact; routine PR Verify does not build images. Keep original current/previous bundles, images and metadata
 beyond Actions' 90-day retention; never rebuild on the target or deploy `latest`.
 Future image rebuilds/base updates are separately reviewed immutable artifacts.
 

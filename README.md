@@ -98,23 +98,16 @@ npm --prefix frontend run dev
 ./mvnw verify
 npm --prefix frontend run build
 npm --prefix frontend test
+npm --prefix frontend run format:check
 python3 -m unittest discover -s scripts/tests -v
 ```
 
 Команды выполняются из корня после установки зависимостей.
 `verify` запускает Java-тесты и собирает исполняемый backend JAR.
 Python 3 нужен только для проверок Git-версий и упаковки.
-Для E2E установите Chromium:
-
-```bash
-npm --prefix frontend exec -- playwright install --only-shell chromium
-npm --prefix frontend run test:e2e
-npm --prefix frontend run test:e2e:lifecycle
-```
-
-Playwright запускает собранный JAR и Vite сам; после изменений Java сначала
-повторите `./mvnw clean verify`. Перед lifecycle-прогоном освободите порты
-8080/5173. [Полная проверка, E2E и измерение ресурсов](docs/TESTING.md).
+Автоматические браузерные тесты удалены в #76; визуальная приёмка проводится
+вручную на локальном стенде. Проверки Java, API, Vitest и образа сохранены.
+[Проверки и измерения](docs/TESTING.md) · [CI/CD и выпуск](docs/CI_CD.md).
 
 ## Отдельный статический hosting
 
@@ -136,6 +129,7 @@ ArrayList: до 128 элементов, 256 выделенных ячеек, з�
 - [Архитектура, сценарии и тонкости OpenJDK](docs/ARCHITECTURE.md)
 - [Контракт API](docs/API.md) и [OpenAPI](docs/openapi.yml)
 - [Ограничения API и доверие proxy](docs/API_SECURITY.md)
+- [CI/CD](docs/CI_CD.md) и [CHANGELOG](CHANGELOG.md)
 - [Проверки](docs/TESTING.md) и [результаты измерений](docs/verification/README.md)
 - [Надёжность](docs/RELIABILITY.md) и [направление развития архитектуры](docs/ARCHITECTURE_VISION.md)
 - [Версионирование](docs/VERSIONING.md) и [контракт артефактов](docs/RELEASE_ARTIFACTS.md)
