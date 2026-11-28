@@ -1,0 +1,86 @@
+name: Verify
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**/*.md'
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: >-
+      ${{ github.repository == 'Oleg520/java-collections-vizualizer' && github.actor == 'Oleg520' &&
+          github.triggering_actor == 'Oleg520' &&
+          ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == 'main') ||
+           (github.event_name == 'workflow_dispatch' && github.ref_type == 'branch')) &&
+          ((github.head_ref || github.ref_name) == 'main' ||
+           startsWith((github.head_ref || github.ref_name), 'feat/') ||
+           startsWith((github.head_ref || github.ref_name), 'fix/') ||
+           startsWith((github.head_ref || github.ref_name), 'refactor/') ||
+           startsWith((github.head_ref || github.ref_name), 'chore/') ||
+           startsWith((github.head_ref || github.ref_name), 'docs/') ||
+           startsWith((github.head_ref || github.ref_name), 'ci/') ||
+           startsWith((github.head_ref || github.ref_name), 'test/')) &&
+          fromJSON('["self-hosted","linux","x64","devport-local"]') || 'ubuntu-24.04' }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Read IntelliJ formatter version
+        id: formatter
+        run: |
+          python3 - <<'PY'
+          import os, runpy
+          formatter = runpy.run_path('scripts/java-format.py')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f"version={formatter['VERSION']}-{formatter['BUILD']}\n")
+          PY
+      - name: Cache IntelliJ Java formatter
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4
+        with:
+          path: ~/.cache/jcv-java-formatter
+          # Script-only edits must not invalidate the ~1.6 GB IDE installation.
+          key: java-formatter-${{ runner.os }}-${{ runner.arch }}-${{ steps.formatter.outputs.version }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Check version, formatter tooling and release contracts
+        timeout-minutes: 2
+        run: python3 -m unittest discover -s scripts/tests -v
+      - name: Verify Java formatting, algorithms, API and backend JAR
+        timeout-minutes: 15
+        run: ./mvnw -B -Djava.format=check clean verify
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+      - name: Check changed frontend formatting
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: npm --prefix frontend run format:check
+      - name: Build, typecheck and test frontend
+        timeout-minutes: 5
+        run: npm run build && npm test
+        working-directory: frontend
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
+        with:
+          name: test-reports
+          retention-days: 7
+          path: |
+            core/target/surefire-reports
+            backend/target/surefire-reports
