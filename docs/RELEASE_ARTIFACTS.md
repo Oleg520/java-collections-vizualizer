@@ -10,13 +10,14 @@ develop, build or test this project.
 After review, successful PR CI and owner-approved merge, select a reviewed
 commit in main history with the tag-capable workflow. Create the approved
 plain `X.Y.Z` tag and keep it fixed to that commit. Dispatch **Build release**
-on the full `refs/tags/X.Y.Z` ref and supply the public HTTPS `api_origin`.
+on the full `refs/tags/X.Y.Z` ref. The release job fixes the public HTTPS
+origin to `https://visualizer.devport.ru`; no manual input is needed.
 The build checks the exact event SHA against the named remote tag and main
 ancestry. Other tags on the same commit and earlier successful builds are
 allowed. [Version rules](VERSIONING.md) · [Release procedure](CI_CD.md#выпуск)
 
 The job runs Python fixtures, Maven clean verify, TypeScript/Vite and frontend
-unit tests, builds assets for the supplied origin and smokes the image made
+unit tests, builds assets for the configured origin and smokes the image made
 from the tested JAR. It rechecks the remote tag before publishing both
 artifacts.
 
@@ -66,12 +67,12 @@ this repository.
 ## Static hosting and same-origin API
 
 The frontend is static output from Vite; it needs no Node.js process in production.
-For a site at `https://visualizer.devport.ru`, supply that exact value as
-`api_origin` when dispatching **Build release**. The existing
-`VITE_API_URL` setting is compiled into JavaScript; requests then use
+**Build release** sets `VITE_API_URL` to `https://visualizer.devport.ru`
+at job scope. The existing setting is compiled into JavaScript; requests then use
 `https://visualizer.devport.ru/api/v1/...`. Do not include `/api` or a trailing slash.
 The manifest records this origin so delivery can reject a bundle for another target.
 Changing a server environment variable cannot rewrite an already built frontend.
+Older tags retain their original workflow inputs, including `api_origin` where required.
 
 The operator serves `dist`, routes `/api` and `/api/*` to Java **without stripping
 the path**, and returns `index.html` for SPA navigation. Keep API, `/release.json`,
