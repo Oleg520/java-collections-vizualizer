@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.10 — 29.11.2026
+
 - Standardize application CI on the persistent DevPort runner, separate container
   verification from routine Verify, and build releases manually from an exact
   tag in main history.
