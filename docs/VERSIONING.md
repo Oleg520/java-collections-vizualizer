@@ -2,9 +2,9 @@
 
 ## Правило версии
 
-Единственный источник релизной версии — **один тег `X.Y.Z` на собираемом коммите**.
+Build release получает версию из выбранного полного ref **`refs/tags/X.Y.Z`** и собирает коммит этого тега.
 Числовые части не имеют ведущих нулей. Lightweight и annotated tags поддерживаются.
-Тег на предке не делает текущий коммит релизом. Например:
+Для локальных сборок и branch Verify без выбранного тега действуют следующие правила:
 
 | Git на HEAD | Maven / `/api/v1/health` | JAR | Интерфейс |
 |---|---|---|---|
@@ -13,12 +13,15 @@
 | Без релизного тега | `0.0.0-<полный SHA>-SNAPSHOT` | `backend-0.0.0-<полный SHA>-SNAPSHOT.jar` | `dev` |
 
 Теги другой формы, включая исторический `v0.1.0`, не являются релизными для новой
-схемы. Исторические тег и GitHub Release остаются без изменений. Два подходящих
-релизных тега на одном коммите — ошибка сборки. Явно запрошенный в GitHub Actions
-тег обязан быть единственным подходящим тегом на HEAD; неверный CI SHA также отклоняется.
+схемы. Исторические тег и GitHub Release остаются без изменений. При нескольких подходящих тегах на HEAD сборка без явного выбора завершается
+ошибкой неоднозначности. Указанный тег проверяется отдельно и должен указывать на
+HEAD. Другие теги на этом SHA не влияют на релизную версию. Неверный CI SHA
+отклоняется.
 
 [qoomon Maven Git Versioning Extension](https://github.com/qoomon/maven-git-versioning-extension/tree/v9.12.3)
 меняет версии Maven reactor, parent и зависимости между модулями в памяти.
+В Build release параметр `-Dgit.tag="$GITHUB_REF"` задаёт расширению ровно
+выбранный тег. Без параметра действует конфигурация Maven ниже.
 В `.mvn/maven-git-versioning-extension.xml` включён `considerTagsOnBranches`:
 проверяются теги текущего коммита, даже если checkout остаётся на ветке.
 `git describe` и предыдущий релиз не используются. Константа `0.0.0-SNAPSHOT`
@@ -56,8 +59,18 @@ java -jar "$(sh scripts/backend-jar.sh)"
 `scripts/backend-jar.sh` требует ровно один `backend-*.jar` и отклоняет отсутствующие,
 несколько устаревших JAR или симлинки. `.jar.original` не выбирается.
 
-Actions checkout получает полную историю и теги; release workflow собирает
-неизменяемый dispatch SHA. Backend запускается как Java 21 JAR, frontend
+Для локальной проверки явно выбранного тега передайте полный ref обоим
+инструментам. Например, для тега, уже указывающего на HEAD:
+
+```bash
+export GITHUB_REF="refs/tags/$VERSION"
+./mvnw -B -Dgit.tag="$GITHUB_REF" clean verify
+npm --prefix frontend run build
+unset GITHUB_REF
+```
+
+Actions checkout получает полную историю и теги. Build release собирает
+точный event SHA. Backend запускается как Java 21 JAR, frontend
 публикуется отдельно как статические файлы.
 
 Если IDE не может импортировать multi-module проект с расширением, официальный
@@ -66,11 +79,10 @@ workaround qoomon — Maven importer VM option `-Dversioning.disable=true`.
 
 ## Релизные сборки и previews
 
-[Build release](RELEASE_ARTIFACTS.md) — ручная сборка из `main` без
-production-секретов. Workflow требует exact current main, последний успешный owner manual Verify
-на том же SHA, единственный точный тег и отсутствие прежней успешной сборки
-этого SHA; выполняет проверки и публикует backend/frontend с manifest.
-Пошаговая процедура: [CI/CD](CI_CD.md).
+[Build release](RELEASE_ARTIFACTS.md) выполняется вручную по тегу без
+production-секретов. Он сверяет выбранный тег с event SHA и историей main,
+выполняет тесты и повторно проверяет тег перед публикацией.
+Пошаговая процедура — в [CI/CD](CI_CD.md).
 API origin — публичный параметр сборки. Формат bundle и правила проверки
 потребителем описаны в [контракте артефактов](RELEASE_ARTIFACTS.md).
 
@@ -78,14 +90,15 @@ API origin — публичный параметр сборки. Формат bu
 совместимость с предыдущим frontend и уже открытыми вкладками; равенство строк
 версий само по себе не доказывает совместимость API. Перезапуск теряет сессии
 в памяти. Ставьте тег до сборки релизных байтов и сохраняйте проверенный bundle:
-пересборка того же SHA с другим набором тегов меняет версию и содержимое JAR.
+сборки разных тегов на одном SHA получают свои версии. Результаты повторных
+сборок привязаны к собственным run/attempt.
 Не перемещайте опубликованные теги и не заменяйте существующие артефакты.
 
 Git-based frontend previews используют `scripts/fetch-version-tags.sh` перед
 сборкой: скрипт получает annotated/lightweight tags даже в shallow checkout
 и проверяет `CF_PAGES_COMMIT_SHA == HEAD`. Ошибка fetch останавливает сборку;
 без точного релизного тега интерфейс показывает `dev`.
-Настройки сборки preview — в [RELEASE_ARTIFACTS.md](RELEASE_ARTIFACTS.md#static-hosting-and-previews).
+Настройки статической сборки — в [RELEASE_ARTIFACTS.md](RELEASE_ARTIFACTS.md#static-hosting-and-same-origin-api).
 
 Тесты тегов выполняются во временных репозиториях без публикации тегов.
 PR и push не запускают release workflow или production delivery.

@@ -3,12 +3,15 @@
 ## Unreleased
 
 - Standardize application CI on the persistent DevPort runner, separate container
-  verification from routine Verify, and gate immutable release artifacts on a
-  successful owner Verify of the exact current main revision.
+  verification from routine Verify, and build releases manually from an exact
+  tag in main history.
 - Replace automated browser checks with retained Java/API/Vitest regressions,
   focused local playback and split tests, and documented manual UI acceptance.
 - Remove IntelliJ-based Java formatting from Maven and CI; retain changed-file
   frontend Prettier checks and document local formatting commands.
 - Use the provisioned JDK 21 on the persistent runner and keep Docker smoke
   resource ownership labels separate from image metadata.
-- Revalidate current remote release tags before building and uploading artifacts.
+- Recheck the selected remote tag before building and uploading artifacts.
+  Allow repeat builds and multiple versions on one commit. The selected tag
+  drives Maven, JAR, frontend and image metadata, and both artifact names include
+  the run attempt ([#83](https://github.com/Oleg520/java-collections-vizualizer/issues/83)).
