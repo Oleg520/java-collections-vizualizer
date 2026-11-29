@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Remove the manual API origin input from Build release; use the configured
+  production origin while preserving artifact validation ([#86](https://github.com/Oleg520/java-collections-vizualizer/issues/86)).
+
 ## 0.3.10 — 29.11.2026
 
 - Standardize application CI on the persistent DevPort runner, separate container

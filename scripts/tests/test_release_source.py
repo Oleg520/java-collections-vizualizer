@@ -118,6 +118,18 @@ class ReleaseWorkflowTest(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertEqual(1, self.guard(**{key: value}).returncode)
 
+    def test_release_origin_is_fixed_with_empty_test_override(self):
+        self.assertIn('on:\n  workflow_dispatch:\n\npermissions:', WORKFLOW)
+        self.assertNotIn('inputs.api_origin', WORKFLOW)
+        self.assertIn('    env:\n      VITE_API_URL: https://visualizer.devport.ru\n    steps:', WORKFLOW)
+        self.assertEqual(2, WORKFLOW.count('VITE_API_URL:'))
+        self.assertIn("      - name: Build and test frontend\n        working-directory: frontend\n"
+                      "        env:\n          VITE_API_URL: ''\n", WORKFLOW)
+        self.assertIn("['origin'](os.environ['VITE_API_URL'])", WORKFLOW)
+        self.assertIn('      - name: Build release assets\n        run: |\n', WORKFLOW)
+        self.assertIn('      - name: Package verified release\n'
+                      '        run: python3 scripts/package-release.py\n', WORKFLOW)
+
     def test_workflow_binds_version_and_rechecks_before_attempt_specific_uploads(self):
         self.assertIn('run-name: Build release ${{ github.ref }}\n', WORKFLOW)
         self.assertIn('ref: ${{ github.sha }}', WORKFLOW)

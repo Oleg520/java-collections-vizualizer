@@ -3,11 +3,6 @@ run-name: Build release ${{ github.ref }}
 
 on:
   workflow_dispatch:
-    inputs:
-      api_origin:
-        description: Public HTTPS origin compiled into this release (same as the site for /api; no trailing slash)
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -24,6 +19,8 @@ jobs:
           fromJSON('["self-hosted","linux","x64","devport-local"]') ||
           fromJSON('["self-hosted","jcv-ci-release-blocked"]') }}
     timeout-minutes: 35
+    env:
+      VITE_API_URL: https://visualizer.devport.ru
     steps:
       # GitHub expressions compare strings case-insensitively.
       - name: Require an owner dispatch on an exact release tag before checkout
@@ -44,9 +41,7 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           fetch-depth: 0
-      - name: Validate generic build input
-        env:
-          VITE_API_URL: ${{ inputs.api_origin }}
+      - name: Validate release API origin
         run: |
           python3 - <<'PYORIGIN'
           import os, runpy
@@ -83,16 +78,12 @@ jobs:
           npm run build
           npm test
       - name: Build release assets
-        env:
-          VITE_API_URL: ${{ inputs.api_origin }}
         run: |
           npm --prefix frontend run build
           test -f frontend/dist/index.html
           test ! -e frontend/dist/404.html
           test ! -e frontend/dist/_redirects
       - name: Package verified release
-        env:
-          VITE_API_URL: ${{ inputs.api_origin }}
         run: python3 scripts/package-release.py
       - name: Package and verify the exact tested JAR as a Java image
         timeout-minutes: 8

@@ -73,14 +73,15 @@ Verify проверяет Prettier для изменённых frontend-файл
 2. После согласованного merge выбрать коммит из истории main, содержащий
    новый workflow и согласованный раздел версии. С отдельного разрешения
    создать неизменяемый plain `X.Y.Z` тег на выбранном SHA.
-3. Запустить Build release с полным `refs/tags/X.Y.Z` и публичным HTTPS
-   `api_origin`. Из UI выбрать тег. Через REST передать полный ref, чтобы тег
-   отличался от одноимённой ветки.
+3. Запустить Build release с полным `refs/tags/X.Y.Z`. Адрес API
+   `https://visualizer.devport.ru` задан в release job и не требует ввода.
+   Из UI выбрать тег. Через REST передать полный ref, чтобы тег отличался
+   от одноимённой ветки.
 
    ```bash
    gh api repos/Oleg520/java-collections-vizualizer/actions/workflows/build-release.yml/dispatches \
      --method POST -H 'X-GitHub-Api-Version: 2026-03-10' \
-     -f ref="refs/tags/$VERSION" -f 'inputs[api_origin]=https://visualizer.devport.ru'
+     -f ref="refs/tags/$VERSION"
    ```
 
 4. Проверить successful run, SHA, точный title, имена `release-SHA-ATTEMPT`
@@ -93,6 +94,9 @@ Verify проверяет Prettier для изменённых frontend-файл
    infra для preflight, release и recovery. Реальные run IDs, receipts и
    приёмку фиксировать в GitHub Issue или PR. Для тега со старым workflow
    использовать сохранённую main-сборку с SHA-only именами.
+
+Теги со старым workflow, включая `0.3.10`, сохраняют прежний контракт
+запуска с обязательным `api_origin`; не перемещать их для обновления workflow.
 
 Workflow сверяет локальный checkout, точный remote tag (включая annotated)
 и принадлежность истории main. Перед публикацией он снова проверяет тег и
