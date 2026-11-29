@@ -1,9 +1,10 @@
 #!/bin/sh
-# Production uploads must use the immutable main dispatch commit and a release tag.
+# Release packaging requires the exact tag dispatch commit.
 set -eu
 cd "$(dirname "$0")/.."
-[ "${GITHUB_REF:-}" = refs/heads/main ] || { echo 'Dispatch from main only' >&2; exit 1; }
+case "${GITHUB_REF:-}" in
+  refs/tags/*) ;;
+  *) echo 'Dispatch from a release tag only' >&2; exit 1 ;;
+esac
 [ -n "${GITHUB_SHA:-}" ] || { echo 'Dispatch SHA required' >&2; exit 1; }
-version=$(sh scripts/git-version.sh)
-[ "$version" != dev ] || { echo 'Exactly one X.Y.Z release tag required on dispatch SHA' >&2; exit 1; }
-printf '%s\n' "$version"
+exec sh scripts/git-version.sh

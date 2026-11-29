@@ -9,7 +9,7 @@ Hyper-V VM DevPort (Ubuntu Server x64), deployment остаётся в отде�
 | --- | --- | --- | --- |
 | Verify | verify.yml / verify | PR в main и manual branch | 35 мин |
 | Verify image | production-image.yml / image | manual branch | 35 мин |
-| Build release | build-release.yml / release | owner manual exact main | 35 мин |
+| Build release | build-release.yml / release | owner manual tag `X.Y.Z` | 35 мин |
 
 Verify исключает только README.md и docs/**/*.md. Для остальных PR сверить
 effective merge SHA, actual checkout, результат Verify; если main изменился,
@@ -33,8 +33,9 @@ GitHub-hosted использует Temurin из `actions/setup-java`. Общая
 только для owner actor и triggering_actor, same-repo PR в main или ручной
 branch, main и feat/, fix/, refactor/, chore/, docs/, ci/, test/.
 Остальные Verify/Verify image используют hosted Ubuntu 24.04; это не автоматический
-failover при offline runner. Release только trusted main; не назначать
-`jcv-ci-release-blocked` ни одному runner.
+failover при offline runner. Build release доступен владельцу по точному тегу на self-hosted runner. Первый шаг
+проверяет repository, event, actor, triggering actor и полный ref до checkout.
+Не назначать `jcv-ci-release-blocked` ни одному runner.
 
 Постоянный runner не является изолированной VM на job. Общий Docker и доступ
 к Docker group дают практически root в госте; labels и workflow guards не
@@ -69,22 +70,43 @@ Verify проверяет Prettier для изменённых frontend-файл
    Запись значимого изменения в CHANGELOG Unreleased — до финального review.
    Подготовить согласованный раздел версии до merge последнего PR; не объявлять
    сборку или deployment успешным заранее.
-2. После owner-approved merge запустить Verify вручную на main, проверить
-   owner, exact SHA и success. Проверить, что SHA остаётся текущим main.
-3. Создать один уникальный plain X.Y.Z tag на этом SHA. Не перемещать тег;
-   не пересобирать прежнюю успешную версию. Запустить Build release на main,
-   передав публичный HTTPS api_origin (например, https://visualizer.devport.ru).
-4. Проверить successful run, SHA, tag, artifact names/digests. Сохраняются
-   `release-SHA` и `backend-image-SHA` с прежними schema и 90d retention.
-   Никакого deployment или GitHub Release автоматически.
-5. Delivery в infra — отдельное разрешение; использовать текущий runbook infra,
-   preflight, release и recovery. Зафиксировать реальные run IDs, receipts и
-   приёмку в GitHub Issue/PR. Не подменять release artifact локальной пересборкой.
+2. После согласованного merge выбрать коммит из истории main, содержащий
+   новый workflow и согласованный раздел версии. С отдельного разрешения
+   создать неизменяемый plain `X.Y.Z` тег на выбранном SHA.
+3. Запустить Build release с полным `refs/tags/X.Y.Z` и публичным HTTPS
+   `api_origin`. Из UI выбрать тег. Через REST передать полный ref, чтобы тег
+   отличался от одноимённой ветки.
 
-Build gate отвергает missing/failed/pending latest manual Verify, чужой actor,
-неверный ref/SHA, неоднозначный тег и предыдущий successful Build release.
-При каждом вызове gate проверяет локальную версию и актуальный remote tag
-inventory через GitHub API, включая annotated tags. Удалённый, перемещённый
-или дополнительный релизный тег блокирует выпуск; перед upload gate повторяется.
+   ```bash
+   gh api repos/Oleg520/java-collections-vizualizer/actions/workflows/build-release.yml/dispatches \
+     --method POST -H 'X-GitHub-Api-Version: 2026-03-10' \
+     -f ref="refs/tags/$VERSION" -f 'inputs[api_origin]=https://visualizer.devport.ru'
+   ```
+
+4. Проверить successful run, SHA, точный title, имена `release-SHA-ATTEMPT`
+   и `backend-image-SHA-ATTEMPT`, хеши и привязку обоих ZIP. Ручные Verify и
+   Verify image доступны независимо. Build release сам выполняет нужные тесты.
+   Тег можно собрать повторно после продвижения main. Несколько версий могут
+   указывать на один SHA. Сохраняйте доступный предыдущий запуск новым
+   dispatch, если это требуется для повторного выбора старого артефакта.
+5. Delivery в infra требует отдельного разрешения. Использовать runbook
+   infra для preflight, release и recovery. Реальные run IDs, receipts и
+   приёмку фиксировать в GitHub Issue или PR. Для тега со старым workflow
+   использовать сохранённую main-сборку с SHA-only именами.
+
+Workflow сверяет локальный checkout, точный remote tag (включая annotated)
+и принадлежность истории main. Перед публикацией он снова проверяет тег и
+ancestry. Перемещение или удаление выбранного тега останавливает сборку.
 Контракты [versioning](VERSIONING.md),
-[artifacts](RELEASE_ARTIFACTS.md) и [image](../docker/README.md) неизменны.
+[artifacts](RELEASE_ARTIFACTS.md) и [image](../docker/README.md) описывают содержимое сборки.
+
+### Первая квалификация теговой сборки
+
+После merge и отдельного разрешения владельца запустить согласованную
+версию, когда завершена её продуктовая приёмка. Через REST сверить
+`display_title`, exact SHA, run/attempt и привязку обоих архивов. Записать
+длительность job и стадий, результаты регрессий и smoke. Локальным валидатором
+infra проверить размеры и дайджесты, build-info JAR, frontend marker и origin,
+OCI labels, связь точного JAR и обоих манифестов. Квалификация заканчивается на
+проверке артефактов. Согласование этого workflow отдельно от продуктовой
+приёмки 0.4.0. [Контракт infra](https://github.com/Oleg520/infra/blob/ec51401b627c364a4d970b7f0c8952f9514b121f/docs/tag-ref-qualification.md#qualified-contract)

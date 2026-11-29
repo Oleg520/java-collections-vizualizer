@@ -5,25 +5,20 @@ credential-free builds. Delivery, environment policy, credentials and recovery
 belong to the operator. No private checkout or production access is needed to
 develop, build or test this project.
 
-## Build once
+## Build from a release tag
 
-After review, successful PR CI and merge, run manual Verify on the exact current
-main SHA as the owner. Only after success publish one unique plain X.Y.Z tag on
-that SHA. Do not move tags or rebuild an existing deployed SHA
-under another version. See [version rules](VERSIONING.md).
+After review, successful PR CI and owner-approved merge, select a reviewed
+commit in main history with the tag-capable workflow. Create the approved
+plain `X.Y.Z` tag and keep it fixed to that commit. Dispatch **Build release**
+on the full `refs/tags/X.Y.Z` ref and supply the public HTTPS `api_origin`.
+The build checks the exact event SHA against the named remote tag and main
+ancestry. Other tags on the same commit and earlier successful builds are
+allowed. [Version rules](VERSIONING.md) · [Release procedure](CI_CD.md#выпуск)
 
-Run **Build release** manually on main. Supply the public HTTPS
-API origin to compile into the static frontend; it is browser-visible build
-configuration, never a credential. The tag must be on that exact dispatch SHA.
-This workflow does not deploy, create a Release or use production secrets.
-
-The release gate requires the exact current main, one unique tag, the latest
-owner manual Verify on that SHA to be successful, and no earlier successful
-release build of that SHA. The job runs Python fixtures, Maven verification,
-TypeScript/Vite and frontend unit tests, then builds for the supplied origin.
-Both gate invocations verify the checkout-local version and the current GitHub
-release tag inventory (including annotated tags); missing, moved or ambiguous
-remote tags fail closed. It repeats the gate before uploading these unchanged artifacts:
+The job runs Python fixtures, Maven clean verify, TypeScript/Vite and frontend
+unit tests, builds assets for the supplied origin and smokes the image made
+from the tested JAR. It rechecks the remote tag before publishing both
+artifacts.
 
 | File | Contract |
 | --- | --- |
@@ -31,14 +26,14 @@ remote tags fail closed. It repeats the gate before uploading these unchanged ar
 | frontend.tar | Static dist files; no symlinks/functions/workers or SPA-breaking 404 |
 | release.json | Schema 1, repository, full SHA, version, API origin, file sizes and SHA-256 |
 
-The bundle name is release-<full SHA>, retained for 90 days. Frontend includes a
+The bundle name is `release-SHA-ATTEMPT`, retained for 90 days. Frontend includes a
 small /release.json marker containing SHA/version for delivery verification.
 The packager normalizes tar timestamps/ownership and the Maven workflow fixes
 outputTimestamp to the source commit timestamp. Do not assume independently
 rebuilt bytes are interchangeable: preserve the original verified bundle.
 
 The same release run also packages that exact tested JAR into a separately
-verifiable `backend-image-<full SHA>` artifact. The three-entry release ZIP and
+verifiable `backend-image-SHA-ATTEMPT` artifact. The three-entry release ZIP and
 schema above remain unchanged. Image format, digest/run binding, runtime checks
 and release-identity constraints are specified in [the Java image contract](../docker/README.md).
 No image is published to a registry and neither artifact deploys on build/merge.
@@ -46,9 +41,12 @@ No image is published to a registry and neither artifact deploys on build/merge.
 ## Consumer trust boundary
 
 A delivery consumer must validate the GitHub repository and workflow identity,
-workflow_dispatch/main event, successful completed run, exact source SHA and its
-unique release tag, and main ancestry. Artifact name or a user-supplied run ID
-alone is not provenance. Reject PR/fork/failed/expired/ambiguous artifacts.
+trusted owner manual dispatch, successful completed run, exact tag SHA and
+main ancestry. For tag builds, require the exact `Build release refs/tags/X.Y.Z`
+title from the direct run response and bind both artifacts to that run and
+attempt. Retained main-dispatched builds use `release-SHA` and
+`backend-image-SHA` with the existing legacy provenance checks. Reject
+PR/fork/failed/expired/ambiguous artifacts. [Consumer contract](https://github.com/Oleg520/infra/blob/ec51401b627c364a4d970b7f0c8952f9514b121f/docs/tag-ref-qualification.md#qualified-contract)
 
 Verify the download against GitHub's artifact archive digest and then each file
 against release.json. Enforce bounded expansion, regular files, safe paths and

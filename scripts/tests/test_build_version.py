@@ -62,12 +62,19 @@ class BuildVersionTest(unittest.TestCase):
             self.version('dev')
             self.assertNotEqual(0, self.script(GITHUB_REF='refs/tags/' + tag).returncode)
 
-    def test_multiple_release_tags_fail(self):
+    def test_multiple_release_tags_require_an_explicit_selection(self):
         self.git('tag', '0.2.0')
-        self.git('tag', '1.0.0')
+        self.git('tag', '-a', '1.0.0', '-m', 'Annotated fixture')
+        self.git('branch', '0.2.0')
         result = self.script()
         self.assertNotEqual(0, result.returncode)
         self.assertIn('Multiple release tags', result.stderr)
+        for version, wrong in [('0.2.0', '1.0.0'), ('1.0.0', '0.2.0')]:
+            with self.subTest(version=version):
+                env = {'GITHUB_REF': 'refs/tags/' + version, 'GITHUB_SHA': self.sha}
+                self.assertEqual(version, self.script(**env).stdout.strip())
+                self.assertEqual(0, self.script('git-version.sh', '--check-maven', version, **env).returncode)
+                self.assertNotEqual(0, self.script('git-version.sh', '--check-maven', wrong, **env).returncode)
 
     def test_ci_commit_and_maven_must_match_git(self):
         for var in ['COMMIT_REF', 'CF_PAGES_COMMIT_SHA', 'GITHUB_SHA']:
@@ -77,9 +84,9 @@ class BuildVersionTest(unittest.TestCase):
         self.assertNotEqual(0, self.script('git-version.sh', '--check-maven', '0.2.0').returncode)
         self.assertNotEqual(0, self.script(GITHUB_REF='refs/tags/0.2.0').returncode)
 
-    def test_frontend_dispatch_requires_main_sha_and_unique_exact_release(self):
+    def test_frontend_packaging_requires_exact_tag_dispatch_and_sha(self):
         def dispatch(**overrides):
-            env = dict(GITHUB_REF='refs/heads/main', GITHUB_SHA=self.sha)
+            env = dict(GITHUB_REF='refs/tags/0.4.0', GITHUB_SHA=self.sha)
             env.update(overrides)
             return self.script('require-frontend-release.sh', **env)
 
@@ -88,13 +95,14 @@ class BuildVersionTest(unittest.TestCase):
         result = dispatch()
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual('0.4.0', result.stdout.strip())
-        for override in [dict(GITHUB_REF='refs/heads/feature'),
-                         dict(GITHUB_REF='refs/tags/0.4.0'),
+        for override in [dict(GITHUB_REF='refs/heads/main'),
+                         dict(GITHUB_REF='refs/heads/0.4.0'),
+                         dict(GITHUB_REF='refs/tags/0.4.0\n'),
                          dict(GITHUB_SHA='a' * 40), dict(GITHUB_SHA='')]:
             self.assertNotEqual(0, dispatch(**override).returncode)
         self.git('tag', '0.4.1')
-        self.assertNotEqual(0, dispatch().returncode)
-        self.git('tag', '-d', '0.4.1')
+        self.assertEqual('0.4.0', dispatch().stdout.strip())
+        self.assertEqual('0.4.1', dispatch(GITHUB_REF='refs/tags/0.4.1').stdout.strip())
         self.git('commit', '--allow-empty', '-m', 'After release')
         self.assertNotEqual(0, dispatch(GITHUB_SHA=self.git('rev-parse', 'HEAD').stdout.strip()).returncode)
 
