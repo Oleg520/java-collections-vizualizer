@@ -98,7 +98,7 @@ Git-based frontend previews используют `scripts/fetch-version-tags.sh`
 сборкой: скрипт получает annotated/lightweight tags даже в shallow checkout
 и проверяет `CF_PAGES_COMMIT_SHA == HEAD`. Ошибка fetch останавливает сборку;
 без точного релизного тега интерфейс показывает `dev`.
-Настройки сборки preview — в [RELEASE_ARTIFACTS.md](RELEASE_ARTIFACTS.md#static-hosting-and-previews).
+Настройки статической сборки — в [RELEASE_ARTIFACTS.md](RELEASE_ARTIFACTS.md#static-hosting-and-same-origin-api).
 
 Тесты тегов выполняются во временных репозиториях без публикации тегов.
 PR и push не запускают release workflow или production delivery.
