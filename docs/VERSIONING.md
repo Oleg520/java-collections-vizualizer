@@ -2,7 +2,7 @@
 
 ## Правило версии
 
-Build release получает версию из выбранного полного ref **`refs/tags/X.Y.Z`** и собирает коммит этого тега.
+Build release запускается из main и получает версию из необязательного `version` (пустое — максимальный числовой тег X.Y.Z). Фиксирует выбранный тег и собирает ровно его коммит.
 Числовые части не имеют ведущих нулей. Lightweight и annotated tags поддерживаются.
 Для локальных сборок и branch Verify без выбранного тега действуют следующие правила:
 
@@ -20,7 +20,7 @@ HEAD. Другие теги на этом SHA не влияют на релиз�
 
 [qoomon Maven Git Versioning Extension](https://github.com/qoomon/maven-git-versioning-extension/tree/v9.12.3)
 меняет версии Maven reactor, parent и зависимости между модулями в памяти.
-В Build release параметр `-Dgit.tag="$GITHUB_REF"` задаёт расширению ровно
+В Build release параметр `-Dgit.tag="refs/tags/$RELEASE_VERSION"` задаёт расширению ровно
 выбранный тег. Без параметра действует конфигурация Maven ниже.
 В `.mvn/maven-git-versioning-extension.xml` включён `considerTagsOnBranches`:
 проверяются теги текущего коммита, даже если checkout остаётся на ветке.
@@ -70,7 +70,7 @@ unset GITHUB_REF
 ```
 
 Actions checkout получает полную историю и теги. Build release собирает
-точный event SHA. Backend запускается как Java 21 JAR, frontend
+точный SHA выбранного тега, который может отличаться от event SHA. Совместимые исторические скрипты получают выбранные SHA и полный ref только в окружении дочернего процесса. Backend запускается как Java 21 JAR, frontend
 публикуется отдельно как статические файлы.
 
 Если IDE не может импортировать multi-module проект с расширением, официальный
@@ -79,8 +79,8 @@ workaround qoomon — Maven importer VM option `-Dversioning.disable=true`.
 
 ## Релизные сборки и previews
 
-[Build release](RELEASE_ARTIFACTS.md) выполняется вручную по тегу без
-production-секретов. Он сверяет выбранный тег с event SHA и историей main,
+[Build release](RELEASE_ARTIFACTS.md) выполняется вручную из main без
+production-секретов. Он сверяет выбранный тег с source SHA и отдельно dispatch SHA с историей main,
 выполняет тесты и повторно проверяет тег перед публикацией.
 Пошаговая процедура — в [CI/CD](CI_CD.md).
 API origin — публичный параметр сборки. Формат bundle и правила проверки

@@ -9,7 +9,7 @@ Hyper-V VM DevPort (Ubuntu Server x64), deployment остаётся в отде�
 | --- | --- | --- | --- |
 | Verify | verify.yml / verify | PR в main и manual branch | 35 мин |
 | Verify image | production-image.yml / image | manual branch | 35 мин |
-| Build release | build-release.yml / release | owner manual tag `X.Y.Z` | 35 мин |
+| Build release | build-release.yml / release | owner manual main, optional `version` | 35 мин |
 
 Verify исключает только README.md и docs/**/*.md. Для остальных PR сверить
 effective merge SHA, actual checkout, результат Verify; если main изменился,
@@ -33,7 +33,7 @@ GitHub-hosted использует Temurin из `actions/setup-java`. Общая
 только для owner actor и triggering_actor, same-repo PR в main или ручной
 branch, main и feat/, fix/, refactor/, chore/, docs/, ci/, test/.
 Остальные Verify/Verify image используют hosted Ubuntu 24.04; это не автоматический
-failover при offline runner. Build release доступен владельцу по точному тегу на self-hosted runner. Первый шаг
+failover при offline runner. Build release доступен владельцу из main на self-hosted runner. Первый шаг
 проверяет repository, event, actor, triggering actor и полный ref до checkout.
 Не назначать `jcv-ci-release-blocked` ни одному runner.
 
@@ -71,32 +71,27 @@ Verify проверяет Prettier для изменённых frontend-файл
    Подготовить согласованный раздел версии до merge последнего PR; не объявлять
    сборку или deployment успешным заранее.
 2. После согласованного merge выбрать коммит из истории main, содержащий
-   новый workflow и согласованный раздел версии. С отдельного разрешения
+   поддерживаемый контракт сборки и согласованный раздел версии. С отдельного разрешения
    создать неизменяемый plain `X.Y.Z` тег на выбранном SHA.
-3. Запустить Build release с полным `refs/tags/X.Y.Z`. Адрес API
+3. Запустить Build release из main. Поле `version` необязательное: пустое выбирает максимальный числовой X.Y.Z тег, непустое — точный тег. Адрес API
    `https://visualizer.devport.ru` задан в release job и не требует ввода.
-   Из UI выбрать тег. Через REST передать полный ref, чтобы тег отличался
-   от одноимённой ветки.
 
    ```bash
-   gh api repos/Oleg520/java-collections-vizualizer/actions/workflows/build-release.yml/dispatches \
-     --method POST -H 'X-GitHub-Api-Version: 2026-03-10' \
-     -f ref="refs/tags/$VERSION"
+   gh workflow run build-release.yml -R Oleg520/java-collections-vizualizer \
+     --ref main -f version="$VERSION"
    ```
 
-4. Проверить successful run, SHA, точный title, имена `release-SHA-ATTEMPT`
-   и `backend-image-SHA-ATTEMPT`, хеши и привязку обоих ZIP. Ручные Verify и
+4. Проверить successful run, dispatch SHA и source SHA, точный title, имена `release-v2-VERSION-SHA-ATTEMPT`
+   и `backend-image-v2-VERSION-SHA-ATTEMPT`, хеши и привязку обоих ZIP. Ручные Verify и
    Verify image доступны независимо. Build release сам выполняет нужные тесты.
    Тег можно собрать повторно после продвижения main. Несколько версий могут
    указывать на один SHA. Сохраняйте доступный предыдущий запуск новым
    dispatch, если это требуется для повторного выбора старого артефакта.
 5. Delivery в infra требует отдельного разрешения. Использовать runbook
    infra для preflight, release и recovery. Реальные run IDs, receipts и
-   приёмку фиксировать в GitHub Issue или PR. Для тега со старым workflow
-   использовать сохранённую main-сборку с SHA-only именами.
+   приёмку фиксировать в GitHub Issue или PR. Сохранённые артефакты старого формата остаются совместимыми.
 
-Теги со старым workflow, включая `0.3.10`, сохраняют прежний контракт
-запуска с обязательным `api_origin`; не перемещать их для обновления workflow.
+Старые теги можно собрать через новый main workflow, если исходник имеет совместимый контракт сборки. Неподдерживаемые теги не перемещать; использовать сохранённые артефакты или согласовать отдельный выпуск.
 
 Workflow сверяет локальный checkout, точный remote tag (включая annotated)
 и принадлежность истории main. Перед публикацией он снова проверяет тег и
@@ -104,13 +99,13 @@ ancestry. Перемещение или удаление выбранного т
 Контракты [versioning](VERSIONING.md),
 [artifacts](RELEASE_ARTIFACTS.md) и [image](../docker/README.md) описывают содержимое сборки.
 
-### Первая квалификация теговой сборки
+### Первая квалификация сборки из UI
 
-После merge и отдельного разрешения владельца запустить согласованную
-версию, когда завершена её продуктовая приёмка. Через REST сверить
-`display_title`, exact SHA, run/attempt и привязку обоих архивов. Записать
+После merge infra #80 и продуктового PR и отдельного разрешения владельца запустить согласованную
+версию (пустой и явный version), когда завершена её продуктовая приёмка. Через REST сверить
+`display_title`, dispatch SHA, source SHA, run/attempt и привязку обоих архивов. Записать
 длительность job и стадий, результаты регрессий и smoke. Локальным валидатором
 infra проверить размеры и дайджесты, build-info JAR, frontend marker и origin,
 OCI labels, связь точного JAR и обоих манифестов. Квалификация заканчивается на
 проверке артефактов. Согласование этого workflow отдельно от продуктовой
-приёмки 0.4.0. [Контракт infra](https://github.com/Oleg520/infra/blob/ec51401b627c364a4d970b7f0c8952f9514b121f/docs/tag-ref-qualification.md#qualified-contract)
+приёмки 0.4.0. [Контракт infra](https://github.com/Oleg520/infra/issues/80)
