@@ -8,12 +8,11 @@ develop, build or test this project.
 ## Build from a release tag
 
 After review, successful PR CI and owner-approved merge, select a reviewed
-commit in main history with the tag-capable workflow. Create the approved
+commit in main history with a supported source build contract. Create the approved
 plain `X.Y.Z` tag and keep it fixed to that commit. Dispatch **Build release**
-on the full `refs/tags/X.Y.Z` ref. The release job fixes the public HTTPS
+from literal main with optional `version` (blank = numerically greatest plain X.Y.Z tag). The release job fixes the public HTTPS
 origin to `https://visualizer.devport.ru`; no manual input is needed.
-The build checks the exact event SHA against the named remote tag and main
-ancestry. Other tags on the same commit and earlier successful builds are
+The build pins the selected tag's source SHA and checks main ancestry of both source and dispatch SHA independently. Other tags on the same commit and earlier successful builds are
 allowed. [Version rules](VERSIONING.md) · [Release procedure](CI_CD.md#выпуск)
 
 The job runs Python fixtures, Maven clean verify, TypeScript/Vite and frontend
@@ -27,14 +26,14 @@ artifacts.
 | frontend.tar | Static dist files; no symlinks/functions/workers or SPA-breaking 404 |
 | release.json | Schema 1, repository, full SHA, version, API origin, file sizes and SHA-256 |
 
-The bundle name is `release-SHA-ATTEMPT`, retained for 90 days. Frontend includes a
+The bundle name is `release-v2-VERSION-SHA-ATTEMPT`, retained for 90 days. Frontend includes a
 small /release.json marker containing SHA/version for delivery verification.
 The packager normalizes tar timestamps/ownership and the Maven workflow fixes
 outputTimestamp to the source commit timestamp. Do not assume independently
 rebuilt bytes are interchangeable: preserve the original verified bundle.
 
 The same release run also packages that exact tested JAR into a separately
-verifiable `backend-image-SHA-ATTEMPT` artifact. The three-entry release ZIP and
+verifiable `backend-image-v2-VERSION-SHA-ATTEMPT` artifact. The three-entry release ZIP and
 schema above remain unchanged. Image format, digest/run binding, runtime checks
 and release-identity constraints are specified in [the Java image contract](../docker/README.md).
 No image is published to a registry and neither artifact deploys on build/merge.
@@ -43,11 +42,9 @@ No image is published to a registry and neither artifact deploys on build/merge.
 
 A delivery consumer must validate the GitHub repository and workflow identity,
 trusted owner manual dispatch, successful completed run, exact tag SHA and
-main ancestry. For tag builds, require the exact `Build release refs/tags/X.Y.Z`
-title from the direct run response and bind both artifacts to that run and
-attempt. Retained main-dispatched builds use `release-SHA` and
+main ancestry. UI builds use the exact title `Build release refs/heads/main (tag source v2)` and bind both source-qualified artifact names and manifest source identity to the actual dispatch run and attempt. Historical exact-tag builds retain the `Build release refs/tags/X.Y.Z` title and old attempt-qualified names. Retained main-dispatched builds use `release-SHA` and
 `backend-image-SHA` with the existing legacy provenance checks. Reject
-PR/fork/failed/expired/ambiguous artifacts. [Consumer contract](https://github.com/Oleg520/infra/blob/ec51401b627c364a4d970b7f0c8952f9514b121f/docs/tag-ref-qualification.md#qualified-contract)
+PR/fork/failed/expired/ambiguous artifacts. [Consumer contract](https://github.com/Oleg520/infra/issues/80)
 
 Verify the download against GitHub's artifact archive digest and then each file
 against release.json. Enforce bounded expansion, regular files, safe paths and
