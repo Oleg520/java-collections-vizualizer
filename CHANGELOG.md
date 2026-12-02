@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.11 — 02.12.2026
+
 - Add the ninth HashMap scenario, Bucket lifecycle, in Russian and English.
   It shows two resizes (16 → 32 → 64), treeification, and removal back to a
   two-node list before the bucket empties ([#89](https://github.com/Oleg520/java-collections-vizualizer/issues/89)).
