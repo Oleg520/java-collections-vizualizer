@@ -208,7 +208,8 @@ public final class HashMapEngine implements CollectionEngine<HashMapSnapshot> {
             new Scenario("treeify", "Красно-чёрное дерево", "9 коллизий при capacity = 64; вращения и цвета"),
             new Scenario("why-no-tree", "Почему нет дерева?", "9-я коллизия при capacity = 16 вызывает resize"),
             new Scenario("tree-search", "Поиск в дереве", "Поиск по hash, equals и Comparable"),
-            new Scenario("tree-remove", "Удаление из дерева", "Балансировка и tree → list по форме дерева")
+            new Scenario("tree-remove", "Удаление из дерева", "Балансировка и tree → list по форме дерева"),
+            new Scenario("bucket-lifecycle", "Жизненный цикл бакета", "Два resize: список → дерево → список → пустой бакет")
     );
 
     public Trace<HashMapSnapshot> scenario(String name) {
@@ -218,8 +219,8 @@ public final class HashMapEngine implements CollectionEngine<HashMapSnapshot> {
         var steps = new ArrayList<Step<HashMapSnapshot>>();
         // Demonstrations own their constructor choice. The session's reset setting stays intact.
         int scenarioCapacity = name.startsWith("tree") ? InstrumentedHashMap.MIN_TREEIFY_CAPACITY : 0;
-        append(steps, execute(new Operation(OperationType.RESET, null, null), scenarioCapacity));
-        Trace<HashMapSnapshot> last;
+        Trace<HashMapSnapshot> last =
+                append(steps, execute(new Operation(OperationType.RESET, null, null), scenarioCapacity));
         switch (name) {
             case "insert" -> last = append(steps, put(KeySpec.string("Java"), "Hello"));
             case "collision" -> {
@@ -237,8 +238,13 @@ public final class HashMapEngine implements CollectionEngine<HashMapSnapshot> {
                 for (int i = 2; i <= 11; i++) append(steps, put(KeySpec.collision("K" + i, i), "v" + i));
                 last = append(steps, put(KeySpec.collision("trigger", 12), "resize"));
             }
+            case "bucket-lifecycle" -> {
+                for (int i = 1; i <= 11; i++) append(steps, put(KeySpec.collision("K" + i, 42), "v" + i));
+                for (int i : List.of(11, 10, 9, 8, 7, 6, 3, 5, 4, 2, 1))
+                    last = append(steps,
+                            execute(new Operation(OperationType.REMOVE, KeySpec.collision("K" + i, 42), null)));
+            }
             default -> {
-                last = null;
                 for (int i = 1; i <= 9; i++) last = append(steps, put(KeySpec.collision("K" + i, 42), "v" + i));
                 if (name.equals("tree-search"))
                     last = append(steps, execute(new Operation(OperationType.GET, KeySpec.collision("K7", 42), null)));

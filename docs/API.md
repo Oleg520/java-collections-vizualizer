@@ -189,7 +189,9 @@ split с исходным Java trace.
 `tree-remove`; стандартный конструктор (0 → первая таблица 16) для остальных.
 Это отражено в CONFIGURED (`initialCapacity`, `sessionInitialCapacity`). Сценарий
 не меняет настройку обычного RESET сессии. Поэтому resize и deferred-tree дают
-описанный результат при любой исходной ёмкости сессии.
+описанный результат при любой исходной ёмкости сессии. Девятый сценарий,
+`bucket-lifecycle`, использует стандартный конструктор и показывает два resize
+(16 → 32 → 64), treeification и возврат к списку по форме дерева.
 
 KEY_COMPARED различает `identityEqual` (результат `==`) и `equalsChecked` (был ли
 реальный вызов equals с учётом short-circuit). Для совпавших null-ключей equals
@@ -207,7 +209,7 @@ KEY_COMPARED различает `identityEqual` (результат `==`) и `eq
 первая add выделяет 10 ячеек. Явное `"initialCapacity":0` выбирает explicit-empty:
 первая add выделяет одну ячейку. Положительное 1..256 выделяет массив сразу.
 `GET /scenarios?collection=ARRAY_LIST` возвращает девять сценариев; без query
-по-прежнему восемь HashMap-сценариев. Неизвестная коллекция возвращает 400.
+девять HashMap-сценариев. Неизвестная коллекция возвращает 400.
 
 Пример `POST /sessions/{id}/commands?encoding=compact`:
 

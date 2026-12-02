@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add the ninth HashMap scenario, Bucket lifecycle, in Russian and English.
+  It shows two resizes (16 → 32 → 64), treeification, and removal back to a
+  two-node list before the bucket empties ([#89](https://github.com/Oleg520/java-collections-vizualizer/issues/89)).
+
 - Remove the manual API origin input from Build release; use the configured
   production origin while preserving artifact validation ([#86](https://github.com/Oleg520/java-collections-vizualizer/issues/86)).
 

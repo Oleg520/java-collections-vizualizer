@@ -334,6 +334,7 @@ paths:
           - why-no-tree
           - tree-search
           - tree-remove
+          - bucket-lifecycle
           - first-add
           - explicit-zero
           - growth

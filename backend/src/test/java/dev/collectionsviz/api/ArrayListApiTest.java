@@ -69,7 +69,7 @@ class ArrayListApiTest {
                     .andExpect(jsonPath("state.buffer.cells[0].element.type").value("NULL"));
         }
         mvc.perform(get("/api/v1/scenarios?collection=ARRAY_LIST")).andExpect(jsonPath("$.length()").value(9));
-        mvc.perform(get("/api/v1/scenarios")).andExpect(jsonPath("$.length()").value(8));
+        mvc.perform(get("/api/v1/scenarios")).andExpect(jsonPath("$.length()").value(9));
         mvc.perform(get("/api/v1/scenarios?collection=BOGUS")).andExpect(status().isBadRequest());
         mvc.perform(post("/api/v1/sessions").contentType("application/json").content("{\"collection\":\"BOGUS\"}"))
                 .andExpect(status().isBadRequest());

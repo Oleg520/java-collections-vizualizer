@@ -61,12 +61,15 @@ def measure(name, result):
 # Every constructor choice must produce the same demonstration, regardless of earlier operations.
 for capacity in (0, 16, 32, 64):
     s = create(capacity)
-    for name in ('insert','collision','update','resize','treeify','why-no-tree','tree-search','tree-remove'):
+    for name in ('insert','collision','update','resize','treeify','why-no-tree','tree-search','tree-remove','bucket-lifecycle'):
         result = request(f"/sessions/{s['id']}/scenarios/{name}", {'expectedRevision': s['revision']})
         s['revision'] = result[0]['revision']
         measure(f'{name}/initialCapacity={capacity}', result)
         if name in ('resize','why-no-tree'):
             assert result[0]['trace']['committed']['capacity'] == 32
+        if name == 'bucket-lifecycle':
+            committed = result[0]['trace']['committed']
+            assert (committed['size'], committed['capacity'], committed['threshold']) == (0, 64, 48)
 
 # Large list-table resize, large tree split, and worst allowed escaped text.
 for distribution, escaped in [('spread',False), ('tree-split',False), ('tree-split',True)]:

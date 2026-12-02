@@ -636,6 +636,47 @@
     "equal" : true
   }
 }, {
+  "event" : "TREE_DIRECTION",
+  "operation" : {
+    "type" : "PUT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "context" : "TREEIFY",
+    "direction" : "LEFT"
+  }
+}, {
+  "event" : "TREE_DIRECTION",
+  "operation" : {
+    "type" : "REMOVE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "context" : "SEARCH",
+    "direction" : "RIGHT"
+  }
+}, {
+  "event" : "TREE_ROTATED",
+  "operation" : {
+    "type" : "REMOVE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "direction" : "RIGHT"
+  }
+}, {
   "event" : "LIST_RESET",
   "operation" : {
     "type" : "RESET",
@@ -1578,20 +1619,6 @@
   "details" : {
     "reason" : "SPLIT_COUNT",
     "partition" : "LOW"
-  }
-}, {
-  "event" : "TREE_DIRECTION",
-  "operation" : {
-    "type" : "PUT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "context" : "TREEIFY",
-    "direction" : "LEFT"
   }
 }, {
   "event" : "TREE_ROTATED",

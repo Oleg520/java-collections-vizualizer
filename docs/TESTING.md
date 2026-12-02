@@ -41,7 +41,10 @@ python3 scripts/package-image.py --jar "$(sh scripts/backend-jar.sh)" \
 | Релиз | Python fixtures: точные Git-версии, release gate, manifest, image identity и Docker smoke command; реальный образ проверяет security/runtime |
 
 Покрыты 2400 псевдослучайных операций HashMap против Java 21, структурные
-инварианты после каждой операции и все восемь сценариев при capacity 0/16/32/64.
+инварианты после каждой операции и все девять сценариев при capacity 0/16/32/64. Для `bucket-lifecycle` проверяются
+зафиксированные состояния каждой операции, порядок resize и treeification,
+форма дерева из трёх узлов и переход к списку из двух. API-тест проверяет
+компактный trace и обычный RESET после сценария.
 ArrayList проверяет все девять сценариев, включая предельные размеры.
 Проверки алгоритма и API не заменены тестами frontend.
 
@@ -54,6 +57,8 @@ ArrayList проверяет все девять сценариев, включ�
 
 - HashMap/ArrayList: операции, все сценарии, смена коллекции и конструктора,
   split/treeify, рост буфера, null/empty, результат и исторические кадры.
+- `bucket-lifecycle`: девятый сценарий HashMap в RU/EN, ёмкости 0 → 16 → 32 → 64,
+  дерево с тремя узлами и переход к списку из двух при удалении K4.
 - Воспроизведение: rewind, replay без API-запросов, история и сворачивание,
   смена скорости и reduced motion; SVG-переходы и сохранение физической selection.
 - Desktop, короткий desktop, 412 и 320 px: размеры панелей, scroll, touch,
@@ -94,8 +99,9 @@ load test is required.
 
 ## Измерение ресурсов
 
-Измерение ресурсов на отдельном локальном тестовом backend (создаёт 19 сессий,
-исполняет большие split и два пакета параллельных сценариев):
+Измерение ресурсов на отдельном локальном тестовом backend создаёт 19 сессий,
+проверяет все сценарии HashMap при 0/16/32/64 и исполняет большие split и два пакета
+параллельных сценариев.
 
 ```bash
 java -Xms64m -Xmx256m -jar "$(sh scripts/backend-jar.sh)"
@@ -120,5 +126,6 @@ fixture:
 ./mvnw -pl backend -am -Dtest=LocalizationEventContractTest -DupdateLocalizationFixtures=true -Dsurefire.failIfNoSpecifiedTests=false test
 ```
 
-Fixture включает 49 event names и 137 semantic samples исходной квалификации.
-Текущие тесты требуют RU/EN coverage для всех зарегистрированных вариантов.
+Fixture включает 49 типов событий и 139 семантических примеров. Сценарий
+`bucket-lifecycle` добавляет правый переход при поиске и правое вращение
+при удалении. Тесты требуют RU/EN coverage для всех зарегистрированных вариантов.
