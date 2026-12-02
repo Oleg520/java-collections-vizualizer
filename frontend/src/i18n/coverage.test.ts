@@ -51,6 +51,14 @@ it("covers the exact Java scenario IDs, without owning order or execution", () =
       }
   }
 });
+it("localizes the bucket lifecycle scenario in both languages", () => {
+  expect(scenarioText("ru", "HASH_MAP", "bucket-lifecycle").title).toBe(
+    "Жизненный цикл бакета",
+  );
+  expect(scenarioText("en", "HASH_MAP", "bucket-lifecycle").title).toBe(
+    "Bucket lifecycle",
+  );
+});
 it("covers every real Java fixture variant, ignoring the Russian message", () => {
   const fixture = JSON.parse(
     source("backend/src/test/resources/contracts/localization-events.json"),

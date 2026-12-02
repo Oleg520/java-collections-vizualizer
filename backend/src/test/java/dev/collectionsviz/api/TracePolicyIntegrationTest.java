@@ -12,6 +12,8 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -79,6 +81,53 @@ class TracePolicyIntegrationTest {
                                 .content(ApiIntegrationTest.command(0, "RESET", "A", "null")))
                 .andExpect(status().isConflict()).andExpect(jsonPath("code").value("REVISION_CONFLICT"));
         assertEquals(before, state(session.id().toString()));
+    }
+
+    @Test
+    void bucketLifecycleReturnsCompactCheckpointsAndKeepsTheSessionConstructor() throws Exception {
+        var session = sessions.create(64);
+        String id = session.id().toString(), base = "/api/v1/sessions/" + id;
+        String response = mvc.perform(post(base + "/scenarios/bucket-lifecycle")
+                        .param("snapshotVersion", "2").param("encoding", "compact")
+                        .contentType("application/json").content("{\"expectedRevision\":0}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("schemaVersion").value(2))
+                .andExpect(jsonPath("revision").value(1)).andExpect(jsonPath("encoding").value("node-table-v2"))
+                .andExpect(jsonPath("trace.operation.value").value("bucket-lifecycle"))
+                .andExpect(jsonPath("trace.result.found").value(true))
+                .andExpect(jsonPath("trace.result.previousValue").value("v1"))
+                .andExpect(jsonPath("trace.committed.size").value(0))
+                .andExpect(jsonPath("trace.committed.capacity").value(64))
+                .andExpect(jsonPath("trace.committed.threshold").value(48))
+                .andExpect(jsonPath("trace.committed.buckets").isEmpty())
+                .andReturn().getResponse().getContentAsString();
+
+        // The application mapper limits incoming request size. This is a response.
+        var payload = new ObjectMapper().readTree(response);
+        var checkpoints = payload.at("/trace/steps").valueStream()
+                .filter(step -> step.path("event").asText().equals("OPERATION_COMPLETED")).toList();
+        assertEquals(23, checkpoints.size());
+        assertEquals(0, checkpoints.getFirst().at("/snapshot/capacity").asInt());
+        assertEquals(32, checkpoints.get(9).at("/snapshot/capacity").asInt());
+        assertEquals(10, checkpoints.get(9).at("/snapshot/buckets/0/index").asInt());
+        assertEquals(64, checkpoints.get(10).at("/snapshot/capacity").asInt());
+        assertEquals(42, checkpoints.get(10).at("/snapshot/buckets/0/index").asInt());
+        assertEquals("TREE", checkpoints.get(19).at("/snapshot/buckets/0/kind").asText());
+        assertEquals(3, checkpoints.get(19).at("/snapshot/buckets/0/nodeRefs").size());
+        var list = checkpoints.get(20).at("/snapshot/buckets/0");
+        assertEquals("LIST", list.path("kind").asText());
+        assertFalse(list.has("nodes"));
+        var pool = payload.path("nodePool");
+        assertEquals(List.of("K2", "K1"), list.path("nodeRefs").valueStream()
+                .map(ref -> pool.get(ref.asInt()).at("/key/value").asText()).toList());
+
+        var committed = json.readTree(state(id));
+        assertEquals(1, committed.path("revision").asInt());
+        assertEquals(payload.at("/trace/committed"), committed.path("state"));
+        mvc.perform(post(base + "/commands").param("snapshotVersion", "2").param("encoding", "compact")
+                        .contentType("application/json").content(ApiIntegrationTest.command(1, "RESET", "A", "null")))
+                .andExpect(status().isOk()).andExpect(jsonPath("revision").value(2))
+                .andExpect(jsonPath("trace.committed.capacity").value(0))
+                .andExpect(jsonPath("trace.committed.threshold").value(64));
     }
 
     @Test

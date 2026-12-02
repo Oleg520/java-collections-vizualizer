@@ -50,6 +50,12 @@ export const scenarioMessages = {
       "Tree removal",
       "Balancing and tree → list conversion based on tree shape",
     ],
+    "bucket-lifecycle": [
+      "Жизненный цикл бакета",
+      "Два resize: список → дерево → список → пустой бакет",
+      "Bucket lifecycle",
+      "Two resizes: list → tree → list → empty bucket",
+    ],
     ...(import.meta.env.DEV
       ? {
           "local-split-6-7": [

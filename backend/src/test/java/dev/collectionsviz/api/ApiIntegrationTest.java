@@ -86,7 +86,9 @@ class ApiIntegrationTest {
     void scenariosAndCors() throws Exception {
         String id = create();
         mvc.perform(get("/api/v1/scenarios").param("snapshotVersion", "2")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(8));
+                .andExpect(jsonPath("$.length()").value(9))
+                .andExpect(jsonPath("$[7].id").value("tree-remove"))
+                .andExpect(jsonPath("$[8].id").value("bucket-lifecycle"));
         mvc.perform(post("/api/v1/sessions/" + id + "/scenarios/treeify").param("snapshotVersion", "2")
                         .contentType("application/json").content("{\"expectedRevision\":0}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("trace.committed.buckets[0].kind").value("TREE"))
