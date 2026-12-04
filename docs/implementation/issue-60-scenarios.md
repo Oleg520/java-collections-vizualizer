@@ -13,17 +13,18 @@ path and activation and are excluded from release packaging.
 
 | Phase | Status |
 | --- | --- |
-| Baseline and contracts | DONE ([baseline](../verification/scenarios/baseline.md)) |
-| YAML loader and immutable catalog | DONE |
-| Execution and failure policy | DONE |
-| Built-in migration | DONE |
-| Local split and isolation | DONE |
-| Frontend localization and replay | DONE |
-| Regressions, docs, visual review and PR | IN PROGRESS |
+| Baseline and contracts | DONE `032ae2a` ([baseline](../verification/scenarios/baseline.md)) |
+| YAML loader and immutable catalog | DONE `57e511b` |
+| Execution and failure policy | DONE `5066513` |
+| Built-in migration | DONE `5066513` |
+| Local split and isolation | DONE `6b2f6b9` |
+| Frontend localization and replay | DONE `6b2f6b9` |
+| Authoring, API and verification docs | DONE ([authoring](../SCENARIOS.md), [testing](../TESTING.md))
+| Final checks, visual review and PR | IN PROGRESS |
 
 Checks: `git fetch origin main` confirmed the base. Java 21 `./mvnw -B clean verify`
 passed before migration, including original scenario tests and 144 golden fingerprints.
-Measured both original dev fixtures (see baseline). Frontend checks NOT RUN.
+Measured both original dev fixtures (see baseline).
 
 Catalog, API and execution checkpoint: 10 core and 51 backend tests passed via
 `./mvnw -B -pl backend -am -Dtest=ScenarioBaselineTest,ScenarioCatalogTest,HashMapScenarioBehaviorTest,ArrayListScenarioBehaviorTest,ArrayListApiTest,CompactTraceRegistryTest,LocalizationEventContractTest,HashMapEngineTest,SessionStoreTest -Dsurefire.failIfNoSpecifiedTests=false test`.
@@ -39,5 +40,11 @@ local profile active. Vitest passed (137 tests), including legacy catalog string
 and event-driven focus. Live preview is available at http://127.0.0.1:5173/.
 Manual desktop/mobile visual approval and exact-head GitHub Verify are pending.
 
-**Next action:** Finish OpenAPI, authoring and verification docs, rerun final
-local checks and present the preview for owner approval before opening the PR.
+Startup tests also prove that adding a valid resource is enough to register a
+scenario and that invalid YAML fails Spring startup. Local checks for the final
+candidate, manual desktop/mobile approval, PR creation and exact-head GitHub
+Verify are pending. The pull request must target `main` and include `Closes #60`.
+
+**Next action:** Run the local validation commands from
+[TESTING.md](../TESTING.md), then present the exact candidate preview for visual
+approval and publish the single PR when approved.

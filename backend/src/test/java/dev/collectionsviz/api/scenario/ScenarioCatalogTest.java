@@ -5,10 +5,16 @@ import dev.collectionsviz.core.protocol.InputException;
 import dev.collectionsviz.core.protocol.command.Element;
 import dev.collectionsviz.core.protocol.command.KeyType;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -46,6 +52,37 @@ class ScenarioCatalogTest {
         assertThrows(UnsupportedOperationException.class, () -> catalog.list(CollectionType.HASH_MAP).clear());
         assertEquals("UNKNOWN_SCENARIO", assertThrows(InputException.class,
                 () -> catalog.require(CollectionType.ARRAY_LIST, "treeify")).reason());
+    }
+
+    @Test
+    void startupDiscoversNewFilesAndRejectsBadDefinitions(@TempDir Path resources) throws Exception {
+        var path = Files.createDirectories(resources.resolve("scenarios/arraylist")).resolve("test.yaml");
+        Files.writeString(path, VALID.replace("order: 1", "order: 100"));
+        try (var loader = new URLClassLoader(new URL[]{resources.toUri().toURL()}, getClass().getClassLoader())) {
+            var runner = new ApplicationContextRunner().withClassLoader(loader).withUserConfiguration(ScenarioCatalog.class);
+            runner.run(context -> {
+                assertNull(context.getStartupFailure());
+                var catalog = context.getBean(ScenarioCatalog.class);
+                assertEquals("test", catalog.list(CollectionType.ARRAY_LIST).getLast().id());
+                assertEquals("Example", catalog.list(CollectionType.ARRAY_LIST).getLast().en().title());
+                assertEquals(3, catalog.require(CollectionType.ARRAY_LIST, "test").operations().size());
+            });
+
+            Files.writeString(path, VALID.replace("order: 1", "order: 100\nunknown: true"));
+            runner.run(context -> {
+                var cause = context.getStartupFailure();
+                assertNotNull(cause);
+                while (cause.getCause() != null) cause = cause.getCause();
+                assertTrue(cause.getMessage().contains("Unknown field unknown"));
+            });
+        }
+    }
+
+    @Test
+    void rejectsScenariosExceedingTheOperationBudget() {
+        var yaml = VALID + "  - {type: CLEAR}\n".repeat(62);
+        assertTrue(assertThrows(IllegalArgumentException.class, () -> parse(yaml))
+                .getMessage().contains("operations must contain"));
     }
 
     @Test

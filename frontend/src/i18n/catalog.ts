@@ -33,7 +33,7 @@ export const ru = {
   emptyBucket: "пустой",
   rangeSourceSuffix: "; источник диапазона",
   rangeTargetSuffix: "; приёмник диапазона",
-  scenarioFocus: "К ключевому кадру split",
+  scenarioFocus: "К ключевому кадру",
 
   ...errorRu,
   nodeTitle: "УЗЕЛ",
@@ -82,7 +82,7 @@ export const en: Catalog = {
   emptyBucket: "empty",
   rangeSourceSuffix: "; source range",
   rangeTargetSuffix: "; destination range",
-  scenarioFocus: "Go to the key split frame",
+  scenarioFocus: "Go to the key frame",
 
   ...errorEn,
   nodeTitle: "NODE",

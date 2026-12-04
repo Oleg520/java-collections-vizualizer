@@ -65,15 +65,15 @@ public final class ArrayListEngine implements CollectionEngine<ArrayListSnapshot
     }
 
     public ArrayListEngine(Integer capacity) {
-        if (capacity != null && (capacity < 0 || capacity > MAX_CAPACITY))
-            throw new InputException("ARRAY_INITIAL_CAPACITY",
-                    "Начальная ёмкость: 0.." + MAX_CAPACITY + "; отсутствие — default constructor", "limit",
-                    MAX_CAPACITY);
         initialCapacity = capacity;
         fresh(capacity);
     }
 
     private void fresh(Integer capacity) {
+        if (capacity != null && (capacity < 0 || capacity > MAX_CAPACITY))
+            throw new InputException("ARRAY_INITIAL_CAPACITY",
+                    "Начальная ёмкость: 0.." + MAX_CAPACITY + "; отсутствие — default constructor", "limit",
+                    MAX_CAPACITY);
         defaultEmpty = capacity == null;
         elementData = new Object[capacity == null ? 0 : capacity];
         ids = new long[elementData.length];

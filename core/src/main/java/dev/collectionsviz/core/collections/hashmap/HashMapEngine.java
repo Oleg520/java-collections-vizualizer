@@ -32,15 +32,15 @@ public final class HashMapEngine implements CollectionEngine<HashMapSnapshot> {
     }
 
     public HashMapEngine(int initialCapacity) {
-        // API constructor choices are a teaching policy, not OpenJDK limits.
-        if (initialCapacity != 0 && initialCapacity != 16 && initialCapacity != 32 && initialCapacity != 64)
-            throw new InputException("HASHMAP_INITIAL_CAPACITY",
-                    "Начальная ёмкость: 16, 32 или 64 (0 — стандартный конструктор)");
         this.initialCapacity = initialCapacity;
         fresh(initialCapacity);
     }
 
     private void fresh(int capacity) {
+        // API constructor choices are a teaching policy, not OpenJDK limits.
+        if (capacity != 0 && capacity != 16 && capacity != 32 && capacity != 64)
+            throw new InputException("HASHMAP_INITIAL_CAPACITY",
+                    "Начальная ёмкость: 16, 32 или 64 (0 — стандартный конструктор)");
         map = new InstrumentedHashMap<>(capacity, () -> nextId++, () -> nextObjectId++, this::record);
         collisionHashes.clear();
     }

@@ -32,7 +32,6 @@ import java.util.Set;
 final class ScenarioLoader {
     private static final int MAX_FILES = 64;
     private static final int MAX_BYTES = 32 * 1024;
-    private static final int MAX_OPERATIONS = 64;
 
     private static final YAMLMapper YAML = YAMLMapper.builder(YAMLFactory.builder()
                     .streamReadConstraints(StreamReadConstraints.builder().maxNestingDepth(12)
@@ -117,8 +116,8 @@ final class ScenarioLoader {
         };
         var focus = root.has("focus") ? focus(root.get("focus")) : null;
         var commands = root.get("operations");
-        if (!commands.isArray() || commands.isEmpty() || commands.size() > MAX_OPERATIONS)
-            throw invalid("operations must contain 1.." + MAX_OPERATIONS + " commands");
+        if (!commands.isArray() || commands.isEmpty() || commands.size() > ScenarioDefinition.MAX_OPERATIONS)
+            throw invalid("operations must contain 1.." + ScenarioDefinition.MAX_OPERATIONS + " commands");
         var operations = new ArrayList<Operation>();
         // Equal scenario string literals shared a reference in the original Java definitions.
         var stringKeys = new HashMap<String, String>();

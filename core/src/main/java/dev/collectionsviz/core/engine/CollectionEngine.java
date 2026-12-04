@@ -13,6 +13,9 @@ public interface CollectionEngine<S> {
 
     void executeUnrecorded(Operation operation);
 
-    /** A scenario RESET uses its own constructor without changing the session constructor. */
+    /**
+     * A scenario RESET uses its own constructor without changing the session constructor.
+     * Returns a trace only when capture is enabled.
+     */
     Trace<S> resetForScenario(Integer capacity, boolean capture);
 }

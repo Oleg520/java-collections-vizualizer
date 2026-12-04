@@ -21,6 +21,7 @@ paths:
   /scenarios:
     get:
       operationId: listScenarios
+      description: Returns available scenarios in catalog order, with Russian and English display metadata.
       responses:
         '200':
           description: Success
@@ -266,7 +267,7 @@ paths:
                 - $ref: '#/components/schemas/CompactSessionTrace'
                 - $ref: '#/components/schemas/CompactArraySessionTrace'
         '400':
-          description: Invalid input
+          description: Invalid input, including UNKNOWN_SCENARIO for an ID unavailable to this collection.
           content:
             application/json:
               schema:
@@ -295,6 +296,8 @@ paths:
                 $ref: '#/components/schemas/Error'
         '429':
           $ref: '#/components/responses/RateLimited'
+        '500':
+          description: Unexpected scenario execution failure. The session is invalidated before another request can use it.
         '503':
           description: Session limit reached
           content:
@@ -323,27 +326,11 @@ paths:
       - in: path
         name: name
         required: true
+        description: Scenario ID from the catalog for this session's collection.
         schema:
           type: string
-          enum:
-          - insert
-          - collision
-          - update
-          - resize
-          - treeify
-          - why-no-tree
-          - tree-search
-          - tree-remove
-          - bucket-lifecycle
-          - first-add
-          - explicit-zero
-          - growth
-          - insert-middle
-          - remove-middle
-          - read-replace
-          - nulls
-          - capacity
-          - linear-search
+          pattern: '^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$'
+          maxLength: 64
       - in: query
         name: encoding
         required: false
@@ -826,12 +813,34 @@ components:
           type: string
         title:
           type: string
+          description: Legacy title derived from ru.title.
         description:
           type: string
-      required:
-      - id
-      - title
-      - description
+          description: Legacy description derived from ru.description.
+        ru:
+          $ref: '#/components/schemas/ScenarioText'
+        en:
+          $ref: '#/components/schemas/ScenarioText'
+        focus:
+          type: object
+          description: First matching event and step.details.context in a captured trace.
+          additionalProperties: false
+          properties:
+            event:
+              type: string
+            context:
+              type: string
+          required: [event, context]
+      required: [id, title, description, ru, en]
+    ScenarioText:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+      required: [title, description]
     CreateRequest:
       type: object
       additionalProperties: false
