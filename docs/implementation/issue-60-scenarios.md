@@ -30,6 +30,12 @@ A separate Maven Verify passed with one extra ArrayList YAML, an explicit RESET
 inside its command list, and a temporary order and title edit in HashMap.
 The probe and edits were restored before the clean build.
 
+The final independent review found a shared client creation-rate limit in
+`PublicScenarioApiTest`. With 64 valid definitions (46 temporary files), the
+original contract returned HTTP 429 after 30 creations. With a creation budget
+set only on that test context, `./mvnw -B clean verify` passed all 64 cases and
+the packaged JAR test. The temporary files were removed.
+
 See [architecture](../ARCHITECTURE.md#каталог-сценариев-60), [authoring](../SCENARIOS.md)
 and [regressions](../TESTING.md#автоматические-регрессии). The workflow result for the
 current merge candidate is available in the [PR checks](https://github.com/Oleg520/java-collections-vizualizer/pull/93/checks).

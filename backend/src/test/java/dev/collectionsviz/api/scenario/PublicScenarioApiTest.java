@@ -33,7 +33,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest(properties = "visualizer.max-sessions-per-client=128")
+// One session per definition. Give the contract its own budget for a full 64-file catalog.
+@SpringBootTest(properties = {
+        "visualizer.max-sessions-per-client=128",
+        "visualizer.limits.session-creations=128"
+})
 @AutoConfigureMockMvc
 class PublicScenarioApiTest {
     private static final String API = "/api/v1";
