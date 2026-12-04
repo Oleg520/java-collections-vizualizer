@@ -44,9 +44,10 @@ path and activation and are excluded from release packaging.
   to preserve the Java reference-comparison event. Scenario RESET retains
   physical IDs and the session's configured RESET constructor. Execution errors
   invalidate the session before unlocking it.
-- Exact-head GitHub Verify and manual desktop/mobile approval are pending.
-  The candidate is in the dedicated worktree. The dev preview is at
-  http://127.0.0.1:5173/. No push or PR has been made before visual approval.
+- The owner approved the local desktop/mobile preview for PR publication.
+  The dev preview remains available at http://127.0.0.1:5173/. Local checks
+  passed on candidate `1b7db8d567a5906cef0fde11227b14ca1d39f1cf`.
+- Exact-head GitHub Verify is pending.
 
-**Next action:** After visual approval, push `feat/60-yaml-scenarios`, open the
-single PR targeting `main` with `Closes #60`, and verify the exact GitHub candidate.
+**Next action:** Push `feat/60-yaml-scenarios`, open the single PR targeting
+`main` with `Closes #60`, and verify the exact GitHub candidate.
