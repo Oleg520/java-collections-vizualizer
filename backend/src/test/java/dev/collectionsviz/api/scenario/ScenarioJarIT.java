@@ -66,7 +66,7 @@ class ScenarioJarIT {
                         json.createObjectNode().put("collection", collection.name()).toString());
                 assertEquals(201, create.statusCode());
                 var session = base + "/sessions/" + json.readTree(create.body()).get("id").asText();
-                for (var id : List.of("unknown-scenario", "local-split-6-7", "local-split-2-7")) {
+                for (var id : List.of("_unknown", "local-split-6-7", "local-split-2-7")) {
                     var hidden = send(client, scenario(session, id), "{\"expectedRevision\":0}");
                     assertEquals(400, hidden.statusCode());
                     assertEquals("UNKNOWN_SCENARIO", json.readTree(hidden.body()).path("reason").asText());
