@@ -56,3 +56,18 @@ path and activation and are excluded from release packaging.
 
 **Next action:** Review the PR. Scenario authoring and operational checks are
 documented in [SCENARIOS.md](../SCENARIOS.md) and [TESTING.md](../TESTING.md).
+
+## Owner-approved follow-up
+
+Started from PR head `d3759cfc7d8f548e68d2a44c5b59e508463d775f`.
+The [updated issue](https://github.com/Oleg520/java-collections-vizualizer/issues/60)
+supersedes the local split UI and permanent baseline fixture requirements.
+
+| Phase | Status |
+| --- | --- |
+| Remove local split UI and runtime | IN PROGRESS |
+| Isolate mechanism tests and retain migration evidence | TODO |
+| Public scenario and packaged JAR contracts | TODO |
+| Docs and exact-head Verify | TODO |
+
+**Next action:** Remove the dedicated split paths and keep independent split regressions.
