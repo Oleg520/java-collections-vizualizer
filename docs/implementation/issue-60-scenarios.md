@@ -13,15 +13,17 @@ path and activation and are excluded from release packaging.
 
 | Phase | Status |
 | --- | --- |
-| Baseline and contracts | IN PROGRESS |
-| YAML loader and immutable catalog | TODO |
+| Baseline and contracts | DONE ([baseline](../verification/scenarios/baseline.md)) |
+| YAML loader and immutable catalog | IN PROGRESS |
 | Execution and failure policy | TODO |
 | Built-in migration | TODO |
 | Local split and isolation | TODO |
 | Frontend localization and replay | TODO |
 | Regressions, docs, visual review and PR | TODO |
 
-Checks: `git fetch origin main` confirmed the base. Application checks NOT RUN.
+Checks: `git fetch origin main` confirmed the base. Java 21 `./mvnw -B clean verify`
+passed before migration, including original scenario tests and 144 golden fingerprints.
+Measured both original dev fixtures (see baseline). Frontend checks NOT RUN.
 
-**Next action:** Capture complete baseline trace fingerprints from the old engines
-before changing their scenario implementations.
+**Next action:** Implement the framework-independent executor and the strict YAML
+catalog, then switch the API and migrate the 18 built-ins.
