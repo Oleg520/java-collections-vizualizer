@@ -1,5 +1,7 @@
 package dev.collectionsviz.api;
 
+import dev.collectionsviz.core.registry.CollectionRegistry;
+import dev.collectionsviz.api.scenario.ScenarioFixtures;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import dev.collectionsviz.core.collections.arraylist.ArrayListEngine;
@@ -41,8 +43,8 @@ class LocalizationEventContractTest {
 
     @Test
     void realJavaEventVariantsMatchTheSharedFixture() throws Exception {
-        for (var scenario : HashMapEngine.SCENARIOS) collect(new HashMapEngine().scenario(scenario.id()).steps());
-        for (var scenario : ArrayListEngine.SCENARIOS) collect(new ArrayListEngine().scenario(scenario.id()).steps());
+        for (var scenario : ScenarioFixtures.CATALOG.list(CollectionRegistry.HASH_MAP.type())) collect(ScenarioFixtures.trace(CollectionRegistry.HASH_MAP, scenario.id()).steps());
+        for (var scenario : ScenarioFixtures.CATALOG.list(CollectionRegistry.ARRAY_LIST.type())) collect(ScenarioFixtures.trace(CollectionRegistry.ARRAY_LIST, scenario.id()).steps());
         var map = new HashMapEngine(16);
         collect(map.execute(new Operation(OperationType.RESET, null, null)).steps());
         collect(map.execute(new Operation(OperationType.GET, KeySpec.string("missing"), null)).steps());
@@ -51,7 +53,8 @@ class LocalizationEventContractTest {
                 new KeySpec(dev.collectionsviz.core.protocol.command.KeyType.NULL, null, null), null)).steps());
         collect(map.execute(new Operation(OperationType.PUT,
                 new KeySpec(dev.collectionsviz.core.protocol.command.KeyType.NULL, null, null), "null-key")).steps());
-        collect(map.scenario("treeify").steps());
+        collect(dev.collectionsviz.core.scenario.ScenarioExecutor.execute(
+                ScenarioFixtures.CATALOG.require(CollectionRegistry.HASH_MAP.type(), "treeify"), map).steps());
         collect(map.execute(new Operation(OperationType.PUT, KeySpec.collision("K10", 42), "value")).steps());
         // Asymmetric tree split exercises both Java partition reasons and in-flight treeification.
         for (int low : List.of(6, 2)) {

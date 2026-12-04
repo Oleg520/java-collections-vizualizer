@@ -1,5 +1,6 @@
 package dev.collectionsviz.api.trace;
 
+import dev.collectionsviz.api.scenario.ScenarioFixtures;
 import dev.collectionsviz.api.dto.SessionTrace;
 import dev.collectionsviz.api.trace.hashmap.CompactTrace;
 import dev.collectionsviz.api.trace.arraylist.CompactArrayTrace;
@@ -28,18 +29,18 @@ class CompactTraceRegistryTest {
 
     @Test
     void registeredEncodersPreserveJsonForEveryScenario() throws Exception {
-        for (var scenario : CollectionRegistry.HASH_MAP.scenarios()) {
+        for (var scenario : ScenarioFixtures.CATALOG.list(CollectionRegistry.HASH_MAP.type())) {
             var source = new SessionTrace<>(2, UUID.randomUUID(), 7,
-                    CollectionRegistry.HASH_MAP.create(null).scenario(scenario.id()));
+                    ScenarioFixtures.trace(CollectionRegistry.HASH_MAP, scenario.id()));
             var expected = CompactTrace.encode(source);
             var actual = CompactTraceRegistry.STANDARD.encode(source);
             assertEquals(expected, actual);
             assertEquals(json.writeValueAsString(expected), json.writeValueAsString(actual));
             assertEquals("node-table-v2", ((CompactTrace) actual).encoding());
         }
-        for (var scenario : CollectionRegistry.ARRAY_LIST.scenarios()) {
+        for (var scenario : ScenarioFixtures.CATALOG.list(CollectionRegistry.ARRAY_LIST.type())) {
             var source = new SessionTrace<>(1, UUID.randomUUID(), 7,
-                    CollectionRegistry.ARRAY_LIST.create(null).scenario(scenario.id()));
+                    ScenarioFixtures.trace(CollectionRegistry.ARRAY_LIST, scenario.id()));
             var expected = CompactArrayTrace.encode(source);
             var actual = CompactTraceRegistry.STANDARD.encode(source);
             assertEquals(expected, actual);
@@ -51,7 +52,7 @@ class CompactTraceRegistryTest {
     @Test
     void passesValidatedTraceDirectlyToEncoder() {
         var source = new SessionTrace<>(2, UUID.randomUUID(), 7,
-                CollectionRegistry.HASH_MAP.create(null).scenario("treeify"));
+                ScenarioFixtures.trace(CollectionRegistry.HASH_MAP, "treeify"));
         var registry = new CompactTraceRegistry(List.of(
                 new CompactTraceRegistry.Registration<>(CollectionRegistry.HASH_MAP, response -> {
                     assertSame(source, response);
@@ -66,7 +67,7 @@ class CompactTraceRegistryTest {
         var binding = new CompactTraceRegistry.Registration<>(CollectionRegistry.HASH_MAP, CompactTrace::encode);
         assertThrows(IllegalArgumentException.class, () -> new CompactTraceRegistry(List.of(binding, binding)));
         var source = new SessionTrace<>(1, UUID.randomUUID(), 1,
-                CollectionRegistry.ARRAY_LIST.create(null).scenario("growth"));
+                ScenarioFixtures.trace(CollectionRegistry.ARRAY_LIST, "growth"));
         assertThrows(IllegalArgumentException.class, () -> new CompactTraceRegistry(List.of(binding)).encode(source));
         var trace = source.trace();
         var unknown = new Trace<>(trace.schemaVersion(), "BOGUS", trace.operation(), trace.result(),
@@ -78,7 +79,7 @@ class CompactTraceRegistryTest {
 
     @Test
     void checksAllSnapshotTypesAtTheEncodingBoundary() {
-        var trace = CollectionRegistry.ARRAY_LIST.create(null).scenario("growth");
+        var trace = ScenarioFixtures.trace(CollectionRegistry.ARRAY_LIST, "growth");
         var map = CollectionRegistry.HASH_MAP.create(null).snapshot();
         assertWrongSnapshots(map, trace.steps(), trace.committed(), trace);
         assertWrongSnapshots(trace.before(), trace.steps(), map, trace);

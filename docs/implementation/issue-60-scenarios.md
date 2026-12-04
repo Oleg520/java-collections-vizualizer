@@ -15,20 +15,22 @@ path and activation and are excluded from release packaging.
 | --- | --- |
 | Baseline and contracts | DONE ([baseline](../verification/scenarios/baseline.md)) |
 | YAML loader and immutable catalog | DONE |
-| Execution and failure policy | IN PROGRESS |
-| Built-in migration | IN PROGRESS |
+| Execution and failure policy | DONE |
+| Built-in migration | DONE |
 | Local split and isolation | IN PROGRESS |
-| Frontend localization and replay | TODO |
+| Frontend localization and replay | IN PROGRESS |
 | Regressions, docs, visual review and PR | TODO |
 
 Checks: `git fetch origin main` confirmed the base. Java 21 `./mvnw -B clean verify`
 passed before migration, including original scenario tests and 144 golden fingerprints.
 Measured both original dev fixtures (see baseline). Frontend checks NOT RUN.
 
-Catalog checkpoint: `./mvnw -B -pl backend -am -Dtest=ScenarioCatalogTest
--Dsurefire.failIfNoSpecifiedTests=false test` passed (25 tests). YAML resources
-and typed executor are in place. The API still calls the original engines' scenario
-dispatch at this checkpoint, so parity and package isolation remain open.
+Catalog, API and execution checkpoint: 10 core and 51 backend tests passed via
+`./mvnw -B -pl backend -am -Dtest=ScenarioBaselineTest,ScenarioCatalogTest,HashMapScenarioBehaviorTest,ArrayListScenarioBehaviorTest,ArrayListApiTest,CompactTraceRegistryTest,LocalizationEventContractTest,HashMapEngineTest,SessionStoreTest -Dsurefire.failIfNoSpecifiedTests=false test`.
+All 144 golden fingerprints matched. The loader pools equal HashMap string key
+literals within each definition to preserve the Java reference-comparison event.
+Validated scenarios run in the current engine under its session lock. Exceptions
+after execution starts remove the session before the lock is released.
 
-**Next action:** Route scenario requests through the catalog and invalidate sessions
-on execution failure. Remove legacy engine dispatch and run the fixed golden checks.
+**Next action:** Wire catalog metadata and focused playback into React, then verify
+dev HTTP behavior and packaged JAR isolation.

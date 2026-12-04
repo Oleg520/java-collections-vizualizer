@@ -1,5 +1,7 @@
 package dev.collectionsviz.api.scenario;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 import dev.collectionsviz.core.protocol.CollectionType;
 import dev.collectionsviz.core.protocol.InputException;
 import dev.collectionsviz.core.scenario.ScenarioDefinition;
@@ -21,7 +23,7 @@ public final class ScenarioCatalog {
     public record Focus(String event, String context) {
     }
 
-    public record Metadata(String id, Text ru, Text en, Focus focus) {
+    public record Metadata(String id, Text ru, Text en, @JsonInclude(JsonInclude.Include.NON_NULL) Focus focus) {
         public String getTitle() {
             return ru.title();
         }

@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.List;
 import java.util.Set;
 
@@ -118,9 +120,11 @@ final class ScenarioLoader {
         if (!commands.isArray() || commands.isEmpty() || commands.size() > MAX_OPERATIONS)
             throw invalid("operations must contain 1.." + MAX_OPERATIONS + " commands");
         var operations = new ArrayList<Operation>();
+        // Equal scenario string literals shared a reference in the original Java definitions.
+        var stringKeys = new HashMap<String, String>();
         for (var command : commands) {
             try {
-                operations.add(operation(collection, command));
+                operations.add(operation(collection, command, stringKeys));
             } catch (IllegalArgumentException exception) {
                 throw invalid("Operation " + (operations.size() + 1) + ": " + exception.getMessage());
             }
@@ -147,7 +151,7 @@ final class ScenarioLoader {
         return new ScenarioCatalog.Focus(text(node.get("event"), 64), text(node.get("context"), 64));
     }
 
-    private static Operation operation(CollectionType collection, JsonNode node) {
+    private static Operation operation(CollectionType collection, JsonNode node, Map<String, String> stringKeys) {
         var type = enumeration(OperationType.class, node.get("type"));
         var arguments = switch (type) {
             case PUT -> Set.of("key", "value");
@@ -168,14 +172,14 @@ final class ScenarioLoader {
         var required = new HashSet<>(arguments);
         required.add("type");
         fields(node, required, Set.of());
-        return new Operation(type, node.has("key") ? key(node.get("key")) : null,
+        return new Operation(type, node.has("key") ? key(node.get("key"), stringKeys) : null,
                 node.hasNonNull("value") ? string(node.get("value"), 128) : null,
                 node.has("index") ? integer(node.get("index")) : null,
                 node.has("element") ? element(node.get("element")) : null,
                 node.has("minCapacity") ? integer(node.get("minCapacity")) : null);
     }
 
-    private static KeySpec key(JsonNode node) {
+    private static KeySpec key(JsonNode node, Map<String, String> stringKeys) {
         var type = enumeration(KeyType.class, node.get("type"));
         return switch (type) {
             case NULL -> {
@@ -184,8 +188,10 @@ final class ScenarioLoader {
             }
             case STRING, INTEGER -> {
                 fields(node, Set.of("type", "value"), Set.of());
-                yield new KeySpec(type, type == KeyType.STRING ? string(node.get("value"), 64)
-                        : Integer.toString(integer(node.get("value"))), null);
+                if (type == KeyType.INTEGER)
+                    yield new KeySpec(type, Integer.toString(integer(node.get("value"))), null);
+                var value = string(node.get("value"), 64);
+                yield KeySpec.string(stringKeys.computeIfAbsent(value, literal -> literal));
             }
             case COLLISION -> {
                 fields(node, Set.of("type", "value", "hashCodeOverride"), Set.of());

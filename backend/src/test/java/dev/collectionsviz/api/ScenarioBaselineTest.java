@@ -1,6 +1,8 @@
 package dev.collectionsviz.api;
 
 import com.fasterxml.jackson.databind.MapperFeature;
+import dev.collectionsviz.api.scenario.ScenarioFixtures;
+import dev.collectionsviz.core.scenario.ScenarioExecutor;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import dev.collectionsviz.core.protocol.CollectionType;
@@ -38,12 +40,12 @@ class ScenarioBaselineTest {
                     ? new Operation(OperationType.PUT, KeySpec.string("baseline"), "seed")
                     : Operation.array(OperationType.ADD, null, Element.of("seed"), null);
             var reset = new Operation(OperationType.RESET, null, null);
-            for (var scenario : definition.scenarios()) {
+            for (var scenario : ScenarioFixtures.CATALOG.list(type)) {
                 for (Integer capacity : variants) {
                     var engine = definition.create(capacity);
                     for (boolean seeded : List.of(false, true)) {
                         if (seeded) engine.execute(seed);
-                        var trace = engine.scenario(scenario.id());
+                        var trace = ScenarioExecutor.execute(ScenarioFixtures.CATALOG.require(type, scenario.id()), engine);
                         var resetTrace = engine.execute(reset);
                         var next = engine.execute(seed);
                         var bytes = json.writeValueAsBytes(List.of(trace, resetTrace, next));

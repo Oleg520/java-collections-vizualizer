@@ -10,8 +10,7 @@ import dev.collectionsviz.api.dto.SessionState;
 import dev.collectionsviz.api.session.SessionStore;
 import dev.collectionsviz.api.error.ApiException;
 import dev.collectionsviz.api.trace.CompactTraceRegistry;
-import dev.collectionsviz.core.registry.CollectionRegistry;
-import dev.collectionsviz.core.protocol.Scenario;
+import dev.collectionsviz.api.scenario.ScenarioCatalog;
 import dev.collectionsviz.core.protocol.CollectionType;
 
 import java.util.*;
@@ -27,12 +26,14 @@ import org.springframework.web.bind.annotation.*;
 public class ApiController {
     private final SessionStore sessions;
     private final BuildProperties build;
+    private final ScenarioCatalog scenarios;
     private final boolean allowFullTrace;
 
-    public ApiController(SessionStore sessions, BuildProperties build,
+    public ApiController(SessionStore sessions, BuildProperties build, ScenarioCatalog scenarios,
                          @Value("${visualizer.allow-full-trace}") boolean allowFullTrace) {
         this.sessions = sessions;
         this.build = build;
+        this.scenarios = scenarios;
         this.allowFullTrace = allowFullTrace;
     }
 
@@ -51,8 +52,8 @@ public class ApiController {
     }
 
     @GetMapping("/scenarios")
-    public List<Scenario> scenarios(@RequestParam(defaultValue = "HASH_MAP") CollectionType collection) {
-        return CollectionRegistry.STANDARD.require(collection).scenarios();
+    public List<ScenarioCatalog.Metadata> scenarios(@RequestParam(defaultValue = "HASH_MAP") CollectionType collection) {
+        return scenarios.list(collection);
     }
 
     @PostMapping("/sessions")

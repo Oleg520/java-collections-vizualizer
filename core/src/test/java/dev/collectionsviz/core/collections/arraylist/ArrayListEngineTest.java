@@ -209,59 +209,6 @@ class ArrayListEngineTest {
     }
 
     @Test
-    void allScenariosAreIndependentAndResetKeepsSessionConstructor() {
-        for (var scenario : ArrayListEngine.SCENARIOS) {
-            var e = new ArrayListEngine(5);
-            add(e, "unrelated");
-            var trace = e.scenario(scenario.id());
-            invariant(trace.committed());
-            var fresh = new ArrayListEngine(5).scenario(scenario.id());
-            assertEquals(contents(fresh.committed()), contents(trace.committed()));
-            assertEquals(fresh.committed().capacity(), trace.committed().capacity());
-            for (int i = 0; i < trace.steps().size(); i++) assertEquals(i, trace.steps().get(i).index());
-            run(e, RESET);
-            assertEquals(5, e.snapshot().capacity());
-            assertEquals(0, e.snapshot().size());
-        }
-    }
-
-    @Test
-    void scenarioTracesOnlyContainArgumentsOfTheExecutedOperation() {
-        assertScenarioOperations("read-replace", List.of(
-                Operation.array(RESET, null, null, null),
-                Operation.array(ADD, null, Element.of("A"), null),
-                Operation.array(ADD, null, Element.of("B"), null),
-                Operation.array(ADD, null, Element.of("C"), null),
-                Operation.array(GET_AT, 1, null, null),
-                Operation.array(SET_AT, 1, Element.of(42), null)));
-        assertScenarioOperations("capacity", List.of(
-                Operation.array(RESET, null, null, null),
-                Operation.array(ENSURE_CAPACITY, null, null, 10),
-                Operation.array(ADD, null, Element.of("A"), null),
-                Operation.array(ENSURE_CAPACITY, null, null, 24),
-                Operation.array(TRIM_TO_SIZE, null, null, null),
-                Operation.array(CLEAR, null, null, null),
-                Operation.array(TRIM_TO_SIZE, null, null, null),
-                Operation.array(ADD, null, Element.of("B"), null)));
-        assertScenarioOperations("nulls", List.of(
-                Operation.array(RESET, null, null, null),
-                Operation.array(ADD, null, Element.of(null), null),
-                Operation.array(ADD, null, Element.of("null"), null),
-                Operation.array(ADD, null, Element.of(null), null),
-                Operation.array(GET_AT, 0, null, null),
-                Operation.array(SET_AT, 2, Element.of(null), null),
-                Operation.array(REMOVE_AT, 2, null, null)));
-    }
-
-    private static void assertScenarioOperations(String name, List<Operation> expected) {
-        var trace = new ArrayListEngine().scenario(name);
-        assertEquals(expected,
-                trace.steps().stream().filter(s -> s.event().equals("OPERATION_STARTED")).map(Step::operation)
-                        .toList());
-        for (var step : trace.steps()) assertTrue(expected.contains(step.operation()), step.operation().toString());
-    }
-
-    @Test
     void extraneousElementsAreRejectedBeforeMutationIncludingTypedNull() {
         var e = new ArrayListEngine();
         add(e, "keep");

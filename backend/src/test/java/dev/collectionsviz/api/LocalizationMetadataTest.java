@@ -1,10 +1,11 @@
 package dev.collectionsviz.api;
 
+import dev.collectionsviz.core.registry.CollectionRegistry;
+import dev.collectionsviz.api.scenario.ScenarioFixtures;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import dev.collectionsviz.api.dto.ErrorResponse;
 import dev.collectionsviz.api.web.ApiErrors;
 import dev.collectionsviz.core.collections.arraylist.ArrayListEngine;
-import dev.collectionsviz.core.collections.hashmap.HashMapEngine;
 import dev.collectionsviz.core.protocol.InputException;
 import dev.collectionsviz.core.protocol.command.Operation;
 import dev.collectionsviz.core.protocol.command.OperationType;
@@ -40,7 +41,7 @@ class LocalizationMetadataTest {
 
     @Test
     void realTreeEventsDescribeTheirAmbiguousVariants() {
-        var trace = new HashMapEngine().scenario("treeify");
+        var trace = ScenarioFixtures.trace(CollectionRegistry.HASH_MAP, "treeify");
         for (var step : trace.steps()) {
             if (step.event().equals("TREE_RECOLORED")) assertNotNull(step.details().get("reason"));
             if (step.event().equals("TREE_DIRECTION")) assertNotNull(step.details().get("context"));

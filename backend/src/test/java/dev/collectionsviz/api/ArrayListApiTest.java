@@ -15,6 +15,8 @@ import dev.collectionsviz.core.protocol.command.Element;
 import dev.collectionsviz.core.collections.arraylist.Buffer;
 import dev.collectionsviz.core.collections.arraylist.ArrayListSnapshot;
 import dev.collectionsviz.core.collections.arraylist.ArrayListEngine;
+import dev.collectionsviz.api.scenario.ScenarioFixtures;
+import dev.collectionsviz.core.registry.CollectionRegistry;
 
 import java.time.Clock;
 import java.util.*;
@@ -143,9 +145,10 @@ class ArrayListApiTest {
 
     @Test
     void compactRoundTripEveryScenarioAndMaximumSearchBudget() throws Exception {
-        var engine = new ArrayListEngine();
-        for (var scenario : ArrayListEngine.SCENARIOS) checkTrace(engine.scenario(scenario.id()));
-        engine = new ArrayListEngine(256);
+        var arrayList = CollectionRegistry.ARRAY_LIST;
+        for (var scenario : ScenarioFixtures.CATALOG.list(arrayList.type()))
+            checkTrace(ScenarioFixtures.trace(arrayList, scenario.id()));
+        var engine = new ArrayListEngine(256);
         for (int i = 0; i < 128; i++)
             engine.execute(Operation.array(OperationType.ADD, null, Element.of("\0".repeat(128)), null));
         var search = engine.execute(Operation.array(OperationType.INDEX_OF, null, Element.of("absent"), null));
