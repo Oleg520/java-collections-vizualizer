@@ -1,6 +1,11 @@
 package dev.collectionsviz.api.session;
 
 import dev.collectionsviz.api.error.ApiException;
+import dev.collectionsviz.api.scenario.ScenarioCatalog;
+import dev.collectionsviz.core.protocol.CollectionType;
+import dev.collectionsviz.core.protocol.InputException;
+import dev.collectionsviz.core.scenario.ScenarioDefinition;
+import java.util.List;
 import dev.collectionsviz.api.support.MutableClock;
 import dev.collectionsviz.core.protocol.command.KeySpec;
 import dev.collectionsviz.core.protocol.command.Operation;
@@ -14,6 +19,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class SessionStoreTest {
     @ParameterizedTest
@@ -51,6 +58,34 @@ class SessionStoreTest {
         store.cleanup();
         assertEquals(404, assertThrows(ApiException.class, () -> store.get(first.id())).status);
         assertNotEquals(first.id(), store.create(0).id());
+    }
+
+    @Test
+    void unknownScenariosLeaveTheSessionIntact() {
+        var store = SessionFixtures.store(60, 1, new MutableClock());
+        var session = store.create(0);
+        var error = assertThrows(InputException.class, () -> store.scenario(session.id(), 0, "missing"));
+        assertEquals("UNKNOWN_SCENARIO", error.reason());
+        assertEquals(session, store.get(session.id()));
+    }
+
+    @Test
+    void aScenarioFailureAfterMutationInvalidatesTheSession() {
+        var catalog = mock(ScenarioCatalog.class);
+        var failing = new ScenarioDefinition(CollectionType.HASH_MAP, "broken", null,
+                List.of(new Operation(OperationType.PUT, KeySpec.string("partial"), "state"),
+                        new Operation(OperationType.GET, null, null)));
+        when(catalog.require(CollectionType.HASH_MAP, "broken")).thenReturn(failing);
+        var store = new SessionStore(60, 1, 0, new MutableClock(), catalog);
+        var session = store.create(0);
+        assertEquals("REVISION_CONFLICT", assertThrows(ApiException.class,
+                () -> store.scenario(session.id(), 1, "broken")).code);
+        assertEquals(session, store.get(session.id()));
+        assertTrue(assertThrows(IllegalStateException.class, () -> store.scenario(session.id(), 0, "broken"))
+                .getMessage().contains("Operation 2 (GET)"));
+        assertEquals("SESSION_NOT_FOUND", assertThrows(ApiException.class, () -> store.get(session.id())).code);
+        assertEquals(0, store.storedSessions());
+        assertNotEquals(session.id(), store.create(0).id());
     }
 
     @Test

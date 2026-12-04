@@ -1,3 +1,4 @@
+import { scenarioText } from "../i18n/scenarios";
 import { eventExplanation } from "../i18n/events";
 import { useI18n } from "../i18n/LocaleProvider";
 import { useState } from "react";
@@ -15,7 +16,7 @@ import {
   StepBack,
   StepForward,
 } from "lucide-react";
-import { type Step } from "../api/types/index";
+import { type Scenario, type Step } from "../api/types/index";
 import type { useTracePlayback } from "./useTracePlayback";
 export function PlaybackPanel({
   playback,
@@ -127,7 +128,7 @@ export function PlaybackPanel({
               {step?.details.formula
                 ? String(step.details.formula)
                 : step
-                  ? `${step.event} · ${operationLabel(step.operation, locale, trace?.collection)}`
+                  ? `${step.event} · ${operationLabel(step.operation)}`
                   : t(
                       "PlaybackPanel.playback_controls_time_not_java_collection",
                     )}
@@ -187,9 +188,11 @@ export function PlaybackPanel({
 
 export function OperationHistory({
   playback: { history, historyIndex },
+  scenarios,
   onSelectHistory,
 }: {
   playback: ReturnType<typeof useTracePlayback>;
+  scenarios: Scenario[];
   onSelectHistory: (index: number) => void;
 }) {
   const { t, locale } = useI18n();
@@ -205,11 +208,20 @@ export function OperationHistory({
         }}
       >
         <option value="-1">{t("PlaybackPanel.current_server_state")}</option>
-        {history.map((t, i) => (
-          <option key={i} value={i}>
-            {i + 1}. {operationLabel(t.operation, locale, t.collection)}
-          </option>
-        ))}
+        {history.map(({ operation }, i) => {
+          const scenario =
+            operation.type === "SCENARIO"
+              ? scenarios.find((item) => item.id === operation.value)
+              : undefined;
+          return (
+            <option key={i} value={i}>
+              {i + 1}.{" "}
+              {scenario
+                ? scenarioText(locale, scenario).title
+                : operationLabel(operation)}
+            </option>
+          );
+        })}
       </select>
       <span>{t("PlaybackPanel.last_12")}</span>
     </div>

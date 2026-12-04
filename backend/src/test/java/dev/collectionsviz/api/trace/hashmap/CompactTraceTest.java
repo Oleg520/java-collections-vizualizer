@@ -6,29 +6,17 @@ import dev.collectionsviz.core.protocol.command.KeySpec;
 import dev.collectionsviz.core.protocol.command.Operation;
 import dev.collectionsviz.core.protocol.command.OperationType;
 import dev.collectionsviz.core.collections.hashmap.HashMapEngine;
-import dev.collectionsviz.core.collections.hashmap.NodeView;
 import dev.collectionsviz.core.collections.hashmap.HashMapSnapshot;
-import dev.collectionsviz.core.collections.hashmap.Bucket;
 
 import java.util.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
+import static dev.collectionsviz.api.trace.CompactTraceDecoders.decode;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CompactTraceTest {
-    static HashMapSnapshot decode(CompactTrace.Frame frame, List<NodeView> pool) {
-        return new HashMapSnapshot(frame.phase(), frame.size(), frame.capacity(), frame.threshold(), frame.loadFactor(),
-                frame.pendingCapacity(), decodeBuckets(frame.buckets(), pool),
-                decodeBuckets(frame.pendingBuckets(), pool));
-    }
-
-    static List<Bucket> decodeBuckets(List<CompactTrace.BucketRefs> buckets, List<NodeView> pool) {
-        return buckets.stream().map(b -> new Bucket(b.index(), b.kind(), b.headId(), b.rootId(),
-                b.nodeRefs().stream().map(pool::get).toList())).toList();
-    }
-
     @Test
     void encodingIsLosslessForEveryFrameIncludingLargeTreeSplit() throws Exception {
         var engine = new HashMapEngine(64);
@@ -74,11 +62,14 @@ class CompactTraceTest {
             for (int i = 0; i < last.steps().size(); i++)
                 assertEquals(last.steps().get(i).snapshot(),
                         decode(encoded.trace().steps().get(i).snapshot(), encoded.nodePool()));
-            var frame = decode(encoded.trace().steps().get(11).snapshot(), encoded.nodePool());
-            var nodes = new ArrayList<NodeView>();
-            frame.buckets().forEach(b -> nodes.addAll(b.nodes()));
-            frame.pendingBuckets().forEach(b -> nodes.addAll(b.nodes()));
-            var copies = nodes.stream().filter(n -> n.id() == (low == 6 ? 4 : 2)).toList();
+            var key = low == 6 ? "L3" : "L1";
+            var copies = encoded.trace().steps().stream()
+                    .filter(step -> step.event().equals("TREE_DIRECTION") && "TREEIFY".equals(step.details().get("context")))
+                    .map(step -> decode(step.snapshot(), encoded.nodePool()))
+                    .map(frame -> java.util.stream.Stream.concat(frame.buckets().stream(), frame.pendingBuckets().stream())
+                            .flatMap(bucket -> bucket.nodes().stream()).filter(node -> key.equals(node.key().value())).toList())
+                    .filter(nodes -> nodes.size() == 2).findFirst().orElseThrow();
+            assertEquals(copies.getFirst().id(), copies.getLast().id());
             assertEquals(2, copies.size());
             assertNotEquals(copies.get(0).objectId(), copies.get(1).objectId());
         }

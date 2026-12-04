@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { ru, en, type MessageKey } from "./catalog";
 import { translate } from "./locale";
 import { errorRu } from "./errorCatalog";
-import { scenarioMessages, scenarioText } from "./scenarios";
+import { scenarioText } from "./scenarios";
 import { eventExplanation, eventMessages } from "./events";
 import type { Step } from "../api/types";
 const root = resolve(import.meta.dirname, "../../..");
@@ -28,36 +28,24 @@ it("covers every backend validation reason", () => {
       );
   }
 });
-it("covers the exact Java scenario IDs, without owning order or execution", () => {
-  for (const [collection, name] of [
-    ["HASH_MAP", "hashmap/HashMapEngine"],
-    ["ARRAY_LIST", "arraylist/ArrayListEngine"],
-  ] as const) {
-    const ids = [
-      ...source(
-        `core/src/main/java/dev/collectionsviz/core/collections/${name}.java`,
-      ).matchAll(/new Scenario\("([^"]+)"/g),
-    ].map((x) => x[1]);
-    expect(
-      Object.keys(scenarioMessages[collection])
-        .filter((id) => !id.startsWith("local-"))
-        .sort(),
-    ).toEqual(ids.sort());
-    for (const id of ids)
-      for (const locale of ["ru", "en"] as const) {
-        const text = scenarioText(locale, collection, id);
-        expect(text.title).not.toContain(`: ${id}`);
-        expect(text.description.trim()).not.toBe("");
-      }
-  }
+it("uses backend text in both languages for scenarios with new IDs", () => {
+  const scenario = {
+    id: "example-added-to-yaml",
+    title: "Старый заголовок",
+    description: "Старое описание",
+    ru: { title: "Пример", description: "Описание" },
+    en: { title: "Example", description: "Description" },
+  };
+  expect(scenarioText("ru", scenario)).toEqual(scenario.ru);
+  expect(scenarioText("en", scenario)).toEqual(scenario.en);
+  expect(scenarioText("ru", scenario)).toEqual(scenario.ru);
 });
-it("localizes the bucket lifecycle scenario in both languages", () => {
-  expect(scenarioText("ru", "HASH_MAP", "bucket-lifecycle").title).toBe(
-    "Жизненный цикл бакета",
-  );
-  expect(scenarioText("en", "HASH_MAP", "bucket-lifecycle").title).toBe(
-    "Bucket lifecycle",
-  );
+
+it("uses the preceding backend's strings in either language", () => {
+  const legacy = { id: "legacy", title: "Сценарий", description: "Описание" };
+  const expected = { title: legacy.title, description: legacy.description };
+  expect(scenarioText("ru", legacy)).toEqual(expected);
+  expect(scenarioText("en", legacy)).toEqual(expected);
 });
 it("covers every real Java fixture variant, ignoring the Russian message", () => {
   const fixture = JSON.parse(

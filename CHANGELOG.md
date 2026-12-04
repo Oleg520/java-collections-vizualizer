@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Move all 18 built-in scenarios and their Russian and English metadata to a
+  backend-owned YAML catalog. A new scenario using supported operations needs
+  one YAML file. Remove the manual split scenarios from the workbench and
+  retain automated structural and compact-trace coverage ([#60](https://github.com/Oleg520/java-collections-vizualizer/issues/60)).
+
 ## 0.3.11 — 02.12.2026
 
 - Add the ninth HashMap scenario, Bucket lifecycle, in Russian and English.

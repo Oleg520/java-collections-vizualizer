@@ -1,5 +1,7 @@
 package dev.collectionsviz.api;
 
+import dev.collectionsviz.api.scenario.ScenarioCatalog;
+import org.springframework.test.context.bean.override.convention.TestBean;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -15,6 +17,9 @@ import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest(properties = "visualizer.allow-full-trace=true")
 @AutoConfigureMockMvc
 class ApiIntegrationTest {
+    @TestBean(methodName = "dev.collectionsviz.api.scenario.ScenarioFixtures#catalog")
+    ScenarioCatalog scenarioCatalog;
+
     @Autowired
     MockMvc mvc;
     @Autowired
@@ -83,16 +88,7 @@ class ApiIntegrationTest {
     }
 
     @Test
-    void scenariosAndCors() throws Exception {
-        String id = create();
-        mvc.perform(get("/api/v1/scenarios").param("snapshotVersion", "2")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(9))
-                .andExpect(jsonPath("$[7].id").value("tree-remove"))
-                .andExpect(jsonPath("$[8].id").value("bucket-lifecycle"));
-        mvc.perform(post("/api/v1/sessions/" + id + "/scenarios/treeify").param("snapshotVersion", "2")
-                        .contentType("application/json").content("{\"expectedRevision\":0}"))
-                .andExpect(status().isOk()).andExpect(jsonPath("trace.committed.buckets[0].kind").value("TREE"))
-                .andExpect(jsonPath("trace.committed.buckets[0].rootId").isNumber());
+    void healthAndCors() throws Exception {
         mvc.perform(options("/api/v1/sessions").header("Origin", "http://localhost:5173")
                         .header("Access-Control-Request-Method", "POST"))
                 .andExpect(status().isOk())
@@ -129,10 +125,10 @@ class ApiIntegrationTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("revision").value(1))
                 .andExpect(jsonPath("trace.committed.buckets[0].nodes[0].key.value").value("A"))
                 .andExpect(jsonPath("nodePool").doesNotExist());
-        mvc.perform(post("/api/v1/sessions/" + id + "/scenarios/treeify?encoding=full").param("snapshotVersion", "2")
+        mvc.perform(post("/api/v1/sessions/" + id + "/scenarios/test-map?encoding=full").param("snapshotVersion", "2")
                         .contentType("application/json").content("{\"expectedRevision\":1}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("revision").value(2))
-                .andExpect(jsonPath("trace.committed.buckets[0].nodes.length()").value(9));
+                .andExpect(jsonPath("trace.committed.buckets[0].nodes[0].key.value").value("seed"));
     }
 
     @Test
@@ -141,10 +137,10 @@ class ApiIntegrationTest {
                         post("/api/v1/sessions").param("snapshotVersion", "2").contentType("application/json")
                                 .content("{\"collection\":\"ARRAY_LIST\"}"))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString()).get("id").asText();
-        mvc.perform(post("/api/v1/sessions/" + id + "/scenarios/growth?encoding=full").param("snapshotVersion", "2")
+        mvc.perform(post("/api/v1/sessions/" + id + "/scenarios/test-list?encoding=full").param("snapshotVersion", "2")
                         .contentType("application/json").content("{\"expectedRevision\":0}"))
-                .andExpect(status().isOk()).andExpect(jsonPath("trace.committed.capacity").value(15))
-                .andExpect(jsonPath("trace.committed.buffer.cells.length()").value(15))
+                .andExpect(status().isOk()).andExpect(jsonPath("trace.committed.capacity").value(1))
+                .andExpect(jsonPath("trace.committed.buffer.cells[0].element.type").value("NULL"))
                 .andExpect(jsonPath("encoding").doesNotExist());
     }
 }

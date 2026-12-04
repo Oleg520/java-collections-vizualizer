@@ -2660,8 +2660,7 @@ summary:focus-visible {
     min-height: 300px;
     flex: 1;
   }
-  .canvas-column > .playback,
-  .canvas-column > .subtle-button {
+  .canvas-column > .playback {
     flex-shrink: 0;
   }
   .visualization .panel-heading {

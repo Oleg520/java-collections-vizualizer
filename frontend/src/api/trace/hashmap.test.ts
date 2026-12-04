@@ -1,4 +1,5 @@
-import type { Snapshot } from "../types/index";
+import fixtures from "../../features/hashmap/fixtures/transitions.json";
+import type { Snapshot, Step } from "../types/index";
 import { describe, expect, it } from "vitest";
 import {
   decodeTrace,
@@ -6,6 +7,8 @@ import {
   type Frame,
 } from "./decodeTrace";
 import type { MapNode } from "../types/index";
+
+const splitFrames = fixtures as unknown as Record<string, Step<Snapshot>[]>;
 
 const original: MapNode = {
   id: 7,
@@ -109,3 +112,51 @@ it("rejects the retired format rather than inventing physical identity", () => {
   const input = { ...response(), encoding: "node-table-v1" };
   expect(() => decodeTrace(input as never)).toThrow("Неизвестный формат");
 });
+
+it.each([
+  ["split-6-7", "L3", 6],
+  ["split-2-7", "L1", 2],
+] as const)(
+  "decodes simultaneous live and transfer objects in %s",
+  (split, key, low) => {
+    const step = splitFrames[split].find(
+      ({ event, snapshot }) =>
+        event === "TREE_DIRECTION" &&
+        snapshot.pendingCapacity > 0 &&
+        snapshot.buckets.some(
+          (bucket) =>
+            bucket.index === 1 &&
+            bucket.kind === "LIST" &&
+            bucket.nodes.length === low,
+        ) &&
+        snapshot.buckets.some(
+          (bucket) => bucket.index === 65 && bucket.kind === "TREE",
+        ),
+    );
+    expect(step).toBeDefined();
+    const input = response();
+    const nodePool = [...input.nodePool];
+    const refs = (buckets: Snapshot["buckets"]) =>
+      buckets.map(({ nodes, ...bucket }) => ({
+        ...bucket,
+        nodeRefs: nodes.map((node) => nodePool.push(node) - 1),
+      }));
+    const snapshot = step!.snapshot;
+    const { buckets, pendingBuckets, ...state } = snapshot;
+    const compact = {
+      ...state,
+      buckets: refs(buckets),
+      pendingBuckets: refs(pendingBuckets),
+    };
+    input.nodePool = nodePool;
+    input.trace.steps = [{ ...step!, snapshot: compact }];
+    const decoded = decodeTrace(input).trace.steps[0].snapshot as Snapshot;
+    const copies = [...decoded.buckets, ...decoded.pendingBuckets]
+      .flatMap((bucket) => bucket.nodes)
+      .filter((node) => node.key.value === key);
+    expect(copies).toHaveLength(2);
+    expect(copies[0].id).toBe(copies[1].id);
+    expect(copies[0].objectId).not.toBe(copies[1].objectId);
+    expect(copies.map((node) => node.linked).sort()).toEqual([false, true]);
+  },
+);

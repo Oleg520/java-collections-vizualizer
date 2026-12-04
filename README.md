@@ -93,6 +93,9 @@ npm --prefix frontend run dev
 [API security](docs/API_SECURITY.md), локальная диагностика — в
 [Observability](docs/OBSERVABILITY.md).
 
+Новые сценарии добавляются [YAML-файлом в backend](docs/SCENARIOS.md). Обычный
+локальный запуск показывает тот же каталог, что и production JAR.
+
 ## Проверка
 
 ```bash

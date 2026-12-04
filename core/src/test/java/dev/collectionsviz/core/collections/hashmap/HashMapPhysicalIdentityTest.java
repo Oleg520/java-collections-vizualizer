@@ -52,8 +52,12 @@ class HashMapPhysicalIdentityTest {
             assertEquals(49, trace.committed().size());
         }
         for (int lo : List.of(6, 2)) {
-            var s = split(lo, 7).steps().get(11).snapshot();
-            var copies = nodes(s).stream().filter(n -> n.id() == (lo == 6 ? 4 : 2)).toList();
+            var key = lo == 6 ? "L3" : "L1";
+            var copies = split(lo, 7).steps().stream()
+                    .filter(step -> step.event().equals("TREE_DIRECTION") && "TREEIFY".equals(step.details().get("context")))
+                    .map(step -> nodes(step.snapshot()).stream().filter(node -> key.equals(node.key().value())).toList())
+                    .filter(nodes -> nodes.size() == 2).findFirst().orElseThrow();
+            assertEquals(copies.getFirst().id(), copies.getLast().id());
             assertEquals(2, copies.size());
             assertNotEquals(copies.get(0).objectId(), copies.get(1).objectId());
             assertTrue(copies.stream().anyMatch(n -> n.red() == null && n.linked()));

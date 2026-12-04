@@ -6,6 +6,20 @@ import { layoutSnapshot } from "./layout";
 
 // Exact decoded Java snapshots from the research; never generated algorithm states.
 const cases = fixtures as unknown as Record<string, Step<Snapshot>[]>;
+function splitTreeRebuild(steps: Step<Snapshot>[]) {
+  return steps.find(
+    (step) =>
+      step.event === "TREE_DIRECTION" &&
+      step.snapshot.pendingCapacity > 0 &&
+      step.snapshot.buckets.some(
+        (bucket) => bucket.index === 1 && bucket.kind === "LIST",
+      ) &&
+      step.snapshot.buckets.some(
+        (bucket) => bucket.index === 65 && bucket.kind === "TREE",
+      ),
+  )!;
+}
+
 describe("HashMap migration presentation", () => {
   for (const [name, physical, temporary] of [
     ["split-6-7", 55, 6],
@@ -20,7 +34,7 @@ describe("HashMap migration presentation", () => {
         graph.oldOccupied,
         graph.transferObjects,
       ]).toEqual([49, 0, 31, 0]);
-      const step = cases[name].find((s) => s.index === 11)!;
+      const step = splitTreeRebuild(cases[name]);
       const split = snapshotGraph(step.snapshot, step);
       expect([
         step.snapshot.size,
@@ -35,7 +49,7 @@ describe("HashMap migration presentation", () => {
       ).toBe(1);
     });
     it(`${name}: groups both halves and every physical copy without altering pointers`, () => {
-      const step = cases[name].find((s) => s.index === 11)!;
+      const step = splitTreeRebuild(cases[name]);
       const before = JSON.stringify(step.snapshot);
       const graph = snapshotGraph(step.snapshot, step);
       const layout = layoutSnapshot(step.snapshot, {
@@ -139,7 +153,7 @@ it("keeps the completed split grouped when seeking directly to the final frame",
     )?.group,
   ).toBe(1);
   const bounds = traceLayoutBounds(trace);
-  const first = cases["split-6-7"].find((s) => s.index === 11)!;
+  const first = splitTreeRebuild(cases["split-6-7"]);
   const before = layoutSnapshot(first.snapshot, {
     graph: snapshotGraph(first.snapshot, first),
     bounds,

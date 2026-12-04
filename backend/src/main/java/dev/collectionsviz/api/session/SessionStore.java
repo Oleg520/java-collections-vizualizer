@@ -5,6 +5,8 @@ import dev.collectionsviz.core.collections.hashmap.HashMapSnapshot;
 import dev.collectionsviz.api.dto.SnapshotProtocol;
 import dev.collectionsviz.api.dto.SessionTrace;
 import dev.collectionsviz.api.error.ApiException;
+import dev.collectionsviz.api.scenario.ScenarioCatalog;
+import dev.collectionsviz.core.scenario.ScenarioExecutor;
 import dev.collectionsviz.core.engine.CollectionEngine;
 import dev.collectionsviz.core.registry.CollectionRegistry;
 import dev.collectionsviz.core.protocol.Snapshot;
@@ -51,24 +53,23 @@ public class SessionStore {
     private final int maximum;
     private final int maximumPerClient;
     private final Clock clock;
+    private final ScenarioCatalog scenarios;
 
     @Autowired
     public SessionStore(@Value("${visualizer.session-ttl-seconds}") long ttlSeconds,
                         @Value("${visualizer.max-sessions}") int maximum,
-                        @Value("${visualizer.max-sessions-per-client}") int maximumPerClient) {
-        this(ttlSeconds, maximum, maximumPerClient, Clock.systemUTC());
+                        @Value("${visualizer.max-sessions-per-client}") int maximumPerClient,
+                        ScenarioCatalog scenarios) {
+        this(ttlSeconds, maximum, maximumPerClient, Clock.systemUTC(), scenarios);
     }
 
-    SessionStore(long ttlSeconds, int maximum, Clock clock) {
-        this(ttlSeconds, maximum, AUTO_PER_CLIENT_LIMIT, clock);
-    }
-
-    SessionStore(long ttlSeconds, int maximum, int maximumPerClient, Clock clock) {
+    SessionStore(long ttlSeconds, int maximum, int maximumPerClient, Clock clock, ScenarioCatalog scenarios) {
         if (ttlSeconds < 1 || ttlSeconds > Integer.MAX_VALUE || maximum < 1 || maximumPerClient < 0)
             throw new IllegalArgumentException("Invalid session limits");
         this.ttlMillis = ttlSeconds * 1000;
         this.maximum = maximum;
         this.clock = clock;
+        this.scenarios = scenarios;
         this.maximumPerClient = maximumPerClient == AUTO_PER_CLIENT_LIMIT
                 ? Math.min(AUTO_PER_CLIENT_CEILING, Math.max(1, maximum / AUTO_PER_CLIENT_DIVISOR))
                 : maximumPerClient;
@@ -143,20 +144,29 @@ public class SessionStore {
     }
 
     public SessionTrace<?> execute(UUID id, long revision, Operation operation, int version) {
-        return mutate(id, revision, version, engine -> engine.execute(operation));
+        return mutate(id, revision, version, session -> session.engine.execute(operation));
     }
 
     public SessionTrace<?> scenario(UUID id, long revision, String name, int version) {
-        return mutate(id, revision, version, engine -> engine.scenario(name));
+        return mutate(id, revision, version, session -> {
+            var definition = scenarios.require(session.collection, name);
+            try {
+                return ScenarioExecutor.execute(definition, session.engine);
+            } catch (RuntimeException | Error failure) {
+                // Earlier commands may have committed inside the engine without advancing this session revision.
+                sessions.remove(session.id, session);
+                throw failure;
+            }
+        });
     }
 
     private SessionTrace<?> mutate(UUID id, long expectedRevision, int version,
-                                   Function<CollectionEngine<? extends Snapshot>, Trace<? extends Snapshot>> action) {
+                                   Function<Session, Trace<? extends Snapshot>> action) {
         return access(id, s -> {
             SnapshotProtocol.require(version, s.collection.name());
             if (s.revision != expectedRevision) throw new ApiException(409, "REVISION_CONFLICT",
                     "Состояние изменилось. Текущая версия: " + s.revision + ". Обновите сессию.");
-            var trace = action.apply(s.engine);
+            var trace = action.apply(s);
             s.revision++;
             return new SessionTrace<>(SnapshotProtocol.schemaVersion(s.collection), id, s.revision, trace);
         });

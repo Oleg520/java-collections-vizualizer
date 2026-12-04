@@ -1,0 +1,18 @@
+collection: ARRAY_LIST
+id: capacity
+order: 8
+ru:
+  title: "Управление ёмкостью"
+  description: "ensureCapacity / trimToSize / clear"
+en:
+  title: "Capacity management"
+  description: "ensureCapacity / trimToSize / clear"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ENSURE_CAPACITY, minCapacity: 10}
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ENSURE_CAPACITY, minCapacity: 24}
+  - {type: TRIM_TO_SIZE}
+  - {type: CLEAR}
+  - {type: TRIM_TO_SIZE}
+  - {type: ADD, element: {type: STRING, value: "B"}}

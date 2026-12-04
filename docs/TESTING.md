@@ -31,22 +31,25 @@ python3 scripts/package-image.py --jar "$(sh scripts/backend-jar.sh)" \
 
 | Область | Проверки |
 | --- | --- |
-| HashMap | `HashMapEngineTest`, `HashMapPhysicalIdentityTest`: операции против JDK, инварианты, treeify/resize/split, физическая идентичность, неизменяемость снимков, сценарии |
+| HashMap | `HashMapEngineTest`, `HashMapPhysicalIdentityTest`: операции против JDK, инварианты, treeify/resize/split, физическая идентичность, неизменяемость снимков |
 | ArrayList | `ArrayListEngineTest`, `ArrayListApiTest`: 10 000 seeded операций против JDK, конструкторы/ёмкость, сдвиги, null/duplicates, occurrence IDs, growth buffers, compact round trips |
 | API/сессии | `ApiIntegrationTest`, `ApiLimitsIntegrationTest`, `SessionLifecycleTest`, `SessionStoreTest`, protocol/serialization/admission fixtures: revision, изоляция, TTL, slot reuse, ограничения и отклонение без мутации |
 | Frontend | `api.test.ts`, `sessionConnection.test.ts`: lost response, 409/429/5xx, Retry-After, generic 404, совместимость, очереди и восстановление без автоматического повтора |
 | Trace и представление | `arraylist.test.ts`, `hashmap.test.ts`, graph/layout/identity/transitions, `collectionViews.test.ts`, `history.test.ts`, `DetailValue.test.tsx`: malformed refs, физические связи, результаты только на последнем кадре, 12 trace и границы навигации |
-| Dev split | `splitScenarios.test.ts`: обе подготовки, один UUID и последовательная revision, остановка при смене коллекции и потерянном ответе |
+| Каталог и executor | `ScenarioCatalogTest`, `ScenarioExecutorTest`: строгая схема, диагностика, порядок, границы trace, аргументы, типизированный null, конструкторы и сохранение ID |
+| Все публичные сценарии | `PublicScenarioApiTest`: определения из YAML, порядок и RU/EN в API, один POST и одна revision, декодирование compact-кадров, GET, конфликт и последующий RESET |
+| JAR | `ScenarioJarIT` в Maven verify: состав архива сверяется с исходными ресурсами, процесс JAR обслуживает обе коллекции и отклоняет удалённые и неизвестные ID |
 | RU/EN | Java localization fixtures и Vitest в `src/i18n`: semantic events, ключи/параметры, fallback, сохранение языка, escaping |
 | Релиз | Python fixtures: точные Git-версии, release gate, manifest, image identity и Docker smoke command; реальный образ проверяет security/runtime |
 
-Покрыты 2400 псевдослучайных операций HashMap против Java 21, структурные
-инварианты после каждой операции и все девять сценариев при capacity 0/16/32/64. Для `bucket-lifecycle` проверяются
-зафиксированные состояния каждой операции, порядок resize и treeification,
-форма дерева из трёх узлов и переход к списку из двух. API-тест проверяет
-компактный trace и обычный RESET после сценария.
-ArrayList проверяет все девять сценариев, включая предельные размеры.
-Проверки алгоритма и API не заменены тестами frontend.
+Seeded-тесты сравнивают операции с Java 21. Структурные регрессии проверяют
+переходы HashMap, включая 6/7 и 2/7, физические ссылки на рабочих кадрах и размер
+compact-ответа при большом split. Проверка `bucket-lifecycle` следит за смысловыми
+переходами от списка к дереву, обратно к списку и к пустому бакету.
+
+Изменения допустимых YAML автоматически подхватываются продуктовым API-тестом.
+Тесты механизмов используют небольшие независимые команды и фикстуры.
+[Миграционная проверка исходных сценариев](verification/scenarios/baseline.md).
 
 ## Ручная приёмка и границы покрытия (#76)
 
@@ -126,6 +129,6 @@ fixture:
 ./mvnw -pl backend -am -Dtest=LocalizationEventContractTest -DupdateLocalizationFixtures=true -Dsurefire.failIfNoSpecifiedTests=false test
 ```
 
-Fixture включает 49 типов событий и 139 семантических примеров. Сценарий
-`bucket-lifecycle` добавляет правый переход при поиске и правое вращение
-при удалении. Тесты требуют RU/EN coverage для всех зарегистрированных вариантов.
+Фикстура фиксирует варианты событий и структурированные параметры.
+`LocalizationEventContractTest` получает их из независимых операций движков.
+Vitest проверяет локализацию этих вариантов для RU и EN.

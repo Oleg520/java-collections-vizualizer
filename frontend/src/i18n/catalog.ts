@@ -33,7 +33,6 @@ export const ru = {
   emptyBucket: "пустой",
   rangeSourceSuffix: "; источник диапазона",
   rangeTargetSuffix: "; приёмник диапазона",
-  localJump: "К проблемному кадру 11 (шаг 12)",
 
   ...errorRu,
   nodeTitle: "УЗЕЛ",
@@ -82,7 +81,6 @@ export const en: Catalog = {
   emptyBucket: "empty",
   rangeSourceSuffix: "; source range",
   rangeTargetSuffix: "; destination range",
-  localJump: "Go to problem frame 11 (step 12)",
 
   ...errorEn,
   nodeTitle: "NODE",

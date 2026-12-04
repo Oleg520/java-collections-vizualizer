@@ -16,22 +16,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CollectionRegistryTest {
     @Test
-    void registersBothFactoriesAndImmutableScenarioCatalogues() {
+    void registersBothFactoriesAndSnapshotTypes() {
         var registry = CollectionRegistry.STANDARD;
         assertSame(CollectionRegistry.HASH_MAP, registry.require(CollectionType.HASH_MAP));
         assertSame(CollectionRegistry.ARRAY_LIST, registry.require(CollectionType.ARRAY_LIST));
-        assertEquals(HashMapEngine.SCENARIOS, registry.require(CollectionType.HASH_MAP).scenarios());
-        assertEquals(ArrayListEngine.SCENARIOS, registry.require(CollectionType.ARRAY_LIST).scenarios());
-        assertThrows(UnsupportedOperationException.class, () -> CollectionRegistry.HASH_MAP.scenarios().clear());
         for (var type : CollectionType.values()) {
             var definition = registry.require(type);
-            for (var scenario : definition.scenarios()) {
-                var trace = definition.create(null).scenario(scenario.id());
-                assertEquals(type.name(), trace.collection());
-                assertInstanceOf(definition.snapshotType(), trace.before());
-                assertInstanceOf(definition.snapshotType(), trace.committed());
-                trace.steps().forEach(step -> assertInstanceOf(definition.snapshotType(), step.snapshot()));
-            }
+            assertInstanceOf(definition.snapshotType(), definition.create(null).snapshot());
         }
     }
 

@@ -1,0 +1,12 @@
+collection: ARRAY_LIST
+id: explicit-zero
+order: 2
+ru:
+  title: "Конструктор с нулём"
+  description: "new ArrayList<>(0): 0 → 1"
+en:
+  title: "Zero-capacity constructor"
+  description: "new ArrayList<>(0): 0 → 1"
+constructor: {mode: EXPLICIT, capacity: 0}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}

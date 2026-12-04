@@ -1,0 +1,15 @@
+collection: ARRAY_LIST
+id: remove-middle
+order: 5
+ru:
+  title: "Удаление из середины"
+  description: "remove(1): сдвиг влево и очистка хвоста"
+en:
+  title: "Remove from the middle"
+  description: "remove(1): shift left and clear the tail"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: ADD, element: {type: STRING, value: "C"}}
+  - {type: REMOVE_AT, index: 1}

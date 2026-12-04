@@ -28,7 +28,6 @@ package dev.collectionsviz.core.collections.arraylist;
 import dev.collectionsviz.core.protocol.Step;
 import dev.collectionsviz.core.protocol.InputException;
 import dev.collectionsviz.core.protocol.Trace;
-import dev.collectionsviz.core.protocol.Scenario;
 import dev.collectionsviz.core.protocol.command.Operation;
 import dev.collectionsviz.core.protocol.command.OperationType;
 import dev.collectionsviz.core.protocol.command.Result;
@@ -66,15 +65,15 @@ public final class ArrayListEngine implements CollectionEngine<ArrayListSnapshot
     }
 
     public ArrayListEngine(Integer capacity) {
-        if (capacity != null && (capacity < 0 || capacity > MAX_CAPACITY))
-            throw new InputException("ARRAY_INITIAL_CAPACITY",
-                    "Начальная ёмкость: 0.." + MAX_CAPACITY + "; отсутствие — default constructor", "limit",
-                    MAX_CAPACITY);
         initialCapacity = capacity;
         fresh(capacity);
     }
 
     private void fresh(Integer capacity) {
+        if (capacity != null && (capacity < 0 || capacity > MAX_CAPACITY))
+            throw new InputException("ARRAY_INITIAL_CAPACITY",
+                    "Начальная ёмкость: 0.." + MAX_CAPACITY + "; отсутствие — default constructor", "limit",
+                    MAX_CAPACITY);
         defaultEmpty = capacity == null;
         elementData = new Object[capacity == null ? 0 : capacity];
         ids = new long[elementData.length];
@@ -115,6 +114,11 @@ public final class ArrayListEngine implements CollectionEngine<ArrayListSnapshot
     @Override
     public Trace<ArrayListSnapshot> execute(Operation op) {
         return execute(op, initialCapacity);
+    }
+
+    @Override
+    public Trace<ArrayListSnapshot> resetForScenario(Integer capacity) {
+        return execute(new Operation(OperationType.RESET, null, null), capacity);
     }
 
     private Trace<ArrayListSnapshot> execute(Operation op, Integer resetCapacity) {
@@ -294,94 +298,5 @@ public final class ArrayListEngine implements CollectionEngine<ArrayListSnapshot
         var cells = new ArrayList<Cell>(values.length);
         for (int i = 0; i < values.length; i++) cells.add(ids[i] == 0 ? null : new Cell(ids[i], Element.of(values[i])));
         return new Buffer(id, values.length, Collections.unmodifiableList(cells));
-    }
-
-    public static final List<Scenario> SCENARIOS = List.of(
-            new Scenario("first-add", "Первое добавление", "Default constructor: 0 → 10"),
-            new Scenario("explicit-zero", "Конструктор с нулём", "new ArrayList<>(0): 0 → 1"),
-            new Scenario("growth", "Автоматическое расширение", "11-й элемент: 10 → 15; копирование ссылок"),
-            new Scenario("insert-middle", "Вставка в середину", "add(1, X): сдвиг вправо"),
-            new Scenario("remove-middle", "Удаление из середины", "remove(1): сдвиг влево и очистка хвоста"),
-            new Scenario("read-replace", "Чтение и замена", "get / set: size и capacity прежние"),
-            new Scenario("nulls", "Настоящий null", "Занятые null, строка null и свободные ячейки"),
-            new Scenario("capacity", "Управление ёмкостью", "ensureCapacity / trimToSize / clear"),
-            new Scenario("linear-search", "Линейный поиск", "Первое совпадение, дубликаты и −1")
-    );
-
-    @Override
-    public Trace<ArrayListSnapshot> scenario(String name) {
-        if (SCENARIOS.stream().noneMatch(s -> s.id().equals(name)))
-            throw new InputException("UNKNOWN_SCENARIO", "Неизвестный сценарий ArrayList");
-        var before = snapshot();
-        var steps = new ArrayList<Step<ArrayListSnapshot>>();
-        append(steps, execute(Operation.array(OperationType.RESET, null, null, null),
-                name.equals("explicit-zero") ? 0 : null));
-        switch (name) {
-            case "first-add", "explicit-zero" -> add(steps, "A");
-            case "growth" -> {
-                for (int i = 0; i < 11; i++) add(steps, i);
-            }
-            case "insert-middle", "remove-middle", "read-replace" -> {
-                add(steps, "A");
-                add(steps, "B");
-                add(steps, "C");
-                if (name.equals("insert-middle")) run(steps, OperationType.ADD_AT, 1, "X", null);
-                else if (name.equals("remove-middle")) run(steps, OperationType.REMOVE_AT, 1, null, null);
-                else {
-                    run(steps, OperationType.GET_AT, 1, null, null);
-                    run(steps, OperationType.SET_AT, 1, 42, null);
-                }
-            }
-            case "nulls" -> {
-                add(steps, null);
-                add(steps, "null");
-                add(steps, null);
-                run(steps, OperationType.GET_AT, 0, null, null);
-                run(steps, OperationType.SET_AT, 2, null, null);
-                run(steps, OperationType.REMOVE_AT, 2, null, null);
-            }
-            case "capacity" -> {
-                run(steps, OperationType.ENSURE_CAPACITY, null, null, 10);
-                add(steps, "A");
-                run(steps, OperationType.ENSURE_CAPACITY, null, null, 24);
-                run(steps, OperationType.TRIM_TO_SIZE, null, null, null);
-                run(steps, OperationType.CLEAR, null, null, null);
-                run(steps, OperationType.TRIM_TO_SIZE, null, null, null);
-                add(steps, "B");
-            }
-            case "linear-search" -> {
-                add(steps, "A");
-                add(steps, 42);
-                add(steps, "A");
-                add(steps, null);
-                run(steps, OperationType.INDEX_OF, null, "A", null);
-                run(steps, OperationType.INDEX_OF, null, null, null);
-                run(steps, OperationType.INDEX_OF, null, "missing", null);
-            }
-        }
-        var last = steps.getLast();
-        var result = (Result) last.details().get("result");
-        return new Trace<>(ArrayListSnapshot.SCHEMA_VERSION, "ARRAY_LIST",
-                new Operation(OperationType.SCENARIO, null, name), result, before,
-                List.copyOf(steps), snapshot());
-    }
-
-    private void add(List<Step<ArrayListSnapshot>> steps, Object value) {
-        run(steps, OperationType.ADD, null, value, null);
-    }
-
-    private void run(List<Step<ArrayListSnapshot>> steps, OperationType type, Integer index, Object value,
-                     Integer capacity) {
-        Element element = switch (type) {
-            case ADD, ADD_AT, SET_AT, INDEX_OF -> Element.of(value);
-            default -> null;
-        };
-        append(steps, execute(Operation.array(type, index, element, capacity)));
-    }
-
-    private static void append(List<Step<ArrayListSnapshot>> steps, Trace<ArrayListSnapshot> trace) {
-        for (var s : trace.steps())
-            steps.add(new Step<>(steps.size(), s.operation(), s.event(), s.stage(), s.message(), s.details(),
-                    s.snapshot()));
     }
 }

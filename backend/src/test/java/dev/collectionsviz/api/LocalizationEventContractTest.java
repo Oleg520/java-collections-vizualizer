@@ -6,6 +6,8 @@ import dev.collectionsviz.core.collections.arraylist.ArrayListEngine;
 import dev.collectionsviz.core.collections.hashmap.HashMapEngine;
 import dev.collectionsviz.core.protocol.Step;
 import dev.collectionsviz.core.protocol.command.KeySpec;
+import dev.collectionsviz.core.protocol.command.Element;
+import dev.collectionsviz.core.protocol.command.KeyType;
 import dev.collectionsviz.core.protocol.command.Operation;
 import dev.collectionsviz.core.protocol.command.OperationType;
 import org.junit.jupiter.api.Test;
@@ -15,6 +17,7 @@ import java.nio.file.Path;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static dev.collectionsviz.core.protocol.command.OperationType.*;
 
 /**
  * Real Java emission variants shared with frontend localization tests, without snapshots.
@@ -41,18 +44,26 @@ class LocalizationEventContractTest {
 
     @Test
     void realJavaEventVariantsMatchTheSharedFixture() throws Exception {
-        for (var scenario : HashMapEngine.SCENARIOS) collect(new HashMapEngine().scenario(scenario.id()).steps());
-        for (var scenario : ArrayListEngine.SCENARIOS) collect(new ArrayListEngine().scenario(scenario.id()).steps());
         var map = new HashMapEngine(16);
-        collect(map.execute(new Operation(OperationType.RESET, null, null)).steps());
-        collect(map.execute(new Operation(OperationType.GET, KeySpec.string("missing"), null)).steps());
-        collect(map.execute(new Operation(OperationType.REMOVE, KeySpec.string("missing"), null)).steps());
-        collect(map.execute(new Operation(OperationType.GET,
-                new KeySpec(dev.collectionsviz.core.protocol.command.KeyType.NULL, null, null), null)).steps());
-        collect(map.execute(new Operation(OperationType.PUT,
-                new KeySpec(dev.collectionsviz.core.protocol.command.KeyType.NULL, null, null), "null-key")).steps());
-        collect(map.scenario("treeify").steps());
-        collect(map.execute(new Operation(OperationType.PUT, KeySpec.collision("K10", 42), "value")).steps());
+        map(map, RESET, null, null);
+        map(map, GET, KeySpec.string("missing"), null);
+        map(map, REMOVE, KeySpec.string("missing"), null);
+        var nullKey = new KeySpec(KeyType.NULL, null, null);
+        map(map, GET, nullKey, null);
+        map(map, PUT, nullKey, "value");
+        map(map, PUT, nullKey, "updated");
+        map(map, GET, nullKey, null);
+        map(map, REMOVE, nullKey, null);
+        map(map, CLEAR, null, null);
+
+        // Start small to observe deferred treeification and both growth transitions.
+        var tree = new HashMapEngine();
+        map(tree, RESET, null, null);
+        for (int i = 0; i < 12; i++) map(tree, PUT, KeySpec.collision("node-" + (char) ('a' + i), 3), "value");
+        for (var key : List.of("node-a", "node-f", "node-z"))
+            map(tree, GET, KeySpec.collision(key, 3), null);
+        for (int i = 11; i >= 0; i--) map(tree, REMOVE, KeySpec.collision("node-" + (char) ('a' + i), 3), null);
+        map(new HashMapEngine(64), RESET, null, null);
         // Asymmetric tree split exercises both Java partition reasons and in-flight treeification.
         for (int low : List.of(6, 2)) {
             var split = new HashMapEngine(64);
@@ -76,8 +87,22 @@ class LocalizationEventContractTest {
             collect(high.execute(new Operation(OperationType.PUT, KeySpec.collision("F" + i, 2 + i % 30), "F"))
                     .steps());
         var array = new ArrayListEngine();
-        collect(array.execute(Operation.array(OperationType.TRIM_TO_SIZE, null, null, null)).steps());
-        collect(array.execute(Operation.array(OperationType.ENSURE_CAPACITY, null, null, -1)).steps());
+        array(array, RESET, null, null, null);
+        array(array, TRIM_TO_SIZE, null, null, null);
+        array(array, ENSURE_CAPACITY, null, null, -1);
+        array(array, ENSURE_CAPACITY, null, null, 10);
+        array(array, ADD, null, Element.of(null), null);
+        array(array, ADD, null, Element.of(17), null);
+        array(array, ADD_AT, 0, Element.of("value"), null);
+        array(array, GET_AT, 1, null, null);
+        array(array, SET_AT, 1, Element.of(17), null);
+        array(array, INDEX_OF, null, Element.of(17), null);
+        array(array, INDEX_OF, null, Element.of("missing"), null);
+        array(array, REMOVE_AT, 0, null, null);
+        array(array, ENSURE_CAPACITY, null, null, 24);
+        array(array, TRIM_TO_SIZE, null, null, null);
+        array(array, CLEAR, null, null, null);
+        array(new ArrayListEngine(0), RESET, null, null, null);
         var actual = json.valueToTree(examples);
         Path fixture = Path.of("src/test/resources/contracts/localization-events.json");
         if (Boolean.getBoolean("updateLocalizationFixtures"))
@@ -90,5 +115,13 @@ class LocalizationEventContractTest {
                 assertEquals(json.readTree(source), actual);
             }
         }
+    }
+
+    private void map(HashMapEngine engine, OperationType type, KeySpec key, String value) {
+        collect(engine.execute(new Operation(type, key, value)).steps());
+    }
+
+    private void array(ArrayListEngine engine, OperationType type, Integer index, Element element, Integer capacity) {
+        collect(engine.execute(Operation.array(type, index, element, capacity)).steps());
     }
 }

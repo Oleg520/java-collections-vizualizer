@@ -8,57 +8,13 @@ all five reference fields and places each physical object once; it never rewrite
 the HashMap algorithm. Placement in a temporary area is not Java bucket ownership.
 `linked=false` means outside a table chain, not necessarily removed.
 
-## Local manual reproduction (never published)
+## Reproducing physical-copy regressions
 
-With JDK 21 and the repository's Node version:
-
-```sh
-./mvnw -B verify
-java -jar "$(sh scripts/backend-jar.sh)" --server.address=127.0.0.1
-npm --prefix frontend run dev -- --port 5173 --strictPort
-```
-
-Open **http://127.0.0.1:5173/**. This is the standard application: ScenarioSidebar,
-Diagram, PlaybackPanel and TraceInspector are reused. The sidebar adds **Локально:
-split 6/7** and **Локально: split 2/7** only during Vite serve. The former
-`/__dev/hashmap-split` URL also opens this same application; its separate page,
-stylesheet, session connection and duplicate playback/details controls were removed.
-
-Preparation uses the existing session queue: the ordinary Java `treeify` scenario
-selects capacity 64, then CLEAR retains that table, followed by real PUT commands:
-L0…L5 (or L0…L1), hash=1; H0…H6, hash=65; filler F entries, hash=2+i%30,
-until size=49. The original session constructor remains intact for RESET. Requests
-are paced during this dev-only preparation; errors stop it, without automatic retry.
-A collection switch stops remaining preparation commands. No public backend scenario
-or endpoint was added, and the server still owns every structural snapshot/event.
-
-1. In **Готовые сценарии**, click **Локально: split 6/7** or **Локально: split 2/7**.
-2. Below the diagram, click **К проблемному кадру 11 (шаг 12)**. The timeline shows
-   the Java trace of the final PUT; only its history label identifies the local run.
-   Indices are zero based; the regular playback counter is one based.
-3. Select a visible **L3** node (6/7) or **L1** node (2/7). In the standard node
-   inspector, use **Физическое представление записи** to switch between objects
-   of this logical entry. The heading shows id; the fields show objectId and the
-   exact pointers. IDs depend on prior operations; they are not fixed fixture labels.
-4. **К выбранному узлу** in the standard diagram scrolls to either physical object.
-   Dashed nodes labelled **вне цепочки** are temporary objects. Outgoing L/R edges
-   retain physical targets, including cross-area links. The full unfiltered snapshot
-   is shown; temporary objects can be below the remaining old-table buckets.
-5. Use the ordinary forward/backward buttons, slider and history selector. Seek to
-   the end (49 logical entries), return to frame 11 and inspect the preferred object
-   again. Selection falls back to the live replacement while it is absent and
-   restores it on rewind. Public scenarios and commands remain available afterwards.
-
-Key boundaries: frame 0 is before the final PUT; frame 11 is the asymmetric split;
-frame 88 (6/7) / 86 (2/7) is OPERATION_COMPLETED. Intermediate red-black invariants
-are intentionally not required of every WORKING frame.
-
-The small local data/runner module is imported dynamically only under both
-import.meta.env.DEV and a Vite command=serve constant. Any build, including a
-nonstandard NODE_ENV, excludes it. A generateBundle assertion rejects artifacts
-containing the scenario IDs/titles/module. Preview tests verify that neither local
-sidebar entries nor the jump button are published, including at the former URL.
-There is no separate local UI, scenario registry or backend implementation.
+`HashMapPhysicalIdentityTest`, `CompactTraceTest` and the frontend graph fixtures
+exercise the asymmetric 6/7 and 2/7 cases. They locate the tree rebuild by its
+event and the physical copies by their key and object identities. The workbench
+uses its standard public scenarios and commands for manual inspection. Launch
+instructions and the manual checklist are in [TESTING.md](../TESTING.md).
 
 ## Verification
 
@@ -72,9 +28,8 @@ There is no separate local UI, scenario registry or backend implementation.
   scenarios and reset-to-ArrayList; full trace admission remains unchanged.
 - Frontend: exact physical endpoints, cross-area edges, selection/fallback/rewind,
   duplicate-address rejection, retired encoding rejection, health check before POST.
-- Playwright: desktop/mobile, reduced motion, two copies and restored edges,
-  forward/backward seeks, history/GET, compatibility rejection, existing lost-response
-  and recovery cases. The broad suite and strict lifecycle suite are separate.
+- Browser: use the [manual desktop/mobile checks](../TESTING.md#ручная-приёмка-и-границы-покрытия-76).
+  The original #55 Playwright checks were retired in #76.
 
 ## Resource probe
 

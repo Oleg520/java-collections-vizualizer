@@ -1,0 +1,22 @@
+collection: ARRAY_LIST
+id: growth
+order: 3
+ru:
+  title: "Автоматическое расширение"
+  description: "11-й элемент: 10 → 15; копирование ссылок"
+en:
+  title: "Automatic growth"
+  description: "11th element: 10 → 15; reference copying"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: INTEGER, value: 0}}
+  - {type: ADD, element: {type: INTEGER, value: 1}}
+  - {type: ADD, element: {type: INTEGER, value: 2}}
+  - {type: ADD, element: {type: INTEGER, value: 3}}
+  - {type: ADD, element: {type: INTEGER, value: 4}}
+  - {type: ADD, element: {type: INTEGER, value: 5}}
+  - {type: ADD, element: {type: INTEGER, value: 6}}
+  - {type: ADD, element: {type: INTEGER, value: 7}}
+  - {type: ADD, element: {type: INTEGER, value: 8}}
+  - {type: ADD, element: {type: INTEGER, value: 9}}
+  - {type: ADD, element: {type: INTEGER, value: 10}}

@@ -9,7 +9,8 @@ import dev.collectionsviz.core.protocol.command.Operation;
 public interface CollectionEngine<S> {
     S snapshot();
 
-    Trace<S> scenario(String name);
-
     Trace<S> execute(Operation operation);
+
+    /** A scenario RESET uses its own constructor while preserving the session constructor. */
+    Trace<S> resetForScenario(Integer capacity);
 }

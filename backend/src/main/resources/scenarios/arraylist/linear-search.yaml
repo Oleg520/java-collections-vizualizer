@@ -1,0 +1,18 @@
+collection: ARRAY_LIST
+id: linear-search
+order: 9
+ru:
+  title: "Линейный поиск"
+  description: "Первое совпадение, дубликаты и −1"
+en:
+  title: "Linear search"
+  description: "First match, duplicates and −1"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: INTEGER, value: 42}}
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: "NULL"}}
+  - {type: INDEX_OF, element: {type: STRING, value: "A"}}
+  - {type: INDEX_OF, element: {type: "NULL"}}
+  - {type: INDEX_OF, element: {type: STRING, value: "missing"}}

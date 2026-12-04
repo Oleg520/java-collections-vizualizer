@@ -1,0 +1,15 @@
+collection: ARRAY_LIST
+id: insert-middle
+order: 4
+ru:
+  title: "Вставка в середину"
+  description: "add(1, X): сдвиг вправо"
+en:
+  title: "Insert in the middle"
+  description: "add(1, X): shift right"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: ADD, element: {type: STRING, value: "C"}}
+  - {type: ADD_AT, index: 1, element: {type: STRING, value: "X"}}

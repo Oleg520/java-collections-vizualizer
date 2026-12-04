@@ -236,9 +236,7 @@ export function TraceInspector({
             selectedDetails.content
           ) : step ? (
             <>
-              <div className="step-op">
-                {operationLabel(step.operation, locale, trace?.collection)}
-              </div>
+              <div className="step-op">{operationLabel(step.operation)}</div>
               <dl>
                 {Object.entries(step.details).map(([k, v]) => (
                   <div

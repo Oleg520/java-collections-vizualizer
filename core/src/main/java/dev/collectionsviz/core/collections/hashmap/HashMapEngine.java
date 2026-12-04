@@ -3,7 +3,6 @@ package dev.collectionsviz.core.collections.hashmap;
 import dev.collectionsviz.core.protocol.Step;
 import dev.collectionsviz.core.protocol.InputException;
 import dev.collectionsviz.core.protocol.Trace;
-import dev.collectionsviz.core.protocol.Scenario;
 import dev.collectionsviz.core.protocol.command.Operation;
 import dev.collectionsviz.core.protocol.command.OperationType;
 import dev.collectionsviz.core.protocol.command.Result;
@@ -33,15 +32,15 @@ public final class HashMapEngine implements CollectionEngine<HashMapSnapshot> {
     }
 
     public HashMapEngine(int initialCapacity) {
-        // API constructor choices are a teaching policy, not OpenJDK limits.
-        if (initialCapacity != 0 && initialCapacity != 16 && initialCapacity != 32 && initialCapacity != 64)
-            throw new InputException("HASHMAP_INITIAL_CAPACITY",
-                    "Начальная ёмкость: 16, 32 или 64 (0 — стандартный конструктор)");
         this.initialCapacity = initialCapacity;
         fresh(initialCapacity);
     }
 
     private void fresh(int capacity) {
+        // API constructor choices are a teaching policy, not OpenJDK limits.
+        if (capacity != 0 && capacity != 16 && capacity != 32 && capacity != 64)
+            throw new InputException("HASHMAP_INITIAL_CAPACITY",
+                    "Начальная ёмкость: 16, 32 или 64 (0 — стандартный конструктор)");
         map = new InstrumentedHashMap<>(capacity, () -> nextId++, () -> nextObjectId++, this::record);
         collisionHashes.clear();
     }
@@ -103,6 +102,11 @@ public final class HashMapEngine implements CollectionEngine<HashMapSnapshot> {
     @Override
     public Trace<HashMapSnapshot> execute(Operation operation) {
         return execute(operation, initialCapacity);
+    }
+
+    @Override
+    public Trace<HashMapSnapshot> resetForScenario(Integer capacity) {
+        return execute(new Operation(OperationType.RESET, null, null), capacity == null ? 0 : capacity);
     }
 
     private Trace<HashMapSnapshot> execute(Operation operation, int resetCapacity) {
@@ -198,76 +202,5 @@ public final class HashMapEngine implements CollectionEngine<HashMapSnapshot> {
         if (key == null) return new KeySpec(KeyType.NULL, null, null);
         if (key instanceof TeachingKey k) return KeySpec.collision(k.id(), k.hashCode());
         return new KeySpec(key instanceof Integer ? KeyType.INTEGER : KeyType.STRING, key.toString(), null);
-    }
-
-    public static final List<Scenario> SCENARIOS = List.of(
-            new Scenario("insert", "Обычная вставка", "hashCode → spread → индекс → новый узел"),
-            new Scenario("collision", "Коллизия", "Три разных ID, один hashCode, одна цепочка"),
-            new Scenario("update", "Обновление ключа", "equals находит ключ; меняется value, но не size"),
-            new Scenario("resize", "Resize и split", "13-я запись: 16 → 32. Бакет 1 делится на 1 и 17"),
-            new Scenario("treeify", "Красно-чёрное дерево", "9 коллизий при capacity = 64; вращения и цвета"),
-            new Scenario("why-no-tree", "Почему нет дерева?", "9-я коллизия при capacity = 16 вызывает resize"),
-            new Scenario("tree-search", "Поиск в дереве", "Поиск по hash, equals и Comparable"),
-            new Scenario("tree-remove", "Удаление из дерева", "Балансировка и tree → list по форме дерева"),
-            new Scenario("bucket-lifecycle", "Жизненный цикл бакета", "Два resize: список → дерево → список → пустой бакет")
-    );
-
-    public Trace<HashMapSnapshot> scenario(String name) {
-        if (SCENARIOS.stream().noneMatch(s -> s.id().equals(name)))
-            throw new InputException("UNKNOWN_SCENARIO", "Неизвестный сценарий");
-        var before = snapshot();
-        var steps = new ArrayList<Step<HashMapSnapshot>>();
-        // Demonstrations own their constructor choice. The session's reset setting stays intact.
-        int scenarioCapacity = name.startsWith("tree") ? InstrumentedHashMap.MIN_TREEIFY_CAPACITY : 0;
-        Trace<HashMapSnapshot> last =
-                append(steps, execute(new Operation(OperationType.RESET, null, null), scenarioCapacity));
-        switch (name) {
-            case "insert" -> last = append(steps, put(KeySpec.string("Java"), "Hello"));
-            case "collision" -> {
-                append(steps, put(KeySpec.collision("A", 42), "Alpha"));
-                append(steps, put(KeySpec.collision("B", 42), "Beta"));
-                last = append(steps, put(KeySpec.collision("C", 42), "Gamma"));
-            }
-            case "update" -> {
-                append(steps, put(KeySpec.string("language"), "Java 17"));
-                last = append(steps, put(KeySpec.string("language"), "Java 21"));
-            }
-            case "resize" -> {
-                append(steps, put(KeySpec.collision("stay", 1), "low"));
-                append(steps, put(KeySpec.collision("move", 17), "high"));
-                for (int i = 2; i <= 11; i++) append(steps, put(KeySpec.collision("K" + i, i), "v" + i));
-                last = append(steps, put(KeySpec.collision("trigger", 12), "resize"));
-            }
-            case "bucket-lifecycle" -> {
-                for (int i = 1; i <= 11; i++) append(steps, put(KeySpec.collision("K" + i, 42), "v" + i));
-                for (int i : List.of(11, 10, 9, 8, 7, 6, 3, 5, 4, 2, 1))
-                    last = append(steps,
-                            execute(new Operation(OperationType.REMOVE, KeySpec.collision("K" + i, 42), null)));
-            }
-            default -> {
-                for (int i = 1; i <= 9; i++) last = append(steps, put(KeySpec.collision("K" + i, 42), "v" + i));
-                if (name.equals("tree-search"))
-                    last = append(steps, execute(new Operation(OperationType.GET, KeySpec.collision("K7", 42), null)));
-                if (name.equals("tree-remove")) for (int i = 1; i <= 8; i++)
-                    last = append(steps,
-                            execute(new Operation(OperationType.REMOVE, KeySpec.collision("K" + i, 42), null)));
-            }
-        }
-        var indexed = new ArrayList<Step<HashMapSnapshot>>();
-        for (var s : steps)
-            indexed.add(new Step<>(indexed.size(), s.operation(), s.event(), s.stage(), s.message(), s.details(),
-                    s.snapshot()));
-        return new Trace<>(HashMapSnapshot.SCHEMA_VERSION, "HASH_MAP",
-                new Operation(OperationType.SCENARIO, null, name), last.result(), before,
-                List.copyOf(indexed), snapshot());
-    }
-
-    private Trace<HashMapSnapshot> put(KeySpec key, String value) {
-        return execute(new Operation(OperationType.PUT, key, value));
-    }
-
-    private static Trace<HashMapSnapshot> append(List<Step<HashMapSnapshot>> steps, Trace<HashMapSnapshot> trace) {
-        steps.addAll(trace.steps());
-        return trace;
     }
 }

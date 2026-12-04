@@ -1,5 +1,7 @@
 package dev.collectionsviz.api;
 
+import dev.collectionsviz.api.scenario.ScenarioCatalog;
+import org.springframework.test.context.bean.override.convention.TestBean;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -13,6 +15,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(properties = "visualizer.allow-full-trace=true")
 @AutoConfigureMockMvc
 class HashMapProtocolTest {
+    @TestBean(methodName = "dev.collectionsviz.api.scenario.ScenarioFixtures#catalog")
+    ScenarioCatalog scenarioCatalog;
+
     @Autowired
     MockMvc mvc;
     @Autowired
@@ -41,7 +46,7 @@ class HashMapProtocolTest {
             mvc.perform(post(base + "/commands?encoding=compact" + version).contentType("application/json")
                             .content(ApiIntegrationTest.command(999, "PUT", "A", "null")))
                     .andExpect(status().isUpgradeRequired());
-            mvc.perform(post(base + "/scenarios/tree-remove?encoding=compact" + version).contentType("application/json")
+            mvc.perform(post(base + "/scenarios/test-map?encoding=compact" + version).contentType("application/json")
                     .content("{\"expectedRevision\":0}")).andExpect(status().isUpgradeRequired());
         }
         mvc.perform(post(base + "/reset").contentType("application/json")
