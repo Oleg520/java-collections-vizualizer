@@ -74,7 +74,7 @@ class SessionStoreTest {
         var catalog = mock(ScenarioCatalog.class);
         var failing = new ScenarioDefinition(CollectionType.HASH_MAP, "broken", null,
                 List.of(new Operation(OperationType.PUT, KeySpec.string("partial"), "state"),
-                        new Operation(OperationType.GET, null, null)), true);
+                        new Operation(OperationType.GET, null, null)));
         when(catalog.require(CollectionType.HASH_MAP, "broken")).thenReturn(failing);
         var store = new SessionStore(60, 1, 0, new MutableClock(), catalog);
         var session = store.create(0);

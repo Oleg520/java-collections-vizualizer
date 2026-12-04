@@ -8,31 +8,13 @@ all five reference fields and places each physical object once; it never rewrite
 the HashMap algorithm. Placement in a temporary area is not Java bucket ownership.
 `linked=false` means outside a table chain, not necessarily removed.
 
-## Local manual reproduction (never published)
+## Reproducing physical-copy regressions
 
-Start the application with the [local scenarios profile and resources](../SCENARIOS.md#локальные-split).
-Open [the standard workbench](http://127.0.0.1:5173/). Each local fixture
-starts with capacity 64, sets up the split with real Java commands and captures the
-final PUT as one session revision. The session's usual RESET constructor is preserved.
-
-1. In **Готовые сценарии**, click **Локально: split 6/7** or **Локально: split 2/7**.
-2. Below the diagram, click **К ключевому кадру**. The target is the first
-   `TREE_DIRECTION` event with `context=TREEIFY` in the focused trace.
-3. Select a visible **L3** node (6/7) or **L1** node (2/7). In the standard node
-   inspector, use **Физическое представление записи** to switch between objects
-   of this logical entry. The heading shows id; the fields show objectId and the
-   exact pointers. IDs depend on prior operations; they are not fixed fixture labels.
-4. **К выбранному узлу** in the standard diagram scrolls to either physical object.
-   Dashed nodes labelled **вне цепочки** are temporary objects. Outgoing L/R edges
-   retain physical targets, including cross-area links. The full unfiltered snapshot
-   is shown; temporary objects can be below the remaining old-table buckets.
-5. Use the ordinary forward/backward buttons, slider and history selector. Seek to
-   the end (49 logical entries), return to the key split frame and inspect the
-   preferred object again. Selection falls back to the live replacement while it
-   is absent and restores it on rewind.
-
-The trace starts with the final PUT and ends at `OPERATION_COMPLETED`.
-The release JAR excludes both definitions. [Current isolation and resource checks](scenarios/baseline.md).
+`HashMapPhysicalIdentityTest`, `CompactTraceTest` and the frontend graph fixtures
+exercise the asymmetric 6/7 and 2/7 cases. They locate the tree rebuild by its
+event and the physical copies by their key and object identities. The workbench
+uses its standard public scenarios and commands for manual inspection. Launch
+instructions and the manual checklist are in [TESTING.md](../TESTING.md).
 
 ## Verification
 

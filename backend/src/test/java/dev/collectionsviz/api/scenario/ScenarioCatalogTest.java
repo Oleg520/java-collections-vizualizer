@@ -8,14 +8,20 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 
+import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Enumeration;
 import java.util.List;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -34,36 +40,31 @@ class ScenarioCatalogTest {
             """;
 
     @Test
-    void discoveryPreservesOrderAndLocalizesFromTheSameCatalog() throws Exception {
-        var catalog = new ScenarioCatalog(ScenarioLoader.discover(false));
-        for (var type : CollectionType.values()) {
-            var originalIds = ScenarioFixtures.baselineIds(type);
-            assertEquals(originalIds, catalog.list(type).stream().map(ScenarioCatalog.Metadata::id)
-                    .filter(originalIds::contains).toList());
-            for (var item : catalog.list(type)) {
-                assertEquals(item.id(), catalog.require(type, item.id()).id());
-                assertEquals(item.ru().title(), item.getTitle());
-                assertEquals(item.ru().description(), item.getDescription());
-                assertFalse(item.en().title().isBlank());
-                assertFalse(item.en().description().isBlank());
-            }
-        }
-        assertThrows(UnsupportedOperationException.class, () -> catalog.list(CollectionType.HASH_MAP).clear());
+    void catalogOrdersEntriesAndRejectsCrossCollectionLookup() throws Exception {
+        var first = parse(VALID);
+        var second = parse(VALID.replace("id: test", "id: another").replace("order: 1", "order: 2"));
+        var catalog = new ScenarioCatalog(List.of(second, first));
+        var entries = catalog.list(CollectionType.ARRAY_LIST);
+        assertEquals(List.of("test", "another"), entries.stream().map(ScenarioCatalog.Metadata::id).toList());
+        assertEquals(first.definition(), catalog.require(CollectionType.ARRAY_LIST, "test"));
+        assertEquals("Пример", entries.getFirst().getTitle());
+        assertEquals("Описание", entries.getFirst().getDescription());
+        assertEquals("Example", entries.getFirst().en().title());
+        assertThrows(UnsupportedOperationException.class, entries::clear);
         assertEquals("UNKNOWN_SCENARIO", assertThrows(InputException.class,
-                () -> catalog.require(CollectionType.ARRAY_LIST, "treeify")).reason());
+                () -> catalog.require(CollectionType.HASH_MAP, "test")).reason());
     }
 
     @Test
     void startupDiscoversNewFilesAndRejectsBadDefinitions(@TempDir Path resources) throws Exception {
         var path = Files.createDirectories(resources.resolve("scenarios/arraylist")).resolve("test.yaml");
-        var orders = ScenarioLoader.discover(false).stream()
-                .filter(entry -> entry.definition().collection() == CollectionType.ARRAY_LIST)
-                .map(ScenarioCatalog.Entry::order).toList();
-        int freeOrder = java.util.stream.IntStream.rangeClosed(1, 10000)
-                .filter(order -> !orders.contains(order)).findFirst().orElseThrow();
-        var scenario = VALID.replace("order: 1", "order: " + freeOrder);
-        Files.writeString(path, scenario);
-        try (var loader = new URLClassLoader(new URL[]{resources.toUri().toURL()}, getClass().getClassLoader())) {
+        Files.writeString(path, VALID);
+        try (var loader = new URLClassLoader(new URL[]{resources.toUri().toURL()}, getClass().getClassLoader()) {
+            @Override
+            public Enumeration<URL> getResources(String name) throws IOException {
+                return name.startsWith("scenarios/") ? findResources(name) : super.getResources(name);
+            }
+        }) {
             var runner = new ApplicationContextRunner().withClassLoader(loader).withUserConfiguration(ScenarioCatalog.class);
             runner.run(context -> {
                 assertNull(context.getStartupFailure());
@@ -74,7 +75,7 @@ class ScenarioCatalogTest {
                 assertEquals(3, catalog.require(CollectionType.ARRAY_LIST, "test").operations().size());
             });
 
-            Files.writeString(path, scenario + "unknown: true\n");
+            Files.writeString(path, VALID + "unknown: true\n");
             runner.run(context -> {
                 var cause = context.getStartupFailure();
                 assertNotNull(cause);
@@ -116,33 +117,51 @@ class ScenarioCatalogTest {
                 .getMessage().contains("Duplicate display order 1"));
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = {
-            "collection=BOGUS", "order=0", "order=1.5", "id=../../test", "capacity=257", "en= null",
-            "value: -2147483648=value: -2147483649", "value: -2147483648=value: \"12\"",
-            "value: \"null\"=value: null", "type: \"NULL\"=type: \"NULL\", value: null",
-            "type: ADD=type: PUT", "type: ADD=type: SCENARIO", "type: ADD=type: ADD, index: 0",
-            "type: ADD=type: ADD_AT, index: 2", "type: ADD=type: ADD, type: ADD",
-            "mode: EXPLICIT=mode: DEFAULT", "capacity: 0=capacity: null",
-            "Example=*alias", "Example=!custom Example",
-            "Example=\"\"", "order: 1=order: 1\nextra: true"
-    })
-    void invalidDefinitionsFailStartupValidation(String substitution) {
-        var pair = substitution.split("=", 2);
-        var original = pair[0];
-        String yaml;
-        if (original.equals("en")) yaml = VALID.replaceFirst("(?m)^en: .*", "en:" + pair[1]);
-        else if (List.of("collection", "order", "id", "capacity").contains(original))
-            yaml = VALID.replaceFirst(original + ": [^,}\\n]+", original + ": " + pair[1]);
-        else yaml = VALID.replaceFirst(java.util.regex.Pattern.quote(original),
-                    java.util.regex.Matcher.quoteReplacement(pair[1]));
-        assertNotEquals(VALID, yaml);
-        assertThrows(Exception.class, () -> parse(yaml), yaml);
+    static Stream<Arguments> invalidDefinitions() {
+        return Stream.of(
+                invalid("unsupported collection", "collection: ARRAY_LIST", "collection: BOGUS", "Unsupported CollectionType"),
+                invalid("unsupported operation", "type: ADD", "type: PUT", "Operation 1: PUT is unsupported for ARRAY_LIST"),
+                invalid("nested scenario", "type: ADD", "type: SCENARIO", "Nested scenarios are unsupported"),
+                invalid("wrong integer scalar", "value: -2147483648", "value: \"12\"", "Expected a Java int"),
+                invalid("overflow", "value: -2147483648", "value: -2147483649", "Expected a Java int"),
+                invalid("wrong string scalar", "value: \"null\"", "value: null", "Expected a string"),
+                invalid("missing field", "  - {type: ADD, element: {type: \"NULL\"}}", "  - {type: ADD}",
+                        "Operation 1: Missing field element"),
+                invalid("unknown field", "order: 1", "order: 1\nextra: true", "Unknown field extra"),
+                invalid("incompatible argument", "type: ADD", "type: ADD, index: 0", "Operation 1: Unknown field index"),
+                invalid("null with payload", "type: \"NULL\"", "type: \"NULL\", value: null", "Unknown field value"),
+                invalid("constructor mode", "mode: EXPLICIT", "mode: DEFAULT", "DEFAULT constructor forbids capacity"),
+                invalid("missing localized text", "en: {title: Example, description: Description}", "en: {title: Example}",
+                        "Missing field description"),
+                invalid("defined alias", "en: {title: Example, description: Description}",
+                        "en: {title: &name Example, description: *name}", "YAML aliases and explicit tags are unsupported"),
+                invalid("explicit tag", "title: Example", "title: !custom Example", "YAML aliases and explicit tags are unsupported"),
+                Arguments.of("duplicate field", VALID.replace("order: 1", "order: 1\norder: 2"),
+                        JsonParseException.class, "Duplicate field 'order'"),
+                Arguments.of("trailing document", VALID + "---\n" + VALID,
+                        MismatchedInputException.class, "Trailing token"));
+    }
+
+    private static Arguments invalid(String name, String before, String after, String diagnostic) {
+        return Arguments.of(name, VALID.replace(before, after), IllegalArgumentException.class, diagnostic);
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("invalidDefinitions")
+    void rejectsInvalidDefinitions(String name, String yaml, Class<? extends Exception> type, String diagnostic) {
+        var failure = assertThrows(type, () -> parse(yaml), name);
+        assertTrue(failure.getMessage().contains(diagnostic), failure::getMessage);
     }
 
     @Test
-    void trailingDocumentsAreRejected() {
-        assertThrows(Exception.class, () -> parse(VALID + "---\n" + VALID));
+    void preflightRejectsInvalidConstructorAndIndexWithEngineReasons() {
+        var capacity = assertThrows(InputException.class, () -> parse(VALID.replace("capacity: 0", "capacity: 257")));
+        assertEquals("ARRAY_INITIAL_CAPACITY", capacity.reason());
+        var invalidIndex = VALID.replace("type: ADD, element: {type: \"NULL\"}",
+                "type: ADD_AT, index: 2, element: {type: \"NULL\"}");
+        var failure = assertThrows(IllegalStateException.class, () -> parse(invalidIndex));
+        assertTrue(failure.getMessage().contains("Operation 1 (ADD_AT)"), failure::getMessage);
+        assertEquals("INDEX_RANGE", assertInstanceOf(InputException.class, failure.getCause()).reason());
     }
 
     private static ScenarioCatalog.Entry parse(String yaml) throws Exception {

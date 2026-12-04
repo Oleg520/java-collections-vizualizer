@@ -11,10 +11,6 @@
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
   </dependencies>
   <build>
-    <testResources>
-      <testResource><directory>src/test/resources</directory></testResource>
-      <testResource><directory>src/dev/resources</directory></testResource>
-    </testResources>
     <plugins>
       <plugin>
         <groupId>org.springframework.boot</groupId>

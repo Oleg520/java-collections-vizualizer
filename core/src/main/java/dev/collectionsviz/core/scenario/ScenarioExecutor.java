@@ -17,20 +17,16 @@ public final class ScenarioExecutor {
 
     /** The caller serializes access to the engine. A failed execution may have mutated it. */
     public static <S> Trace<S> execute(ScenarioDefinition scenario, CollectionEngine<S> engine) {
-        var before = scenario.captureSetup() ? engine.snapshot() : null;
+        var before = engine.snapshot();
         var steps = new ArrayList<Step<S>>();
-        var reset = engine.resetForScenario(scenario.initialCapacity(), scenario.captureSetup());
-        if (reset != null) append(steps, reset);
-        Trace<S> last = null;
+        var last = engine.resetForScenario(scenario.initialCapacity());
+        append(steps, last);
         for (int i = 0; i < scenario.operations().size(); i++) {
             var operation = scenario.operations().get(i);
-            boolean capture = scenario.captureSetup() || i == scenario.operations().size() - 1;
             try {
-                if (operation.type() == OperationType.RESET)
-                    last = engine.resetForScenario(scenario.initialCapacity(), capture);
-                else if (capture) last = engine.execute(operation);
-                else engine.executeUnrecorded(operation);
-                if (capture) append(steps, last);
+                last = operation.type() == OperationType.RESET
+                        ? engine.resetForScenario(scenario.initialCapacity()) : engine.execute(operation);
+                append(steps, last);
             } catch (RuntimeException exception) {
                 throw new IllegalStateException("Operation " + (i + 1) + " (" + operation.type() + "): "
                         + exception.getMessage(), exception);
@@ -38,7 +34,7 @@ public final class ScenarioExecutor {
         }
         return new Trace<>(last.schemaVersion(), last.collection(),
                 new Operation(OperationType.SCENARIO, null, scenario.id()), last.result(),
-                scenario.captureSetup() ? before : last.before(), List.copyOf(steps), last.committed());
+                before, List.copyOf(steps), last.committed());
     }
 
     private static <S> void append(List<Step<S>> steps, Trace<S> trace) {

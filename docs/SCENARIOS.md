@@ -26,8 +26,7 @@ operations:
 - `id` совпадает с именем файла и уникален во всём каталоге. Допустимы
   строчные латинские буквы и цифры, разделённые дефисами. ID начинается с буквы.
 - `order` уникален внутри коллекции, от 1 до 10 000. Можно оставлять промежутки.
-  Два локальных split занимают позиции 9999 и 10 000. Для обоих языков
-  обязательны `title` и `description`.
+  Для обоих языков обязательны `title` и `description`.
 - `constructor` обязателен. `DEFAULT` без `capacity` выбирает обычный конструктор.
   `EXPLICIT` требует ёмкость 16, 32 или 64 для HashMap и целую ёмкость от 0 до 256 для ArrayList.
   Сценарий начинает с RESET на выбранном конструкторе. RESET в списке операций
@@ -49,25 +48,5 @@ operations:
 | HashMap | `PUT` — `key`, `value`<br>`GET`, `REMOVE` — `key` |
 | ArrayList | `ADD`, `INDEX_OF` — `element`<br>`ADD_AT`, `SET_AT` — `index`, `element`<br>`GET_AT`, `REMOVE_AT` — `index`<br>`ENSURE_CAPACITY` — `minCapacity`<br>`TRIM_TO_SIZE` |
 
-По умолчанию `capture: ALL` сохраняет всю последовательность.
-Локальные split используют `capture: LAST`. Подготовка выполняется в том же
-движке, история получает трассу последней операции с её `before`.
-Поле `focus` задаёт `event` и `context` для перехода к первому кадру,
-у которого совпадают `event` и `details.context`. Preflight проверяет наличие такого кадра.
-
-## Локальные split
-
-Из корня, после установки зависимостей по [README](../README.md#быстрый-запуск):
-
-```bash
-./mvnw -pl backend spring-boot:run \
-  -Dspring-boot.run.profiles=local-scenarios \
-  -Dspring-boot.run.additional-classpath-elements="$PWD/backend/src/dev/resources" \
-  -Dspring-boot.run.arguments=--server.address=127.0.0.1
-```
-
-В другом терминале запустите `npm --prefix frontend run dev` и откройте
-[локальный интерфейс](http://127.0.0.1:5173/). Для появления обоих split нужны
-и профиль, и ресурсы из `backend/src/dev/resources`. Обычный запуск их отключает,
-а release JAR не содержит этих ресурсов. Порядок ручной проверки кадров описан
-в [инструкции #55](verification/hashmap-physical-identity.md#local-manual-reproduction-never-published).
+Трасса начинается с исходного снимка сессии и включает RESET и все операции
+из определения. Запуск для локальной проверки описан в [README](../README.md#быстрый-запуск).

@@ -93,9 +93,8 @@ npm --prefix frontend run dev
 [API security](docs/API_SECURITY.md), локальная диагностика — в
 [Observability](docs/OBSERVABILITY.md).
 
-Новые готовые сценарии добавляются YAML-файлом в backend. Для ручной проверки
-асимметричных HashMap split включите [локальные сценарии](docs/SCENARIOS.md#локальные-split).
-Обычный запуск показывает девять сценариев для каждой коллекции.
+Новые сценарии добавляются [YAML-файлом в backend](docs/SCENARIOS.md). Обычный
+локальный запуск показывает тот же каталог, что и production JAR.
 
 ## Проверка
 

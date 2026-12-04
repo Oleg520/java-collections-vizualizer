@@ -1,34 +1,26 @@
 package dev.collectionsviz.api.scenario;
 
-import dev.collectionsviz.core.engine.CollectionDefinition;
 import dev.collectionsviz.core.protocol.CollectionType;
-import dev.collectionsviz.core.protocol.Snapshot;
-import dev.collectionsviz.core.protocol.Trace;
-import dev.collectionsviz.core.scenario.ScenarioExecutor;
+import dev.collectionsviz.core.protocol.command.Element;
+import dev.collectionsviz.core.protocol.command.KeySpec;
+import dev.collectionsviz.core.protocol.command.Operation;
+import dev.collectionsviz.core.protocol.command.OperationType;
+import dev.collectionsviz.core.scenario.ScenarioDefinition;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 public final class ScenarioFixtures {
-    public static final ScenarioCatalog CATALOG = new ScenarioCatalog(ScenarioLoader.discover(false));
-
     private ScenarioFixtures() {
     }
 
-    public static List<String> baselineRows() throws IOException {
-        try (var source = ScenarioFixtures.class.getResourceAsStream("/contracts/scenario-baseline.sha256")) {
-            if (source == null) throw new IOException("Missing pre-migration scenario fixture");
-            return new String(source.readAllBytes(), StandardCharsets.UTF_8).lines().toList();
-        }
-    }
-
-    public static List<String> baselineIds(CollectionType type) throws IOException {
-        return baselineRows().stream().filter(row -> row.startsWith(type + "/"))
-                .map(row -> row.split("/", 3)[1]).distinct().toList();
-    }
-
-    public static <S extends Snapshot> Trace<S> trace(CollectionDefinition<S> collection, String id) {
-        return ScenarioExecutor.execute(CATALOG.require(collection.type(), id), collection.create(null));
+    public static ScenarioCatalog catalog() {
+        var text = new ScenarioCatalog.Text("Fixture", "One operation");
+        var map = new ScenarioDefinition(CollectionType.HASH_MAP, "test-map", null,
+                List.of(new Operation(OperationType.PUT, KeySpec.string("seed"), "value")));
+        var array = new ScenarioDefinition(CollectionType.ARRAY_LIST, "test-list", 0,
+                List.of(Operation.array(OperationType.ADD, null, Element.of(null), null)));
+        return new ScenarioCatalog(List.of(
+                new ScenarioCatalog.Entry(map, 1, new ScenarioCatalog.Metadata(map.id(), text, text), "map fixture"),
+                new ScenarioCatalog.Entry(array, 1, new ScenarioCatalog.Metadata(array.id(), text, text), "array fixture")));
     }
 }

@@ -1,5 +1,7 @@
 package dev.collectionsviz.api;
 
+import dev.collectionsviz.api.scenario.ScenarioCatalog;
+import org.springframework.test.context.bean.override.convention.TestBean;
 import dev.collectionsviz.api.admission.ApiAdmission;
 
 import java.net.URI;
@@ -22,6 +24,9 @@ import static org.junit.jupiter.api.Assertions.*;
         "visualizer.limits.session-creations=100", "visualizer.limits.work-requests=100",
         "visualizer.allow-full-trace=true"})
 class ObservabilityIntegrationTest {
+    @TestBean(methodName = "dev.collectionsviz.api.scenario.ScenarioFixtures#catalog")
+    ScenarioCatalog scenarioCatalog;
+
     @LocalServerPort
     int port;
     @LocalManagementPort
@@ -54,7 +59,7 @@ class ObservabilityIntegrationTest {
             String base = "/api/v1/sessions/" + id;
             for (int i = 0; i < 2; i++) {
                 String encoding = i == 0 ? "compact" : "full";
-                var result = send(client, port, base + "/scenarios/treeify?encoding=" + encoding,
+                var result = send(client, port, base + "/scenarios/test-map?encoding=" + encoding,
                         "{\"expectedRevision\":" + i + "}");
                 assertEquals(200, result.statusCode());
                 var summary = registry.get("visualizer.trace.response.bytes")
@@ -62,7 +67,7 @@ class ObservabilityIntegrationTest {
                 assertEquals(1, summary.count());
                 assertEquals(result.body().length, summary.totalAmount());
             }
-            assertEquals(409, send(client, port, base + "/scenarios/treeify?encoding=compact",
+            assertEquals(409, send(client, port, base + "/scenarios/test-map?encoding=compact",
                     "{\"expectedRevision\":0}").statusCode());
             assertEquals(1,
                     registry.get("visualizer.api.rejections").tag("code", "REVISION_CONFLICT").counter().count());
@@ -72,7 +77,7 @@ class ObservabilityIntegrationTest {
             for (int i = 0; i < 2; i++) {
                 String encoding = i == 0 ? "compact" : "full";
                 var result = send(client, port,
-                        "/api/v1/sessions/" + arrayId + "/scenarios/growth?encoding=" + encoding,
+                        "/api/v1/sessions/" + arrayId + "/scenarios/test-list?encoding=" + encoding,
                         "{\"expectedRevision\":" + i + "}");
                 assertEquals(200, result.statusCode());
                 var summary = registry.get("visualizer.trace.response.bytes")
@@ -97,7 +102,7 @@ class ObservabilityIntegrationTest {
             Set<String> uris = timers.stream().map(t -> t.getId().getTag("uri")).collect(Collectors.toSet());
             assertTrue(uris.contains("/api/v1/sessions/{id}/scenarios/{name}"));
             assertTrue(uris.stream()
-                    .noneMatch(uri -> uri.contains(id) || uri.contains("unknown-") || uri.contains("treeify")));
+                    .noneMatch(uri -> uri.contains(id) || uri.contains("unknown-") || uri.contains("test-map")));
             assertTrue(registry.getMeters().stream().flatMap(m -> m.getId().getTags().stream())
                     .noneMatch(t -> t.getValue().contains(id) || t.getKey().equals("ip")));
         }

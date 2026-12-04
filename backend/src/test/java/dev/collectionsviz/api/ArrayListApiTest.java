@@ -1,5 +1,7 @@
 package dev.collectionsviz.api;
 
+import dev.collectionsviz.api.scenario.ScenarioCatalog;
+import org.springframework.test.context.bean.override.convention.TestBean;
 import dev.collectionsviz.api.dto.CommandRequest;
 import dev.collectionsviz.api.dto.SessionTrace;
 import dev.collectionsviz.api.session.SessionStore;
@@ -12,11 +14,8 @@ import dev.collectionsviz.core.protocol.Trace;
 import dev.collectionsviz.core.protocol.command.Operation;
 import dev.collectionsviz.core.protocol.command.OperationType;
 import dev.collectionsviz.core.protocol.command.Element;
-import dev.collectionsviz.core.collections.arraylist.Buffer;
 import dev.collectionsviz.core.collections.arraylist.ArrayListSnapshot;
 import dev.collectionsviz.core.collections.arraylist.ArrayListEngine;
-import dev.collectionsviz.api.scenario.ScenarioFixtures;
-import dev.collectionsviz.core.registry.CollectionRegistry;
 
 import java.time.Clock;
 import java.util.*;
@@ -29,6 +28,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static dev.collectionsviz.api.trace.CompactTraceDecoders.decode;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -36,6 +36,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 class ArrayListApiTest {
+    @TestBean(methodName = "dev.collectionsviz.api.scenario.ScenarioFixtures#catalog")
+    ScenarioCatalog scenarioCatalog;
+
     @Autowired
     MockMvc mvc;
     @Autowired
@@ -56,7 +59,7 @@ class ArrayListApiTest {
     }
 
     @Test
-    void constructorsTypedNullAndCollectionSpecificScenarios() throws Exception {
+    void constructorsAndTypedNull() throws Exception {
         for (String extra : List.of("", ",\"initialCapacity\":0", ",\"initialCapacity\":5")) {
             String id = create(extra);
             mvc.perform(post("/api/v1/sessions/" + id + "/commands?encoding=compact").contentType("application/json")
@@ -70,10 +73,6 @@ class ArrayListApiTest {
             mvc.perform(get("/api/v1/sessions/" + id))
                     .andExpect(jsonPath("state.buffer.cells[0].element.type").value("NULL"));
         }
-        mvc.perform(get("/api/v1/scenarios?collection=ARRAY_LIST")).andExpect(jsonPath("$.length()")
-                .value(ScenarioFixtures.CATALOG.list(CollectionRegistry.ARRAY_LIST.type()).size()));
-        mvc.perform(get("/api/v1/scenarios")).andExpect(jsonPath("$.length()")
-                .value(ScenarioFixtures.CATALOG.list(CollectionRegistry.HASH_MAP.type()).size()));
         mvc.perform(get("/api/v1/scenarios?collection=BOGUS")).andExpect(status().isBadRequest());
         mvc.perform(post("/api/v1/sessions").contentType("application/json").content("{\"collection\":\"BOGUS\"}"))
                 .andExpect(status().isBadRequest());
@@ -102,13 +101,14 @@ class ArrayListApiTest {
         for (String encoding : List.of("", "?encoding=full")) {
             mvc.perform(post(base + "/commands" + encoding).contentType("application/json")
                     .content(body("{\"type\":\"CLEAR\"}"))).andExpect(status().isForbidden());
-            mvc.perform(post(base + "/scenarios/growth" + encoding).contentType("application/json")
+            mvc.perform(post(base + "/scenarios/test-list" + encoding).contentType("application/json")
                     .content("{\"expectedRevision\":0}")).andExpect(status().isForbidden());
         }
         mvc.perform(post(base + "/commands?encoding=bad").contentType("application/json")
                 .content(body("{\"type\":\"CLEAR\"}"))).andExpect(status().isBadRequest());
-        mvc.perform(post(base + "/scenarios/treeify?encoding=compact").contentType("application/json")
-                .content("{\"expectedRevision\":0}")).andExpect(status().isBadRequest());
+        mvc.perform(post(base + "/scenarios/test-map?encoding=compact").contentType("application/json")
+                .content("{\"expectedRevision\":0}")).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("reason").value("UNKNOWN_SCENARIO"));
         mvc.perform(get(base)).andExpect(jsonPath("revision").value(0)).andExpect(jsonPath("state.size").value(0));
     }
 
@@ -133,23 +133,8 @@ class ArrayListApiTest {
         }
     }
 
-    static Buffer decodeBuffer(int ref, CompactArrayTrace trace) {
-        var b = trace.bufferPool().get(ref);
-        return new Buffer(b.id(), b.capacity(),
-                b.cellRefs().stream().map(i -> i == null ? null : trace.cellPool().get(i)).toList());
-    }
-
-    static ArrayListSnapshot decode(CompactArrayTrace.Frame f, CompactArrayTrace t) {
-        return new ArrayListSnapshot(f.collection(), f.phase(), f.size(), f.capacity(), f.emptyMode(),
-                f.initialCapacity(), decodeBuffer(f.bufferRef(), t),
-                f.pendingBufferRef() == null ? null : decodeBuffer(f.pendingBufferRef(), t));
-    }
-
     @Test
-    void compactRoundTripEveryScenarioAndMaximumSearchBudget() throws Exception {
-        var arrayList = CollectionRegistry.ARRAY_LIST;
-        for (var scenario : ScenarioFixtures.CATALOG.list(arrayList.type()))
-            checkTrace(ScenarioFixtures.trace(arrayList, scenario.id()));
+    void compactRoundTripAndMaximumSearchBudget() throws Exception {
         var engine = new ArrayListEngine(256);
         for (int i = 0; i < 128; i++)
             engine.execute(Operation.array(OperationType.ADD, null, Element.of("\0".repeat(128)), null));

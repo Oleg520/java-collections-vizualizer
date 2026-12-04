@@ -7,7 +7,7 @@ import java.util.List;
 
 /** A validated sequence of Java commands. Null capacity selects the default constructor. */
 public record ScenarioDefinition(CollectionType collection, String id, Integer initialCapacity,
-                                 List<Operation> operations, boolean captureSetup) {
+                                 List<Operation> operations) {
     public static final int MAX_OPERATIONS = 64;
 
     public ScenarioDefinition {

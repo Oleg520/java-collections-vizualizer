@@ -821,16 +821,6 @@ components:
           $ref: '#/components/schemas/ScenarioText'
         en:
           $ref: '#/components/schemas/ScenarioText'
-        focus:
-          type: object
-          description: First matching event and step.details.context in a captured trace.
-          additionalProperties: false
-          properties:
-            event:
-              type: string
-            context:
-              type: string
-          required: [event, context]
       required: [id, title, description, ru, en]
     ScenarioText:
       type: object

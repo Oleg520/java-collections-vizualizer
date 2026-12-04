@@ -63,5 +63,4 @@ export interface Scenario extends ScenarioText {
   id: string;
   ru?: ScenarioText;
   en?: ScenarioText;
-  focus?: { event: string; context: string };
 }

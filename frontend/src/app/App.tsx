@@ -1,6 +1,5 @@
 import { errorText } from "../i18n/errors";
 import { LanguageSwitch, useI18n } from "../i18n/LocaleProvider";
-import { scenarioFocusIndex } from "../playback/scenarioFocus";
 import type { NodeSelection } from "../features/hashmap/identity";
 import {
   collectionViews,
@@ -62,7 +61,6 @@ export default function App() {
     showCommitted: playback.showCommitted,
   });
   const { trace, step, cursor, historyIndex, playing, navigate } = playback;
-  const focusIndex = scenarioFocusIndex(trace, scenarios);
   const historical =
     !!trace &&
     (historyIndex < playback.history.length - 1 ||
@@ -248,15 +246,6 @@ export default function App() {
                 historical={historical}
                 stale={uncertain || !session}
               />
-              {focusIndex >= 0 && (
-                <button
-                  className="subtle-button"
-                  disabled={busy}
-                  onClick={() => navigate(focusIndex)}
-                >
-                  {t("scenarioFocus")}
-                </button>
-              )}
             </div>
             <TraceInspector
               history={

@@ -1,12 +1,8 @@
 package dev.collectionsviz.api.scenario;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-
 import dev.collectionsviz.core.protocol.CollectionType;
 import dev.collectionsviz.core.protocol.InputException;
 import dev.collectionsviz.core.scenario.ScenarioDefinition;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -20,10 +16,7 @@ public final class ScenarioCatalog {
     public record Text(String title, String description) {
     }
 
-    public record Focus(String event, String context) {
-    }
-
-    public record Metadata(String id, Text ru, Text en, @JsonInclude(JsonInclude.Include.NON_NULL) Focus focus) {
+    public record Metadata(String id, Text ru, Text en) {
         public String getTitle() {
             return ru.title();
         }
@@ -39,9 +32,8 @@ public final class ScenarioCatalog {
     private final Map<String, Entry> byId;
     private final List<Entry> ordered;
 
-    @Autowired
-    public ScenarioCatalog(Environment environment) {
-        this(ScenarioLoader.discover(environment.matchesProfiles("local-scenarios")));
+    public ScenarioCatalog() {
+        this(ScenarioLoader.discover());
     }
 
     ScenarioCatalog(List<Entry> entries) {

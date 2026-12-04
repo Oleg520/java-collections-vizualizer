@@ -31,12 +31,126 @@
     "minCapacity" : null
   },
   "details" : {
-    "initialCapacity" : 0
+    "initialCapacity" : 16
   }
 }, {
   "event" : "OPERATION_COMPLETED",
   "operation" : {
     "type" : "RESET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "GET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "HASH_CALCULATED",
+  "operation" : {
+    "type" : "GET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "TABLE_ABSENT",
+  "operation" : {
+    "type" : "GET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LOOKUP_RESULT",
+  "operation" : {
+    "type" : "GET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "found" : false
+  }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "GET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "REMOVE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "HASH_CALCULATED",
+  "operation" : {
+    "type" : "REMOVE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "TABLE_ABSENT",
+  "operation" : {
+    "type" : "REMOVE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "REMOVE_RESULT",
+  "operation" : {
+    "type" : "REMOVE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "found" : false
+  }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "REMOVE",
     "key" : null,
     "value" : null,
     "index" : null,
@@ -134,6 +248,161 @@
     "minCapacity" : null
   },
   "details" : {
+    "equal" : true
+  }
+}, {
+  "event" : "VALUE_UPDATED",
+  "operation" : {
+    "type" : "PUT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "BUCKET_SELECTED",
+  "operation" : {
+    "type" : "GET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "KEY_COMPARED",
+  "operation" : {
+    "type" : "GET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : true
+  }
+}, {
+  "event" : "LOOKUP_RESULT",
+  "operation" : {
+    "type" : "GET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "found" : true
+  }
+}, {
+  "event" : "BUCKET_SELECTED",
+  "operation" : {
+    "type" : "REMOVE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "KEY_COMPARED",
+  "operation" : {
+    "type" : "REMOVE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : true
+  }
+}, {
+  "event" : "NODE_REMOVED",
+  "operation" : {
+    "type" : "REMOVE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "REMOVE_RESULT",
+  "operation" : {
+    "type" : "REMOVE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "found" : true
+  }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "MAP_CLEARED",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "CONFIGURED",
+  "operation" : {
+    "type" : "RESET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "initialCapacity" : 0
+  }
+}, {
+  "event" : "KEY_COMPARED",
+  "operation" : {
+    "type" : "PUT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
     "equal" : false
   }
 }, {
@@ -161,7 +430,7 @@
     "context" : "CHAIN_APPEND"
   }
 }, {
-  "event" : "KEY_COMPARED",
+  "event" : "TREEIFY_DEFERRED",
   "operation" : {
     "type" : "PUT",
     "key" : null,
@@ -171,30 +440,8 @@
     "minCapacity" : null
   },
   "details" : {
-    "equal" : true
+    "minimumCapacity" : 64
   }
-}, {
-  "event" : "VALUE_UPDATED",
-  "operation" : {
-    "type" : "PUT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "THRESHOLD_EXCEEDED",
-  "operation" : {
-    "type" : "PUT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
 }, {
   "event" : "RESIZE_STARTED",
   "operation" : {
@@ -239,19 +486,6 @@
     "minCapacity" : null
   },
   "details" : { }
-}, {
-  "event" : "CONFIGURED",
-  "operation" : {
-    "type" : "RESET",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "initialCapacity" : 64
-  }
 }, {
   "event" : "TREEIFY_STARTED",
   "operation" : {
@@ -341,7 +575,7 @@
   },
   "details" : { }
 }, {
-  "event" : "TREEIFY_DEFERRED",
+  "event" : "TREE_VISITED",
   "operation" : {
     "type" : "PUT",
     "key" : null,
@@ -351,34 +585,39 @@
     "minCapacity" : null
   },
   "details" : {
-    "minimumCapacity" : 64
+    "equal" : false
   }
 }, {
-  "event" : "OPERATION_STARTED",
+  "event" : "TREE_DIRECTION",
   "operation" : {
-    "type" : "GET",
+    "type" : "PUT",
     "key" : null,
     "value" : null,
     "index" : null,
     "element" : null,
     "minCapacity" : null
   },
-  "details" : { }
+  "details" : {
+    "context" : "INSERT",
+    "direction" : "RIGHT"
+  }
 }, {
-  "event" : "HASH_CALCULATED",
+  "event" : "NODE_INSERTED",
   "operation" : {
-    "type" : "GET",
+    "type" : "PUT",
     "key" : null,
     "value" : null,
     "index" : null,
     "element" : null,
     "minCapacity" : null
   },
-  "details" : { }
+  "details" : {
+    "context" : "TREE_INSERT"
+  }
 }, {
-  "event" : "BUCKET_SELECTED",
+  "event" : "TREE_BALANCED",
   "operation" : {
-    "type" : "GET",
+    "type" : "PUT",
     "key" : null,
     "value" : null,
     "index" : null,
@@ -411,20 +650,6 @@
   },
   "details" : {
     "equal" : false
-  }
-}, {
-  "event" : "TREE_DIRECTION",
-  "operation" : {
-    "type" : "GET",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "context" : "SEARCH",
-    "direction" : "RIGHT"
   }
 }, {
   "event" : "TREE_DIRECTION",
@@ -454,7 +679,7 @@
     "equal" : true
   }
 }, {
-  "event" : "LOOKUP_RESULT",
+  "event" : "TREE_DIRECTION",
   "operation" : {
     "type" : "GET",
     "key" : null,
@@ -464,52 +689,9 @@
     "minCapacity" : null
   },
   "details" : {
-    "found" : true
+    "context" : "SEARCH",
+    "direction" : "RIGHT"
   }
-}, {
-  "event" : "OPERATION_COMPLETED",
-  "operation" : {
-    "type" : "GET",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "OPERATION_STARTED",
-  "operation" : {
-    "type" : "REMOVE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "HASH_CALCULATED",
-  "operation" : {
-    "type" : "REMOVE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "BUCKET_SELECTED",
-  "operation" : {
-    "type" : "REMOVE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
 }, {
   "event" : "KEY_COMPARED",
   "operation" : {
@@ -548,7 +730,7 @@
   },
   "details" : {
     "context" : "SEARCH",
-    "direction" : "LEFT"
+    "direction" : "RIGHT"
   }
 }, {
   "event" : "TREE_VISITED",
@@ -575,18 +757,7 @@
   },
   "details" : { }
 }, {
-  "event" : "NODE_REMOVED",
-  "operation" : {
-    "type" : "REMOVE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "REMOVE_RESULT",
+  "event" : "TREE_ROTATED",
   "operation" : {
     "type" : "REMOVE",
     "key" : null,
@@ -596,19 +767,8 @@
     "minCapacity" : null
   },
   "details" : {
-    "found" : true
+    "direction" : "RIGHT"
   }
-}, {
-  "event" : "OPERATION_COMPLETED",
-  "operation" : {
-    "type" : "REMOVE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
 }, {
   "event" : "UNTREEIFIED",
   "operation" : {
@@ -623,9 +783,9 @@
     "reason" : "REMOVAL_SHAPE"
   }
 }, {
-  "event" : "KEY_COMPARED",
+  "event" : "CONFIGURED",
   "operation" : {
-    "type" : "REMOVE",
+    "type" : "RESET",
     "key" : null,
     "value" : null,
     "index" : null,
@@ -633,7 +793,32 @@
     "minCapacity" : null
   },
   "details" : {
-    "equal" : true
+    "initialCapacity" : 64
+  }
+}, {
+  "event" : "THRESHOLD_EXCEEDED",
+  "operation" : {
+    "type" : "PUT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "UNTREEIFIED",
+  "operation" : {
+    "type" : "PUT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "reason" : "SPLIT_COUNT",
+    "partition" : "LOW"
   }
 }, {
   "event" : "TREE_DIRECTION",
@@ -650,9 +835,9 @@
     "direction" : "LEFT"
   }
 }, {
-  "event" : "TREE_DIRECTION",
+  "event" : "TREE_ROTATED",
   "operation" : {
-    "type" : "REMOVE",
+    "type" : "PUT",
     "key" : null,
     "value" : null,
     "index" : null,
@@ -660,13 +845,12 @@
     "minCapacity" : null
   },
   "details" : {
-    "context" : "SEARCH",
     "direction" : "RIGHT"
   }
 }, {
-  "event" : "TREE_ROTATED",
+  "event" : "UNTREEIFIED",
   "operation" : {
-    "type" : "REMOVE",
+    "type" : "PUT",
     "key" : null,
     "value" : null,
     "index" : null,
@@ -674,7 +858,8 @@
     "minCapacity" : null
   },
   "details" : {
-    "direction" : "RIGHT"
+    "reason" : "SPLIT_COUNT",
+    "partition" : "HIGH"
   }
 }, {
   "event" : "LIST_RESET",
@@ -688,6 +873,87 @@
   },
   "details" : {
     "constructor" : "default"
+  }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "TRIM_TO_SIZE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "CAPACITY_CHECKED",
+  "operation" : {
+    "type" : "TRIM_TO_SIZE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "TRIM_TO_SIZE",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "ENSURE_CAPACITY",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "CAPACITY_CHECKED",
+  "operation" : {
+    "type" : "ENSURE_CAPACITY",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "minimumCapacity" : -1
+  }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "ENSURE_CAPACITY",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "CAPACITY_CHECKED",
+  "operation" : {
+    "type" : "ENSURE_CAPACITY",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "minimumCapacity" : 10
   }
 }, {
   "event" : "OPERATION_STARTED",
@@ -784,19 +1050,6 @@
   },
   "details" : { }
 }, {
-  "event" : "LIST_RESET",
-  "operation" : {
-    "type" : "RESET",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "constructor" : 0
-  }
-}, {
   "event" : "CAPACITY_CHECKED",
   "operation" : {
     "type" : "ADD",
@@ -808,149 +1061,6 @@
   },
   "details" : {
     "minimumCapacity" : 2
-  }
-}, {
-  "event" : "CAPACITY_CHECKED",
-  "operation" : {
-    "type" : "ADD",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 3
-  }
-}, {
-  "event" : "CAPACITY_CHECKED",
-  "operation" : {
-    "type" : "ADD",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 4
-  }
-}, {
-  "event" : "CAPACITY_CHECKED",
-  "operation" : {
-    "type" : "ADD",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 5
-  }
-}, {
-  "event" : "CAPACITY_CHECKED",
-  "operation" : {
-    "type" : "ADD",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 6
-  }
-}, {
-  "event" : "CAPACITY_CHECKED",
-  "operation" : {
-    "type" : "ADD",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 7
-  }
-}, {
-  "event" : "CAPACITY_CHECKED",
-  "operation" : {
-    "type" : "ADD",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 8
-  }
-}, {
-  "event" : "CAPACITY_CHECKED",
-  "operation" : {
-    "type" : "ADD",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 9
-  }
-}, {
-  "event" : "CAPACITY_CHECKED",
-  "operation" : {
-    "type" : "ADD",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 10
-  }
-}, {
-  "event" : "CAPACITY_CHECKED",
-  "operation" : {
-    "type" : "ADD",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 11
-  }
-}, {
-  "event" : "ARRAY_ALLOCATED",
-  "operation" : {
-    "type" : "ADD",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 11
-  }
-}, {
-  "event" : "CAPACITY_GROWN",
-  "operation" : {
-    "type" : "ADD",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 11
   }
 }, {
   "event" : "OPERATION_STARTED",
@@ -985,7 +1095,7 @@
     "minCapacity" : null
   },
   "details" : {
-    "minimumCapacity" : 4
+    "minimumCapacity" : 3
   }
 }, {
   "event" : "ELEMENTS_SHIFTED_RIGHT",
@@ -1013,72 +1123,6 @@
   "event" : "OPERATION_COMPLETED",
   "operation" : {
     "type" : "ADD_AT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "OPERATION_STARTED",
-  "operation" : {
-    "type" : "REMOVE_AT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "INDEX_CHECKED",
-  "operation" : {
-    "type" : "REMOVE_AT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "ELEMENT_READ",
-  "operation" : {
-    "type" : "REMOVE_AT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "ELEMENTS_SHIFTED_LEFT",
-  "operation" : {
-    "type" : "REMOVE_AT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "TAIL_CLEARED",
-  "operation" : {
-    "type" : "REMOVE_AT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "OPERATION_COMPLETED",
-  "operation" : {
-    "type" : "REMOVE_AT",
     "key" : null,
     "value" : null,
     "index" : null,
@@ -1188,7 +1232,7 @@
 }, {
   "event" : "OPERATION_STARTED",
   "operation" : {
-    "type" : "ENSURE_CAPACITY",
+    "type" : "INDEX_OF",
     "key" : null,
     "value" : null,
     "index" : null,
@@ -1197,9 +1241,9 @@
   },
   "details" : { }
 }, {
-  "event" : "CAPACITY_CHECKED",
+  "event" : "ELEMENT_COMPARED",
   "operation" : {
-    "type" : "ENSURE_CAPACITY",
+    "type" : "INDEX_OF",
     "key" : null,
     "value" : null,
     "index" : null,
@@ -1207,12 +1251,113 @@
     "minCapacity" : null
   },
   "details" : {
-    "minimumCapacity" : 10
+    "equal" : false
   }
+}, {
+  "event" : "ELEMENT_COMPARED",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : true
+  }
+}, {
+  "event" : "ELEMENT_FOUND",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
 }, {
   "event" : "OPERATION_COMPLETED",
   "operation" : {
-    "type" : "ENSURE_CAPACITY",
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "ELEMENT_NOT_FOUND",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "REMOVE_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "INDEX_CHECKED",
+  "operation" : {
+    "type" : "REMOVE_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "ELEMENT_READ",
+  "operation" : {
+    "type" : "REMOVE_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "ELEMENTS_SHIFTED_LEFT",
+  "operation" : {
+    "type" : "REMOVE_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "TAIL_CLEARED",
+  "operation" : {
+    "type" : "REMOVE_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "REMOVE_AT",
     "key" : null,
     "value" : null,
     "index" : null,
@@ -1282,17 +1427,6 @@
     "minimumCapacity" : 24
   }
 }, {
-  "event" : "OPERATION_STARTED",
-  "operation" : {
-    "type" : "TRIM_TO_SIZE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
   "event" : "ARRAY_ALLOCATED",
   "operation" : {
     "type" : "TRIM_TO_SIZE",
@@ -1303,7 +1437,7 @@
     "minCapacity" : null
   },
   "details" : {
-    "minimumCapacity" : 1
+    "minimumCapacity" : 2
   }
 }, {
   "event" : "ARRAY_COPY_STARTED",
@@ -1338,30 +1472,8 @@
     "minCapacity" : null
   },
   "details" : {
-    "minimumCapacity" : 1
+    "minimumCapacity" : 2
   }
-}, {
-  "event" : "OPERATION_COMPLETED",
-  "operation" : {
-    "type" : "TRIM_TO_SIZE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "OPERATION_STARTED",
-  "operation" : {
-    "type" : "CLEAR",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
 }, {
   "event" : "LIST_CLEARED",
   "operation" : {
@@ -1374,114 +1486,7 @@
   },
   "details" : { }
 }, {
-  "event" : "OPERATION_COMPLETED",
-  "operation" : {
-    "type" : "CLEAR",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "ARRAY_ALLOCATED",
-  "operation" : {
-    "type" : "TRIM_TO_SIZE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 0
-  }
-}, {
-  "event" : "CAPACITY_TRIMMED",
-  "operation" : {
-    "type" : "TRIM_TO_SIZE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : 0
-  }
-}, {
-  "event" : "OPERATION_STARTED",
-  "operation" : {
-    "type" : "INDEX_OF",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "ELEMENT_COMPARED",
-  "operation" : {
-    "type" : "INDEX_OF",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "equal" : true
-  }
-}, {
-  "event" : "ELEMENT_FOUND",
-  "operation" : {
-    "type" : "INDEX_OF",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "OPERATION_COMPLETED",
-  "operation" : {
-    "type" : "INDEX_OF",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "ELEMENT_COMPARED",
-  "operation" : {
-    "type" : "INDEX_OF",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "equal" : false
-  }
-}, {
-  "event" : "ELEMENT_NOT_FOUND",
-  "operation" : {
-    "type" : "INDEX_OF",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "CONFIGURED",
+  "event" : "LIST_RESET",
   "operation" : {
     "type" : "RESET",
     "key" : null,
@@ -1491,184 +1496,6 @@
     "minCapacity" : null
   },
   "details" : {
-    "initialCapacity" : 16
-  }
-}, {
-  "event" : "TABLE_ABSENT",
-  "operation" : {
-    "type" : "GET",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "LOOKUP_RESULT",
-  "operation" : {
-    "type" : "GET",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "found" : false
-  }
-}, {
-  "event" : "TABLE_ABSENT",
-  "operation" : {
-    "type" : "REMOVE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "REMOVE_RESULT",
-  "operation" : {
-    "type" : "REMOVE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "found" : false
-  }
-}, {
-  "event" : "TREE_VISITED",
-  "operation" : {
-    "type" : "PUT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "equal" : false
-  }
-}, {
-  "event" : "TREE_DIRECTION",
-  "operation" : {
-    "type" : "PUT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "context" : "INSERT",
-    "direction" : "LEFT"
-  }
-}, {
-  "event" : "TREE_DIRECTION",
-  "operation" : {
-    "type" : "PUT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "context" : "INSERT",
-    "direction" : "RIGHT"
-  }
-}, {
-  "event" : "NODE_INSERTED",
-  "operation" : {
-    "type" : "PUT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "context" : "TREE_INSERT"
-  }
-}, {
-  "event" : "TREE_BALANCED",
-  "operation" : {
-    "type" : "PUT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "UNTREEIFIED",
-  "operation" : {
-    "type" : "PUT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "reason" : "SPLIT_COUNT",
-    "partition" : "LOW"
-  }
-}, {
-  "event" : "TREE_ROTATED",
-  "operation" : {
-    "type" : "PUT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "direction" : "RIGHT"
-  }
-}, {
-  "event" : "UNTREEIFIED",
-  "operation" : {
-    "type" : "PUT",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "reason" : "SPLIT_COUNT",
-    "partition" : "HIGH"
-  }
-}, {
-  "event" : "CAPACITY_CHECKED",
-  "operation" : {
-    "type" : "TRIM_TO_SIZE",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : { }
-}, {
-  "event" : "CAPACITY_CHECKED",
-  "operation" : {
-    "type" : "ENSURE_CAPACITY",
-    "key" : null,
-    "value" : null,
-    "index" : null,
-    "element" : null,
-    "minCapacity" : null
-  },
-  "details" : {
-    "minimumCapacity" : -1
+    "constructor" : 0
   }
 } ]

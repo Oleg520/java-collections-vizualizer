@@ -113,20 +113,15 @@ public final class ArrayListEngine implements CollectionEngine<ArrayListSnapshot
 
     @Override
     public Trace<ArrayListSnapshot> execute(Operation op) {
-        return execute(op, initialCapacity, true);
+        return execute(op, initialCapacity);
     }
 
     @Override
-    public void executeUnrecorded(Operation operation) {
-        execute(operation, initialCapacity, false);
+    public Trace<ArrayListSnapshot> resetForScenario(Integer capacity) {
+        return execute(new Operation(OperationType.RESET, null, null), capacity);
     }
 
-    @Override
-    public Trace<ArrayListSnapshot> resetForScenario(Integer capacity, boolean capture) {
-        return execute(new Operation(OperationType.RESET, null, null), capacity, capture);
-    }
-
-    private Trace<ArrayListSnapshot> execute(Operation op, Integer resetCapacity, boolean capture) {
+    private Trace<ArrayListSnapshot> execute(Operation op, Integer resetCapacity) {
         if (op == null || op.type() == null) throw new InputException("ARRAY_OPERATION", "Укажите операцию ArrayList");
         if (op.key() != null || op.value() != null)
             throw new InputException("ARRAY_ARGUMENTS", "ArrayList использует index и element, а не key/value");
@@ -158,9 +153,9 @@ public final class ArrayListEngine implements CollectionEngine<ArrayListSnapshot
             if (op.minCapacity() > elementData.length && !(defaultEmpty && op.minCapacity() <= DEFAULT_CAPACITY))
                 grownCapacity(op.minCapacity());
         }
-        var before = capture ? snapshot() : null;
+        var before = snapshot();
         current = op;
-        recording = capture ? new ArrayList<>() : null;
+        recording = new ArrayList<>();
         Result result = Result.array("VOID", null, null, null);
         try {
             emit("OPERATION_STARTED", "operation", "Начало " + op.type());
@@ -250,7 +245,6 @@ public final class ArrayListEngine implements CollectionEngine<ArrayListSnapshot
                 default -> throw new AssertionError(op.type());
             }
             emit("OPERATION_COMPLETED", "operation", "Операция завершена; состояние зафиксировано", "result", result);
-            if (!capture) return null;
             return new Trace<>(ArrayListSnapshot.SCHEMA_VERSION, "ARRAY_LIST", op, result, before,
                     List.copyOf(recording), snapshot());
         } finally {
@@ -282,7 +276,6 @@ public final class ArrayListEngine implements CollectionEngine<ArrayListSnapshot
     }
 
     private void emit(String event, String stage, String message, Object... pairs) {
-        if (recording == null) return;
         var details = new LinkedHashMap<String, Object>();
         for (int i = 0; i < pairs.length; i += 2) details.put((String) pairs[i], pairs[i + 1]);
         recording.add(new Step<>(recording.size(), current, event, stage, message, Collections.unmodifiableMap(details),

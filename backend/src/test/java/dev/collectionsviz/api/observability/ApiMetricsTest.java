@@ -82,9 +82,9 @@ class ApiMetricsTest {
         try {
             var metrics = new ApiMetrics(registry, store, AdmissionFixtures.admission(10, 20, 20, 4, 2, 1, clock));
             var filter = new TraceResponseMetrics(metrics);
-            var trace = store.scenario(store.create(0).id(), 0, "treeify");
+            var trace = store.scenario(store.create(0).id(), 0, "test-map");
             var request = new org.springframework.mock.web.MockHttpServletRequest("POST",
-                    "/api/v1/sessions/test/scenarios/treeify");
+                    "/api/v1/sessions/test/scenarios/test-map");
             assertThrows(IOException.class,
                     () -> filter.doFilter(request, new MockHttpServletResponse(), (req, res) -> {
                         filter.beforeBodyWrite(trace, null, null, null,

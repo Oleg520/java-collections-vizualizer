@@ -43,14 +43,13 @@ final class ScenarioLoader {
     private ScenarioLoader() {
     }
 
-    static List<ScenarioCatalog.Entry> discover(boolean local) {
+    static List<ScenarioCatalog.Entry> discover() {
         try {
             var resolver = new PathMatchingResourcePatternResolver();
-            var resources = new ArrayList<>(Arrays.asList(resolver.getResources("classpath*:scenarios/**/*.y*ml")));
-            if (resources.isEmpty()) throw invalid("No bundled scenarios found");
-            if (local) resources.addAll(Arrays.asList(resolver.getResources("classpath*:local-scenarios/**/*.y*ml")));
-            if (resources.size() > MAX_FILES) throw invalid("Catalog exceeds " + MAX_FILES + " scenario files");
-            return resources.stream().map(ScenarioLoader::load).toList();
+            var resources = resolver.getResources("classpath*:scenarios/**/*.y*ml");
+            if (resources.length == 0) throw invalid("No bundled scenarios found");
+            if (resources.length > MAX_FILES) throw invalid("Catalog exceeds " + MAX_FILES + " scenario files");
+            return Arrays.stream(resources).map(ScenarioLoader::load).toList();
         } catch (IOException exception) {
             throw new IllegalStateException("Cannot discover bundled scenarios", exception);
         }
@@ -83,7 +82,7 @@ final class ScenarioLoader {
         }
         var root = YAML.readTree(bytes);
         fields(root, Set.of("collection", "id", "order", "ru", "en", "constructor", "operations"),
-                Set.of("capture", "focus"));
+                Set.of());
         var collection = enumeration(CollectionType.class, root.get("collection"));
         var id = text(root.get("id"), 64);
         if (!id.matches("[a-z][a-z0-9]*(?:-[a-z0-9]+)*")) throw invalid("Invalid scenario ID " + id);
@@ -108,12 +107,6 @@ final class ScenarioLoader {
             default -> throw invalid("Constructor mode must be DEFAULT or EXPLICIT");
         };
         var registry = CollectionRegistry.STANDARD.require(collection);
-        var captureSetup = !root.has("capture") || switch (text(root.get("capture"), 8)) {
-            case "ALL" -> true;
-            case "LAST" -> false;
-            default -> throw invalid("capture must be ALL or LAST");
-        };
-        var focus = root.has("focus") ? focus(root.get("focus")) : null;
         var commands = root.get("operations");
         if (!commands.isArray() || commands.isEmpty() || commands.size() > ScenarioDefinition.MAX_OPERATIONS)
             throw invalid("operations must contain 1.." + ScenarioDefinition.MAX_OPERATIONS + " commands");
@@ -127,26 +120,16 @@ final class ScenarioLoader {
                 throw invalid("Operation " + (operations.size() + 1) + ": " + exception.getMessage());
             }
         }
-        var scenario = new ScenarioDefinition(collection, id, capacity, operations, captureSetup);
+        var scenario = new ScenarioDefinition(collection, id, capacity, operations);
         var variants = collection == CollectionType.HASH_MAP ? Arrays.asList(null, 16, 32, 64)
                 : Arrays.asList(null, 0, 5, 256);
-        for (var variant : variants) {
-            var trace = ScenarioExecutor.execute(scenario, registry.create(variant));
-            if (focus != null && trace.steps().stream().noneMatch(step -> step.event().equals(focus.event())
-                    && focus.context().equals(step.details().get("context"))))
-                throw invalid("focus did not match a captured step: " + focus);
-        }
-        return new ScenarioCatalog.Entry(scenario, order, new ScenarioCatalog.Metadata(id, ru, en, focus), source);
+        for (var variant : variants) ScenarioExecutor.execute(scenario, registry.create(variant));
+        return new ScenarioCatalog.Entry(scenario, order, new ScenarioCatalog.Metadata(id, ru, en), source);
     }
 
     private static ScenarioCatalog.Text metadata(JsonNode node) {
         fields(node, Set.of("title", "description"), Set.of());
         return new ScenarioCatalog.Text(text(node.get("title"), 100), text(node.get("description"), 300));
-    }
-
-    private static ScenarioCatalog.Focus focus(JsonNode node) {
-        fields(node, Set.of("event", "context"), Set.of());
-        return new ScenarioCatalog.Focus(text(node.get("event"), 64), text(node.get("context"), 64));
     }
 
     private static Operation operation(CollectionType collection, JsonNode node, Map<String, String> stringKeys) {

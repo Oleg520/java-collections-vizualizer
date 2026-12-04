@@ -1,5 +1,7 @@
 package dev.collectionsviz.api;
 
+import dev.collectionsviz.api.scenario.ScenarioCatalog;
+import org.springframework.test.context.bean.override.convention.TestBean;
 import dev.collectionsviz.api.session.SessionStore;
 import dev.collectionsviz.api.admission.ApiAdmission;
 import dev.collectionsviz.api.admission.ClientAddress;
@@ -28,6 +30,9 @@ import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest
 @AutoConfigureMockMvc
 class ApiLimitsIntegrationTest {
+    @TestBean(methodName = "dev.collectionsviz.api.scenario.ScenarioFixtures#catalog")
+    ScenarioCatalog scenarioCatalog;
+
     @TestConfiguration
     static class Config {
         @Bean
@@ -109,7 +114,7 @@ class ApiLimitsIntegrationTest {
         mvc.perform(from(post(base + "/commands?encoding=compact").param("snapshotVersion", "2")
                         .contentType("application/json").content(ApiIntegrationTest.command(0, "PUT", "A", "null")), ip))
                 .andExpect(status().isOk()).andExpect(jsonPath("revision").value(1));
-        mvc.perform(from(post(base + "/scenarios/treeify?encoding=compact").param("snapshotVersion", "2")
+        mvc.perform(from(post(base + "/scenarios/test-map?encoding=compact").param("snapshotVersion", "2")
                         .contentType("application/json").content("{\"expectedRevision\":1}"), ip))
                 .andExpect(status().isOk()).andExpect(jsonPath("revision").value(2));
         mvc.perform(from(get(base).param("snapshotVersion", "2"), ip)).andExpect(status().isOk());
