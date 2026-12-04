@@ -1,0 +1,24 @@
+collection: HASH_MAP
+id: resize
+order: 4
+ru:
+  title: "Resize и split"
+  description: "13-я запись: 16 → 32. Бакет 1 делится на 1 и 17"
+en:
+  title: "Resize and split"
+  description: "13th entry: 16 → 32. Bucket 1 splits into 1 and 17"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: PUT, key: {type: COLLISION, value: "stay", hashCodeOverride: 1}, value: "low"}
+  - {type: PUT, key: {type: COLLISION, value: "move", hashCodeOverride: 17}, value: "high"}
+  - {type: PUT, key: {type: COLLISION, value: "K2", hashCodeOverride: 2}, value: "v2"}
+  - {type: PUT, key: {type: COLLISION, value: "K3", hashCodeOverride: 3}, value: "v3"}
+  - {type: PUT, key: {type: COLLISION, value: "K4", hashCodeOverride: 4}, value: "v4"}
+  - {type: PUT, key: {type: COLLISION, value: "K5", hashCodeOverride: 5}, value: "v5"}
+  - {type: PUT, key: {type: COLLISION, value: "K6", hashCodeOverride: 6}, value: "v6"}
+  - {type: PUT, key: {type: COLLISION, value: "K7", hashCodeOverride: 7}, value: "v7"}
+  - {type: PUT, key: {type: COLLISION, value: "K8", hashCodeOverride: 8}, value: "v8"}
+  - {type: PUT, key: {type: COLLISION, value: "K9", hashCodeOverride: 9}, value: "v9"}
+  - {type: PUT, key: {type: COLLISION, value: "K10", hashCodeOverride: 10}, value: "v10"}
+  - {type: PUT, key: {type: COLLISION, value: "K11", hashCodeOverride: 11}, value: "v11"}
+  - {type: PUT, key: {type: COLLISION, value: "trigger", hashCodeOverride: 12}, value: "resize"}

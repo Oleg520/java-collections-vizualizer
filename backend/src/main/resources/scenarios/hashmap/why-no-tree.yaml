@@ -1,0 +1,20 @@
+collection: HASH_MAP
+id: why-no-tree
+order: 6
+ru:
+  title: "Почему нет дерева?"
+  description: "9-я коллизия при capacity = 16 вызывает resize"
+en:
+  title: "Why no tree?"
+  description: "9th collision at capacity = 16 triggers resize"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: PUT, key: {type: COLLISION, value: "K1", hashCodeOverride: 42}, value: "v1"}
+  - {type: PUT, key: {type: COLLISION, value: "K2", hashCodeOverride: 42}, value: "v2"}
+  - {type: PUT, key: {type: COLLISION, value: "K3", hashCodeOverride: 42}, value: "v3"}
+  - {type: PUT, key: {type: COLLISION, value: "K4", hashCodeOverride: 42}, value: "v4"}
+  - {type: PUT, key: {type: COLLISION, value: "K5", hashCodeOverride: 42}, value: "v5"}
+  - {type: PUT, key: {type: COLLISION, value: "K6", hashCodeOverride: 42}, value: "v6"}
+  - {type: PUT, key: {type: COLLISION, value: "K7", hashCodeOverride: 42}, value: "v7"}
+  - {type: PUT, key: {type: COLLISION, value: "K8", hashCodeOverride: 42}, value: "v8"}
+  - {type: PUT, key: {type: COLLISION, value: "K9", hashCodeOverride: 42}, value: "v9"}

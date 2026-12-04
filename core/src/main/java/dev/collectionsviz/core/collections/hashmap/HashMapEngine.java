@@ -105,7 +105,21 @@ public final class HashMapEngine implements CollectionEngine<HashMapSnapshot> {
         return execute(operation, initialCapacity);
     }
 
+    @Override
+    public void executeUnrecorded(Operation operation) {
+        execute(operation, initialCapacity, false);
+    }
+
+    @Override
+    public Trace<HashMapSnapshot> resetForScenario(Integer capacity, boolean capture) {
+        return execute(new Operation(OperationType.RESET, null, null), capacity == null ? 0 : capacity, capture);
+    }
+
     private Trace<HashMapSnapshot> execute(Operation operation, int resetCapacity) {
+        return execute(operation, resetCapacity, true);
+    }
+
+    private Trace<HashMapSnapshot> execute(Operation operation, int resetCapacity, boolean capture) {
         if (operation == null || operation.type() == null ||
                 !Set.of(OperationType.PUT, OperationType.GET, OperationType.REMOVE, OperationType.CLEAR,
                         OperationType.RESET).contains(operation.type()))
@@ -128,9 +142,9 @@ public final class HashMapEngine implements CollectionEngine<HashMapSnapshot> {
                         MAX_ENTRIES);
         }
         if (key instanceof TeachingKey k) collisionHashes.putIfAbsent(k.id(), k.hashCode());
-        var before = snapshot();
+        var before = capture ? snapshot() : null;
         current = operation;
-        recording = new ArrayList<>();
+        recording = capture ? new ArrayList<>() : null;
         try {
             map.emit("OPERATION_STARTED", "Начало " + operation.type());
             int hash = InstrumentedHashMap.hash(key);
@@ -177,6 +191,7 @@ public final class HashMapEngine implements CollectionEngine<HashMapSnapshot> {
                 default -> throw new InputException("HASHMAP_OPERATION", "Неизвестная операция");
             }
             map.emit("OPERATION_COMPLETED", "Операция завершена; состояние зафиксировано", "size", map.size);
+            if (!capture) return null;
             return new Trace<>(HashMapSnapshot.SCHEMA_VERSION, "HASH_MAP", operation, result, before,
                     List.copyOf(recording), snapshot());
         } finally {

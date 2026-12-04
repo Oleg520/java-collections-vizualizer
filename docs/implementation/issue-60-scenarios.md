@@ -14,10 +14,10 @@ path and activation and are excluded from release packaging.
 | Phase | Status |
 | --- | --- |
 | Baseline and contracts | DONE ([baseline](../verification/scenarios/baseline.md)) |
-| YAML loader and immutable catalog | IN PROGRESS |
-| Execution and failure policy | TODO |
-| Built-in migration | TODO |
-| Local split and isolation | TODO |
+| YAML loader and immutable catalog | DONE |
+| Execution and failure policy | IN PROGRESS |
+| Built-in migration | IN PROGRESS |
+| Local split and isolation | IN PROGRESS |
 | Frontend localization and replay | TODO |
 | Regressions, docs, visual review and PR | TODO |
 
@@ -25,5 +25,10 @@ Checks: `git fetch origin main` confirmed the base. Java 21 `./mvnw -B clean ver
 passed before migration, including original scenario tests and 144 golden fingerprints.
 Measured both original dev fixtures (see baseline). Frontend checks NOT RUN.
 
-**Next action:** Implement the framework-independent executor and the strict YAML
-catalog, then switch the API and migrate the 18 built-ins.
+Catalog checkpoint: `./mvnw -B -pl backend -am -Dtest=ScenarioCatalogTest
+-Dsurefire.failIfNoSpecifiedTests=false test` passed (25 tests). YAML resources
+and typed executor are in place. The API still calls the original engines' scenario
+dispatch at this checkpoint, so parity and package isolation remain open.
+
+**Next action:** Route scenario requests through the catalog and invalidate sessions
+on execution failure. Remove legacy engine dispatch and run the fixed golden checks.

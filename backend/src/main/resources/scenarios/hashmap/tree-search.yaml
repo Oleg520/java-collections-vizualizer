@@ -1,0 +1,21 @@
+collection: HASH_MAP
+id: tree-search
+order: 7
+ru:
+  title: "Поиск в дереве"
+  description: "Поиск по hash, equals и Comparable"
+en:
+  title: "Tree search"
+  description: "Search using hash, equals and Comparable"
+constructor: {mode: EXPLICIT, capacity: 64}
+operations:
+  - {type: PUT, key: {type: COLLISION, value: "K1", hashCodeOverride: 42}, value: "v1"}
+  - {type: PUT, key: {type: COLLISION, value: "K2", hashCodeOverride: 42}, value: "v2"}
+  - {type: PUT, key: {type: COLLISION, value: "K3", hashCodeOverride: 42}, value: "v3"}
+  - {type: PUT, key: {type: COLLISION, value: "K4", hashCodeOverride: 42}, value: "v4"}
+  - {type: PUT, key: {type: COLLISION, value: "K5", hashCodeOverride: 42}, value: "v5"}
+  - {type: PUT, key: {type: COLLISION, value: "K6", hashCodeOverride: 42}, value: "v6"}
+  - {type: PUT, key: {type: COLLISION, value: "K7", hashCodeOverride: 42}, value: "v7"}
+  - {type: PUT, key: {type: COLLISION, value: "K8", hashCodeOverride: 42}, value: "v8"}
+  - {type: PUT, key: {type: COLLISION, value: "K9", hashCodeOverride: 42}, value: "v9"}
+  - {type: GET, key: {type: COLLISION, value: "K7", hashCodeOverride: 42}}

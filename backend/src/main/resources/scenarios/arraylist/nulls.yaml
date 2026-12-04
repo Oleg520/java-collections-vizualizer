@@ -1,0 +1,17 @@
+collection: ARRAY_LIST
+id: nulls
+order: 7
+ru:
+  title: "Настоящий null"
+  description: "Занятые null, строка null и свободные ячейки"
+en:
+  title: "Real null"
+  description: "Occupied null, the string null and free slots"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: "NULL"}}
+  - {type: ADD, element: {type: STRING, value: "null"}}
+  - {type: ADD, element: {type: "NULL"}}
+  - {type: GET_AT, index: 0}
+  - {type: SET_AT, index: 2, element: {type: "NULL"}}
+  - {type: REMOVE_AT, index: 2}

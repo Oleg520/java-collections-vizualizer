@@ -12,4 +12,9 @@ public interface CollectionEngine<S> {
     Trace<S> scenario(String name);
 
     Trace<S> execute(Operation operation);
+
+    void executeUnrecorded(Operation operation);
+
+    /** A scenario RESET uses its own constructor without changing the session constructor. */
+    Trace<S> resetForScenario(Integer capacity, boolean capture);
 }

@@ -1,0 +1,13 @@
+collection: HASH_MAP
+id: update
+order: 3
+ru:
+  title: "Обновление ключа"
+  description: "equals находит ключ; меняется value, но не size"
+en:
+  title: "Update a key"
+  description: "equals finds the key; value changes, size does not"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: PUT, key: {type: STRING, value: "language"}, value: "Java 17"}
+  - {type: PUT, key: {type: STRING, value: "language"}, value: "Java 21"}

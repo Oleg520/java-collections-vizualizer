@@ -1,0 +1,12 @@
+collection: HASH_MAP
+id: insert
+order: 1
+ru:
+  title: "Обычная вставка"
+  description: "hashCode → spread → индекс → новый узел"
+en:
+  title: "Ordinary insertion"
+  description: "hashCode → spread → index → new node"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: PUT, key: {type: STRING, value: "Java"}, value: "Hello"}

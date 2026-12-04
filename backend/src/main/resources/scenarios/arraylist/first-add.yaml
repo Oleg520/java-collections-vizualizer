@@ -1,0 +1,12 @@
+collection: ARRAY_LIST
+id: first-add
+order: 1
+ru:
+  title: "Первое добавление"
+  description: "Стандартный конструктор: 0 → 10"
+en:
+  title: "First addition"
+  description: "Default constructor: 0 → 10"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}

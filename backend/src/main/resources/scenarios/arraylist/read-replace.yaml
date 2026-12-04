@@ -1,0 +1,16 @@
+collection: ARRAY_LIST
+id: read-replace
+order: 6
+ru:
+  title: "Чтение и замена"
+  description: "get / set: size и capacity прежние"
+en:
+  title: "Read and replace"
+  description: "get / set: size and capacity unchanged"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: ADD, element: {type: STRING, value: "C"}}
+  - {type: GET_AT, index: 1}
+  - {type: SET_AT, index: 1, element: {type: INTEGER, value: 42}}

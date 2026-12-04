@@ -1,0 +1,14 @@
+collection: HASH_MAP
+id: collision
+order: 2
+ru:
+  title: "Коллизия"
+  description: "Три разных ID, один hashCode, одна цепочка"
+en:
+  title: "Collision"
+  description: "Three distinct IDs, one hashCode, one chain"
+constructor: {mode: DEFAULT}
+operations:
+  - {type: PUT, key: {type: COLLISION, value: "A", hashCodeOverride: 42}, value: "Alpha"}
+  - {type: PUT, key: {type: COLLISION, value: "B", hashCodeOverride: 42}, value: "Beta"}
+  - {type: PUT, key: {type: COLLISION, value: "C", hashCodeOverride: 42}, value: "Gamma"}
