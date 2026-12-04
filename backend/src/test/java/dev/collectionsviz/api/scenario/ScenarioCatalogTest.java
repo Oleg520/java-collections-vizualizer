@@ -34,13 +34,12 @@ class ScenarioCatalogTest {
             """;
 
     @Test
-    void discoveryPreservesOrderAndLocalizesFromTheSameCatalog() {
+    void discoveryPreservesOrderAndLocalizesFromTheSameCatalog() throws Exception {
         var catalog = new ScenarioCatalog(ScenarioLoader.discover(false));
-        assertEquals(List.of("insert", "collision", "update", "resize", "treeify", "why-no-tree",
-                "tree-search", "tree-remove", "bucket-lifecycle"), ids(catalog, CollectionType.HASH_MAP));
-        assertEquals(List.of("first-add", "explicit-zero", "growth", "insert-middle", "remove-middle", "read-replace",
-                "nulls", "capacity", "linear-search"), ids(catalog, CollectionType.ARRAY_LIST));
         for (var type : CollectionType.values()) {
+            var originalIds = ScenarioFixtures.baselineIds(type);
+            assertEquals(originalIds, catalog.list(type).stream().map(ScenarioCatalog.Metadata::id)
+                    .filter(originalIds::contains).toList());
             for (var item : catalog.list(type)) {
                 assertEquals(item.id(), catalog.require(type, item.id()).id());
                 assertEquals(item.ru().title(), item.getTitle());
@@ -57,18 +56,25 @@ class ScenarioCatalogTest {
     @Test
     void startupDiscoversNewFilesAndRejectsBadDefinitions(@TempDir Path resources) throws Exception {
         var path = Files.createDirectories(resources.resolve("scenarios/arraylist")).resolve("test.yaml");
-        Files.writeString(path, VALID.replace("order: 1", "order: 100"));
+        var orders = ScenarioLoader.discover(false).stream()
+                .filter(entry -> entry.definition().collection() == CollectionType.ARRAY_LIST)
+                .map(ScenarioCatalog.Entry::order).toList();
+        int freeOrder = java.util.stream.IntStream.rangeClosed(1, 10000)
+                .filter(order -> !orders.contains(order)).findFirst().orElseThrow();
+        var scenario = VALID.replace("order: 1", "order: " + freeOrder);
+        Files.writeString(path, scenario);
         try (var loader = new URLClassLoader(new URL[]{resources.toUri().toURL()}, getClass().getClassLoader())) {
             var runner = new ApplicationContextRunner().withClassLoader(loader).withUserConfiguration(ScenarioCatalog.class);
             runner.run(context -> {
                 assertNull(context.getStartupFailure());
                 var catalog = context.getBean(ScenarioCatalog.class);
-                assertEquals("test", catalog.list(CollectionType.ARRAY_LIST).getLast().id());
-                assertEquals("Example", catalog.list(CollectionType.ARRAY_LIST).getLast().en().title());
+                var item = catalog.list(CollectionType.ARRAY_LIST).stream().filter(row -> row.id().equals("test"))
+                        .findFirst().orElseThrow();
+                assertEquals("Example", item.en().title());
                 assertEquals(3, catalog.require(CollectionType.ARRAY_LIST, "test").operations().size());
             });
 
-            Files.writeString(path, VALID.replace("order: 1", "order: 100\nunknown: true"));
+            Files.writeString(path, scenario + "unknown: true\n");
             runner.run(context -> {
                 var cause = context.getStartupFailure();
                 assertNotNull(cause);
@@ -145,9 +151,5 @@ class ScenarioCatalogTest {
 
     private static ScenarioCatalog.Entry parse(String yaml, String source) throws Exception {
         return ScenarioLoader.parse(yaml.getBytes(StandardCharsets.UTF_8), source);
-    }
-
-    private static List<String> ids(ScenarioCatalog catalog, CollectionType type) {
-        return catalog.list(type).stream().map(ScenarioCatalog.Metadata::id).toList();
     }
 }

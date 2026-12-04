@@ -43,5 +43,11 @@ The new path removes the 800 ms of scheduled client waits.
 `LocalScenarioApiTest` verifies one revision, the focused trace, low-partition
 untreeification and the usual RESET constructor. `ScenarioJarIT` inspects and
 launches the repackaged backend with the local profile active. It checks the
-18 bundled YAML definitions, both languages, successful built-in execution,
+bundled YAML definitions against the catalog, both languages, successful built-in execution,
 catalog absence and rejected POSTs for both guessed local IDs.
+
+
+The full Java and JAR verification also passed with a temporary nineteenth
+public YAML file at HashMap order 10 and no registration changes. The test
+proves that the fixed baseline guards the original IDs while valid new entries
+can pass verification. The temporary example was removed from the candidate.

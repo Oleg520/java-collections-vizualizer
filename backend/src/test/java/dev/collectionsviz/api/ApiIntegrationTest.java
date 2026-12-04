@@ -1,5 +1,7 @@
 package dev.collectionsviz.api;
 
+import dev.collectionsviz.api.scenario.ScenarioFixtures;
+import dev.collectionsviz.core.protocol.CollectionType;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -85,10 +87,10 @@ class ApiIntegrationTest {
     @Test
     void scenariosAndCors() throws Exception {
         String id = create();
+        var ids = ScenarioFixtures.CATALOG.list(CollectionType.HASH_MAP).stream()
+                .map(item -> item.id()).toList();
         mvc.perform(get("/api/v1/scenarios").param("snapshotVersion", "2")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(9))
-                .andExpect(jsonPath("$[7].id").value("tree-remove"))
-                .andExpect(jsonPath("$[8].id").value("bucket-lifecycle"));
+                .andExpect(jsonPath("$[*].id").value(org.hamcrest.Matchers.contains(ids.toArray(String[]::new))));
         mvc.perform(post("/api/v1/sessions/" + id + "/scenarios/treeify").param("snapshotVersion", "2")
                         .contentType("application/json").content("{\"expectedRevision\":0}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("trace.committed.buckets[0].kind").value("TREE"))

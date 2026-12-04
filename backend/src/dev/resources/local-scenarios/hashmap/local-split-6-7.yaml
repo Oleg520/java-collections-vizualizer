@@ -1,6 +1,6 @@
 collection: HASH_MAP
 id: local-split-6-7
-order: 10
+order: 9999
 ru:
   title: "Локально: split 6/7"
   description: "Физические копии L3 при разделении дерева"

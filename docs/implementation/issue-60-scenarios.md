@@ -22,29 +22,31 @@ path and activation and are excluded from release packaging.
 | Authoring, API and verification docs | DONE ([authoring](../SCENARIOS.md), [testing](../TESTING.md))
 | Final checks, visual review and PR | IN PROGRESS |
 
-Checks: `git fetch origin main` confirmed the base. Java 21 `./mvnw -B clean verify`
-passed before migration, including original scenario tests and 144 golden fingerprints.
-Measured both original dev fixtures (see baseline).
+## Verification and handoff
 
-Catalog, API and execution checkpoint: 10 core and 51 backend tests passed via
-`./mvnw -B -pl backend -am -Dtest=ScenarioBaselineTest,ScenarioCatalogTest,HashMapScenarioBehaviorTest,ArrayListScenarioBehaviorTest,ArrayListApiTest,CompactTraceRegistryTest,LocalizationEventContractTest,HashMapEngineTest,SessionStoreTest -Dsurefire.failIfNoSpecifiedTests=false test`.
-All 144 golden fingerprints matched. The loader pools equal HashMap string key
-literals within each definition to preserve the Java reference-comparison event.
-Validated scenarios run in the current engine under its session lock. Exceptions
-after execution starts remove the session before the lock is released.
+- `git fetch origin main` confirmed the reviewed base. The original
+  `./mvnw -B clean verify` and 144 golden fingerprints passed at baseline.
+- Final local suites passed with Java 21 and Node 24. Commands were
+  `./mvnw -B clean install`, `npm --prefix frontend run build`,
+  `npm --prefix frontend test` (137 tests),
+  `PR_BASE_SHA=origin/main npm --prefix frontend run format:check`,
+  `python3 -m unittest discover -s scripts/tests -v` (33 tests),
+  `git diff --check origin/main` and OpenAPI YAML parsing and reference checks.
+- `./mvnw -B clean verify` also passed with a temporary YAML-only tenth HashMap
+  scenario. The extra file was removed. Original goldens only cover the original
+  IDs so new definitions remain a YAML-only change.
+- The dev HTTP smoke executed all 20 scenarios with the documented Spring Boot
+  launch. All calls succeeded and each advanced the existing session by one
+  revision. The production JAR test verified absence and rejection of both local
+  IDs even with the local profile requested. The frontend build contains no local
+  scenario IDs. [Split measurement](../verification/scenarios/baseline.md).
+- The loader shares identical scenario string key literals inside one definition
+  to preserve the Java reference-comparison event. Scenario RESET retains
+  physical IDs and the session's configured RESET constructor. Execution errors
+  invalidate the session before unlocking it.
+- Exact-head GitHub Verify and manual desktop/mobile approval are pending.
+  The candidate is in the dedicated worktree. The dev preview is at
+  http://127.0.0.1:5173/. No push or PR has been made before visual approval.
 
-Local split and frontend checkpoint: `./mvnw -B clean verify` passed (94 backend
-unit/API tests plus packaged JAR test). `ScenarioJarIT` launched the release JAR,
-listed 18 built-ins and verified rejection of both disabled IDs even with the
-local profile active. Vitest passed (137 tests), including legacy catalog strings
-and event-driven focus. Live preview is available at http://127.0.0.1:5173/.
-Manual desktop/mobile visual approval and exact-head GitHub Verify are pending.
-
-Startup tests also prove that adding a valid resource is enough to register a
-scenario and that invalid YAML fails Spring startup. Local checks for the final
-candidate, manual desktop/mobile approval, PR creation and exact-head GitHub
-Verify are pending. The pull request must target `main` and include `Closes #60`.
-
-**Next action:** Run the local validation commands from
-[TESTING.md](../TESTING.md), then present the exact candidate preview for visual
-approval and publish the single PR when approved.
+**Next action:** After visual approval, push `feat/60-yaml-scenarios`, open the
+single PR targeting `main` with `Closes #60`, and verify the exact GitHub candidate.

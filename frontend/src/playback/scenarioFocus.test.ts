@@ -8,15 +8,38 @@ const scenario: Scenario = {
   description: "Example description",
   focus: { event: "TREE_DIRECTION", context: "TREEIFY" },
 };
-const steps = [
-  { event: "TREE_DIRECTION", details: { context: "INSERT" } },
-  { event: "TREEIFY_STARTED", details: { context: "TREEIFY" } },
-  { event: "TREE_DIRECTION", details: { context: "TREEIFY" } },
-] as Step[];
-const trace = {
-  operation: { type: "SCENARIO", value: scenario.id },
+const snapshot: Trace["before"] = {
+  phase: "COMMITTED",
+  size: 0,
+  capacity: 0,
+  threshold: 0,
+  loadFactor: 0.75,
+  pendingCapacity: 0,
+  buckets: [],
+  pendingBuckets: [],
+};
+const steps: Step[] = [
+  ["TREE_DIRECTION", "INSERT"],
+  ["TREEIFY_STARTED", "TREEIFY"],
+  ["TREE_DIRECTION", "TREEIFY"],
+].map(([event, context], index) => ({
+  index,
+  event,
+  operation: { type: "PUT", key: null, value: null },
+  stage: "tree",
+  message: event,
+  details: { context },
+  snapshot,
+}));
+const trace: Trace = {
+  schemaVersion: 2,
+  collection: "HASH_MAP",
+  operation: { type: "SCENARIO", key: null, value: scenario.id },
+  result: { found: false, previousValue: null, value: null },
+  before: snapshot,
+  committed: snapshot,
   steps,
-} as Trace;
+};
 
 it("finds the first matching Java frame in live or historical traces", () => {
   expect(scenarioFocusIndex(trace, [scenario])).toBe(2);

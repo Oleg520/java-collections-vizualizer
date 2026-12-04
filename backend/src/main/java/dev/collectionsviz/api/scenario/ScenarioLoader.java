@@ -108,7 +108,6 @@ final class ScenarioLoader {
             default -> throw invalid("Constructor mode must be DEFAULT or EXPLICIT");
         };
         var registry = CollectionRegistry.STANDARD.require(collection);
-        registry.create(capacity);
         var captureSetup = !root.has("capture") || switch (text(root.get("capture"), 8)) {
             case "ALL" -> true;
             case "LAST" -> false;

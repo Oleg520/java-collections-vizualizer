@@ -12,6 +12,7 @@ import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 import java.util.zip.ZipFile;
@@ -25,11 +26,13 @@ class ScenarioJarIT {
     @Test
     void releaseJarDiscoversBuiltInsAndCannotListOrRunLocalScenarios() throws Exception {
         var jar = Path.of(System.getProperty("scenario.jar"));
+        List<String> yamlPaths;
         try (var zip = new ZipFile(jar.toFile())) {
-            assertEquals(18L, zip.stream().filter(entry -> entry.getName()
-                    .matches("BOOT-INF/classes/scenarios/(hashmap|arraylist)/[^/]+\\.ya?ml")).count());
+            yamlPaths = zip.stream().map(entry -> entry.getName())
+                    .filter(name -> name.matches("BOOT-INF/classes/scenarios/(hashmap|arraylist)/[^/]+\\.ya?ml"))
+                    .toList();
             assertTrue(zip.stream().noneMatch(entry -> entry.getName().contains("local-scenarios")
-                    || entry.getName().contains("local-split")));
+                    || entry.getName().matches(".*/local-split-(6-7|2-7)\\.ya?ml")));
         }
 
         var log = temporary.resolve("jar.log");
@@ -44,9 +47,17 @@ class ScenarioJarIT {
                 var response = send(client, base + "/scenarios?collection=" + collection, null);
                 assertEquals(200, response.statusCode());
                 var items = json.readTree(response.body());
-                assertEquals(9, items.size());
+                var group = collection.equals("HASH_MAP") ? "hashmap" : "arraylist";
+                var expectedIds = yamlPaths.stream()
+                        .filter(path -> path.startsWith("BOOT-INF/classes/scenarios/" + group + "/"))
+                        .map(path -> path.substring(path.lastIndexOf('/') + 1, path.lastIndexOf('.')))
+                        .sorted().toList();
+                var actualIds = new java.util.ArrayList<String>();
+                for (var item : items) actualIds.add(item.path("id").asText());
+                actualIds.sort(String::compareTo);
+                assertFalse(expectedIds.isEmpty());
+                assertEquals(expectedIds, actualIds);
                 for (var item : items) {
-                    assertFalse(item.path("id").asText().startsWith("local-"));
                     assertEquals(item.path("ru").path("title"), item.path("title"));
                     assertFalse(item.path("en").path("title").asText().isBlank());
                 }

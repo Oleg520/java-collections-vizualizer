@@ -13,7 +13,6 @@ import dev.collectionsviz.core.protocol.command.OperationType;
 import dev.collectionsviz.core.registry.CollectionRegistry;
 import org.junit.jupiter.api.Test;
 
-import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,7 +20,6 @@ import java.util.HexFormat;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class ScenarioBaselineTest {
     private final JsonMapper json = JsonMapper.builder()
@@ -30,7 +28,7 @@ class ScenarioBaselineTest {
             .build();
 
     @Test
-    void allBuiltInsMatchPreMigrationTraces() throws Exception {
+    void originalBuiltInsMatchPreMigrationTraces() throws Exception {
         var rows = new ArrayList<String>();
         for (var type : CollectionType.values()) {
             var definition = CollectionRegistry.STANDARD.require(type);
@@ -40,12 +38,13 @@ class ScenarioBaselineTest {
                     ? new Operation(OperationType.PUT, KeySpec.string("baseline"), "seed")
                     : Operation.array(OperationType.ADD, null, Element.of("seed"), null);
             var reset = new Operation(OperationType.RESET, null, null);
-            for (var scenario : ScenarioFixtures.CATALOG.list(type)) {
+            for (var id : ScenarioFixtures.baselineIds(type)) {
+                var scenario = ScenarioFixtures.CATALOG.require(type, id);
                 for (Integer capacity : variants) {
                     var engine = definition.create(capacity);
                     for (boolean seeded : List.of(false, true)) {
                         if (seeded) engine.execute(seed);
-                        var trace = ScenarioExecutor.execute(ScenarioFixtures.CATALOG.require(type, scenario.id()), engine);
+                        var trace = ScenarioExecutor.execute(scenario, engine);
                         var resetTrace = engine.execute(reset);
                         var next = engine.execute(seed);
                         var bytes = json.writeValueAsBytes(List.of(trace, resetTrace, next));
@@ -55,10 +54,6 @@ class ScenarioBaselineTest {
                 }
             }
         }
-        var actual = String.join("\n", rows) + "\n";
-        try (var source = getClass().getResourceAsStream("/contracts/scenario-baseline.sha256")) {
-            assertNotNull(source);
-            assertEquals(new String(source.readAllBytes(), StandardCharsets.UTF_8), actual);
-        }
+        assertEquals(ScenarioFixtures.baselineRows(), rows);
     }
 }

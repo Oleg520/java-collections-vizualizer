@@ -2,6 +2,7 @@ package dev.collectionsviz.api.scenario;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.json.JsonMapper;
+import dev.collectionsviz.core.protocol.CollectionType;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,8 +31,9 @@ class LocalScenarioApiTest {
     @CsvSource({"6,89,RIGHT", "2,87,LEFT"})
     void runsTheFocusedSplitAsOneRevision(int low, int frames, String direction) throws Exception {
         var id = "local-split-" + low + "-7";
+        int builtIns = ScenarioFixtures.CATALOG.list(CollectionType.HASH_MAP).size();
         var list = mvc.perform(get("/api/v1/scenarios")).andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(11)).andReturn().getResponse();
+                .andExpect(jsonPath("$.length()").value(builtIns + 2)).andReturn().getResponse();
         var catalog = json.readTree(list.getContentAsByteArray());
         var metadata = StreamSupport.stream(catalog.spliterator(), false)
                 .filter(row -> row.path("id").asText().equals(id)).findFirst().orElseThrow();

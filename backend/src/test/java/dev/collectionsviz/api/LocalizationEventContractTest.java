@@ -43,8 +43,10 @@ class LocalizationEventContractTest {
 
     @Test
     void realJavaEventVariantsMatchTheSharedFixture() throws Exception {
-        for (var scenario : ScenarioFixtures.CATALOG.list(CollectionRegistry.HASH_MAP.type())) collect(ScenarioFixtures.trace(CollectionRegistry.HASH_MAP, scenario.id()).steps());
-        for (var scenario : ScenarioFixtures.CATALOG.list(CollectionRegistry.ARRAY_LIST.type())) collect(ScenarioFixtures.trace(CollectionRegistry.ARRAY_LIST, scenario.id()).steps());
+        for (var id : ScenarioFixtures.baselineIds(CollectionRegistry.HASH_MAP.type()))
+            collect(ScenarioFixtures.trace(CollectionRegistry.HASH_MAP, id).steps());
+        for (var id : ScenarioFixtures.baselineIds(CollectionRegistry.ARRAY_LIST.type()))
+            collect(ScenarioFixtures.trace(CollectionRegistry.ARRAY_LIST, id).steps());
         var map = new HashMapEngine(16);
         collect(map.execute(new Operation(OperationType.RESET, null, null)).steps());
         collect(map.execute(new Operation(OperationType.GET, KeySpec.string("missing"), null)).steps());
