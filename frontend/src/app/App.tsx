@@ -1,6 +1,6 @@
 import { errorText } from "../i18n/errors";
 import { LanguageSwitch, useI18n } from "../i18n/LocaleProvider";
-import type { LocalSplits } from "../dev/splitScenarios";
+import { scenarioFocusIndex } from "../playback/scenarioFocus";
 import type { NodeSelection } from "../features/hashmap/identity";
 import {
   collectionViews,
@@ -26,9 +26,7 @@ import { CollectionHelp } from "../components/CollectionHelp";
 import { useJavaSession } from "../session/useJavaSession";
 import { useTracePlayback } from "../playback/useTracePlayback";
 
-export default function App({
-  localSplits,
-}: { localSplits?: LocalSplits } = {}) {
+export default function App() {
   const { t } = useI18n();
   const playback = useTracePlayback();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -51,22 +49,20 @@ export default function App({
     startSession,
     command,
     demo,
-  } = useJavaSession(
-    {
-      pause: playback.pause,
-      reset: () => {
-        playback.reset();
-        setSelectedNodeId(undefined);
-      },
-      accept: (trace) => {
-        playback.accept(trace);
-        setSelectedNodeId(undefined);
-      },
-      showCommitted: playback.showCommitted,
+  } = useJavaSession({
+    pause: playback.pause,
+    reset: () => {
+      playback.reset();
+      setSelectedNodeId(undefined);
     },
-    localSplits,
-  );
+    accept: (trace) => {
+      playback.accept(trace);
+      setSelectedNodeId(undefined);
+    },
+    showCommitted: playback.showCommitted,
+  });
   const { trace, step, cursor, historyIndex, playing, navigate } = playback;
+  const focusIndex = scenarioFocusIndex(trace, scenarios);
   const historical =
     !!trace &&
     (historyIndex < playback.history.length - 1 ||
@@ -252,24 +248,21 @@ export default function App({
                 historical={historical}
                 stale={uncertain || !session}
               />
-              {localSplits &&
-                trace?.operation.type === "SCENARIO" &&
-                localSplits.scenarios.some(
-                  (s) => s.id === trace.operation.value,
-                ) && (
-                  <button
-                    className="subtle-button"
-                    disabled={busy}
-                    onClick={() => navigate(localSplits.problemFrame)}
-                  >
-                    {t("localJump")}
-                  </button>
-                )}
+              {focusIndex >= 0 && (
+                <button
+                  className="subtle-button"
+                  disabled={busy}
+                  onClick={() => navigate(focusIndex)}
+                >
+                  {t("scenarioFocus")}
+                </button>
+              )}
             </div>
             <TraceInspector
               history={
                 <OperationHistory
                   playback={playback}
+                  scenarios={scenarios}
                   onSelectHistory={(index) => {
                     playback.selectHistory(index);
                     setSelectedNodeId(undefined);

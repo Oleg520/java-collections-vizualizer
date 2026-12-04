@@ -1,6 +1,5 @@
 import type { DisplayError, Message } from "../i18n/errors";
 import type { MessageKey } from "../i18n/catalog";
-import type { LocalSplits } from "../dev/splitScenarios";
 import { useEffect, useRef, useState } from "react";
 import { api, ApiError } from "../api/api";
 import { SessionConnection } from "./sessionConnection";
@@ -21,10 +20,7 @@ interface PlaybackActions {
 }
 
 /** Owns committed Java state and serializes requests, including explicit session recovery. */
-export function useJavaSession(
-  playback: PlaybackActions,
-  localSplits?: LocalSplits,
-) {
+export function useJavaSession(playback: PlaybackActions) {
   const [session, setSession] = useState<Session | null>(null);
   const [lastKnownSession, setLastKnownSession] = useState<Session | null>(
     null,
@@ -56,13 +52,6 @@ export function useJavaSession(
     });
   };
 
-  const listScenarios = async (type: CollectionType) => {
-    const demos = await api.scenarios(type);
-    return type === "HASH_MAP" && localSplits
-      ? [...demos, ...localSplits.scenarios]
-      : demos;
-  };
-
   const startSession = async (
     next = config.current.collection,
     capacity: number | null | undefined = next === config.current.collection
@@ -86,7 +75,7 @@ export function useJavaSession(
     setError(null);
     playback.pause();
     try {
-      const demos = await listScenarios(next);
+      const demos = await api.scenarios(next);
       if (generation === epoch.current) setScenarios(demos);
       const newSession = await connection.current.change(
         next,
@@ -143,10 +132,7 @@ export function useJavaSession(
   }, [busy]);
 
   const execute = async (
-    work: (
-      connection: SessionConnection,
-      active: () => boolean,
-    ) => Promise<SessionTrace>,
+    work: (connection: SessionConnection) => Promise<SessionTrace>,
   ) => {
     if (
       busyRef.current ||
@@ -161,10 +147,7 @@ export function useJavaSession(
     setError(null);
     playback.pause();
     try {
-      const response = await work(
-        connection.current,
-        () => generation === epoch.current,
-      );
+      const response = await work(connection.current);
       if (generation !== epoch.current) return;
       setSession(connection.current.session);
       playback.accept(response.trace);
@@ -194,12 +177,9 @@ export function useJavaSession(
   };
   const demo = (name: string) => {
     if (!session) return;
-    if (localSplits?.scenarios.some((s) => s.id === name))
-      void execute((conn, active) => localSplits.run(name, conn, active));
-    else
-      void execute((conn) =>
-        conn.execute((current) => api.scenario(current, name)),
-      );
+    void execute((conn) =>
+      conn.execute((current) => api.scenario(current, name)),
+    );
   };
 
   const recoverSession = async () => {
@@ -226,7 +206,7 @@ export function useJavaSession(
         setCollection(current.collection as CollectionType);
         playback.reset();
       } else playback.showCommitted();
-      const demos = await listScenarios(
+      const demos = await api.scenarios(
         (current?.collection ?? collection) as CollectionType,
       );
       if (generation === epoch.current) setScenarios(demos);

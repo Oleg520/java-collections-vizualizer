@@ -62,11 +62,7 @@ export function ScenarioSidebar({
             tabIndex={0}
           >
             {scenarios.map((s, i) => {
-              const text = scenarioText(
-                locale,
-                session?.collection ?? "HASH_MAP",
-                s.id,
-              );
+              const text = scenarioText(locale, s);
               return (
                 <button
                   key={s.id}

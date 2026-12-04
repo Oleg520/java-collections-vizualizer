@@ -4,6 +4,7 @@ import dev.collectionsviz.api.admission.ApiAdmission;
 import dev.collectionsviz.api.admission.ClientAddress;
 import dev.collectionsviz.api.error.ApiException;
 import dev.collectionsviz.api.session.SessionStore;
+import dev.collectionsviz.api.scenario.ScenarioCatalog;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.ConfigDataApplicationContextInitializer;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -14,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ConfigurationDefaultsTest {
     private final ApplicationContextRunner context = new ApplicationContextRunner()
             .withInitializer(new ConfigDataApplicationContextInitializer())
-            .withUserConfiguration(SessionStore.class, ApiAdmission.class, ClientAddress.class);
+            .withUserConfiguration(SessionStore.class, ApiAdmission.class, ClientAddress.class, ScenarioCatalog.class);
 
     @Test
     void applicationYamlPreservesRuntimeDefaultsWithoutJavaFallbacks() {

@@ -54,8 +54,14 @@ export interface SessionTrace {
   revision: number;
   trace: Trace;
 }
-export interface Scenario {
-  id: string;
+interface ScenarioText {
   title: string;
   description: string;
+}
+
+export interface Scenario extends ScenarioText {
+  id: string;
+  ru?: ScenarioText;
+  en?: ScenarioText;
+  focus?: { event: string; context: string };
 }

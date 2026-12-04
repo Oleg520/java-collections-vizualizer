@@ -17,9 +17,9 @@ path and activation and are excluded from release packaging.
 | YAML loader and immutable catalog | DONE |
 | Execution and failure policy | DONE |
 | Built-in migration | DONE |
-| Local split and isolation | IN PROGRESS |
-| Frontend localization and replay | IN PROGRESS |
-| Regressions, docs, visual review and PR | TODO |
+| Local split and isolation | DONE |
+| Frontend localization and replay | DONE |
+| Regressions, docs, visual review and PR | IN PROGRESS |
 
 Checks: `git fetch origin main` confirmed the base. Java 21 `./mvnw -B clean verify`
 passed before migration, including original scenario tests and 144 golden fingerprints.
@@ -32,5 +32,12 @@ literals within each definition to preserve the Java reference-comparison event.
 Validated scenarios run in the current engine under its session lock. Exceptions
 after execution starts remove the session before the lock is released.
 
-**Next action:** Wire catalog metadata and focused playback into React, then verify
-dev HTTP behavior and packaged JAR isolation.
+Local split and frontend checkpoint: `./mvnw -B clean verify` passed (94 backend
+unit/API tests plus packaged JAR test). `ScenarioJarIT` launched the release JAR,
+listed 18 built-ins and verified rejection of both disabled IDs even with the
+local profile active. Vitest passed (137 tests), including legacy catalog strings
+and event-driven focus. Live preview is available at http://127.0.0.1:5173/.
+Manual desktop/mobile visual approval and exact-head GitHub Verify are pending.
+
+**Next action:** Finish OpenAPI, authoring and verification docs, rerun final
+local checks and present the preview for owner approval before opening the PR.
