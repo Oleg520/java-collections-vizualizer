@@ -22,9 +22,27 @@ class HashMapScenarioBehaviorTest {
         var checkpoints = steps.stream().filter(step -> step.event().equals("OPERATION_COMPLETED")).toList();
         var tree = checkpoints.stream().filter(step -> hasBucket(step, "TREE")).findFirst().orElseThrow();
         assertTrue(checkpoints.stream().anyMatch(step -> step.index() < tree.index() && hasBucket(step, "LIST")));
-        assertTrue(checkpoints.stream().anyMatch(step -> step.index() > tree.index() && hasBucket(step, "LIST")));
-        assertTrue(steps.stream().anyMatch(step -> step.event().equals("UNTREEIFIED")
-                && "REMOVAL_SHAPE".equals(step.details().get("reason"))));
+        var untreeify = steps.stream().filter(step -> step.event().equals("UNTREEIFIED")
+                && "REMOVAL_SHAPE".equals(step.details().get("reason"))).findFirst().orElseThrow();
+        assertTrue(untreeify.index() > tree.index());
+        int bucketIndex = (int) untreeify.details().get("bucketIndex");
+        var before = checkpoints.reversed().stream().filter(step -> step.index() < untreeify.index())
+                .findFirst().orElseThrow().snapshot();
+        var after = checkpoints.stream().filter(step -> step.index() > untreeify.index())
+                .findFirst().orElseThrow().snapshot();
+        var smallTree = before.buckets().stream().filter(bucket -> bucket.index() == bucketIndex).findFirst().orElseThrow();
+        var list = after.buckets().stream().filter(bucket -> bucket.index() == bucketIndex).findFirst().orElseThrow();
+        assertEquals("TREE", smallTree.kind());
+        assertEquals(3, smallTree.nodes().size());
+        var root = smallTree.nodes().stream().filter(node -> smallTree.rootId().equals(node.objectId()))
+                .findFirst().orElseThrow();
+        assertNotNull(root.left());
+        assertNotNull(root.right());
+        assertEquals("LIST", list.kind());
+        assertEquals(2, list.nodes().size());
+        assertEquals(list.nodes().getFirst().objectId(), list.headId());
+        assertEquals(list.nodes().getLast().objectId(), list.nodes().getFirst().next());
+        assertNull(list.nodes().getLast().next());
         assertTrue(trace.result().found());
         assertEquals(0, trace.committed().size());
         assertTrue(trace.committed().buckets().isEmpty());

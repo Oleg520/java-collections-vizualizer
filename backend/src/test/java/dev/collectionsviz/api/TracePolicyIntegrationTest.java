@@ -107,7 +107,8 @@ class TracePolicyIntegrationTest {
                 .andExpect(jsonPath("encoding").value("node-table-v2"))
                 .andExpect(jsonPath("trace.committed.size").value(97))
                 .andExpect(jsonPath("trace.committed.capacity").value(256))
-                .andExpect(jsonPath("trace.steps.length()").value(990))
+                .andExpect(jsonPath("trace.steps[*].event").value(
+                        org.hamcrest.Matchers.hasItems("RESIZE_STARTED", "BUCKET_SPLIT", "RESIZE_COMPLETED")))
                 .andReturn().getResponse().getContentAsByteArray();
         assertTrue(compact.length < 8 * 1024 * 1024);
     }

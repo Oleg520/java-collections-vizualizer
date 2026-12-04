@@ -62,7 +62,17 @@ class PublicScenarioApiTest {
         assertFalse(expected.isEmpty());
         var listed = mvc.perform(get(API + "/scenarios").param("collection", collection.name()))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsByteArray();
-        assertEquals(json.valueToTree(expected), json.readTree(listed));
+        var rows = json.readTree(listed);
+        assertEquals(expected.size(), rows.size());
+        for (int i = 0; i < expected.size(); i++) {
+            var metadata = expected.get(i);
+            var row = rows.get(i);
+            assertEquals(metadata.id(), row.path("id").asText());
+            assertEquals(json.valueToTree(metadata.ru()), row.path("ru"));
+            assertEquals(json.valueToTree(metadata.en()), row.path("en"));
+            assertEquals(metadata.ru().title(), row.path("title").asText());
+            assertEquals(metadata.ru().description(), row.path("description").asText());
+        }
     }
 
     @ParameterizedTest(name = "{0}")

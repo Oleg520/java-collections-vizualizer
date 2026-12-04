@@ -13,7 +13,7 @@ This document's commit is the checkpoint head. The follow-up started from
 | Remove manual split runtime and retire the fingerprint gate | DONE |
 | Isolate mechanism tests and retain structural split regressions | DONE |
 | Public scenario and packaged JAR contracts | DONE |
-| Publish follow-up and verify exact candidate | IN PROGRESS |
+| Local validation and handoff | DONE |
 
 Backend discovery owns listing and execution. Scenario commands run under the
 session lock with their own RESET constructor and preserve physical ID progression.
@@ -22,10 +22,16 @@ retains complete public traces and removes the private runtime and navigation.
 Test fixtures are independent except for the semantic bucket-lifecycle lesson and
 the dynamic product/packaging tests. Localization examples use explicit engine commands.
 
-**Checks:** `./mvnw -B clean verify` and `npm --prefix frontend test` passed during
-the follow-up. The current PR run and final clean build are pending.
-See [architecture](../ARCHITECTURE.md#каталог-сценариев-60), [authoring](../SCENARIOS.md)
-and [automated regressions](../TESTING.md#автоматические-регрессии).
+**Checks:** `./mvnw -B clean verify` passed (24 core, 106 backend, and 1 packaged
+JAR test). `npm --prefix frontend run build`, `npm --prefix frontend test`
+(137 tests), changed-file Prettier, `python3 -m unittest discover -s scripts/tests -v`
+(33 tests), `git diff --check` and OpenAPI schema/reference checks passed.
+A separate Maven Verify passed with one extra ArrayList YAML, an explicit RESET
+inside its command list, and a temporary order and title edit in HashMap.
+The probe and edits were restored before the clean build.
 
-**Next action:** Finish the YAML-only expansion check, then publish the same PR
-and verify the exact merge candidate.
+See [architecture](../ARCHITECTURE.md#каталог-сценариев-60), [authoring](../SCENARIOS.md)
+and [regressions](../TESTING.md#автоматические-регрессии). The workflow result for the
+current merge candidate is available in the [PR checks](https://github.com/Oleg520/java-collections-vizualizer/pull/93/checks).
+
+**Next action:** Review the scenario simplification in PR #93.
