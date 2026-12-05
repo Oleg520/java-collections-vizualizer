@@ -17,7 +17,7 @@ import {
   Network,
   X,
 } from "lucide-react";
-import { OperationHistory, PlaybackPanel } from "../playback/PlaybackPanel";
+import { PlaybackPanel } from "../playback/PlaybackPanel";
 import { ScenarioSidebar } from "../components/ScenarioSidebar";
 import { StateMetrics } from "../components/StateMetrics";
 import { TraceInspector } from "../components/TraceInspector";
@@ -58,13 +58,8 @@ export default function App() {
       playback.accept(trace);
       setSelectedNodeId(undefined);
     },
-    showCommitted: playback.showCommitted,
   });
-  const { trace, step, cursor, historyIndex, playing, navigate } = playback;
-  const historical =
-    !!trace &&
-    (historyIndex < playback.history.length - 1 ||
-      cursor < trace.steps.length - 1);
+  const { trace, step, cursor, playing, navigate } = playback;
   const snapshot =
     step?.snapshot ??
     session?.state ??
@@ -242,28 +237,15 @@ export default function App() {
               )}
               <PlaybackPanel
                 playback={playback}
-                step={step}
-                historical={historical}
                 stale={uncertain || !session}
               />
             </div>
             <TraceInspector
-              history={
-                <OperationHistory
-                  playback={playback}
-                  scenarios={scenarios}
-                  onSelectHistory={(index) => {
-                    playback.selectHistory(index);
-                    setSelectedNodeId(undefined);
-                  }}
-                />
-              }
               algorithm={view.algorithm(t)}
               sourceUrl={view.sourceUrl}
               trace={trace}
               step={step}
               cursor={cursor}
-              historyIndex={historyIndex}
               playing={playing}
               selectedDetails={details}
               navigate={navigate}

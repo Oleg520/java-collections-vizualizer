@@ -8,24 +8,20 @@ import { ArrowUpRight, ChevronRight, Code2, Terminal } from "lucide-react";
 import { type Step, type Trace } from "../api/types/index";
 import { DetailValue } from "./DetailValue";
 export function TraceInspector({
-  history,
   algorithm,
   sourceUrl,
   trace,
   step,
   cursor,
-  historyIndex,
   playing,
   selectedDetails,
   navigate,
 }: {
-  history: ReactNode;
   algorithm: string[][];
   sourceUrl: string;
   trace?: Trace;
   step?: Step;
   cursor: number;
-  historyIndex: number;
   playing: boolean;
   selectedDetails?: { title: string; content: ReactNode };
   navigate: (index: number) => void;
@@ -50,7 +46,7 @@ export function TraceInspector({
       l = list.getBoundingClientRect();
     if (r.top < l.top) list.scrollTop -= l.top - r.top;
     else if (r.bottom > l.bottom) list.scrollTop += r.bottom - l.bottom;
-  }, [cursor, historyIndex, tab]);
+  }, [cursor, trace, tab]);
 
   return (
     <aside
@@ -72,7 +68,6 @@ export function TraceInspector({
           <Code2 size={14} /> {t("algorithm")}
         </button>
       </div>
-      <div className="inspector-history">{history}</div>
       <div className="inspector-title">
         <span className="eyebrow">
           {tab === "events"

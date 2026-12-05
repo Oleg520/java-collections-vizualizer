@@ -28,7 +28,7 @@ export const uiRu = {
     "О коллекции и переключении",
   "CollectionHelp.teaching_model_openjdk_21": "Учебная модель · OpenJDK 21",
   "CollectionHelp.switching_collections_replaces_the_contents_and":
-    "Смена коллекции заменяет её содержимое и очищает историю операций.",
+    "Смена коллекции заменит содержимое и очистит плеер.",
   "ScenarioSidebar.collection_scenarios": "Готовые сценарии коллекции",
   "ScenarioSidebar.ready_made_scenarios": "Готовые сценарии",
   "ScenarioSidebar.expand_sidebar": "Развернуть боковую панель",
@@ -73,7 +73,7 @@ export const uiRu = {
   "arraylist.ArrayCommandPanel.arraylist_constructor": "Конструктор ArrayList",
   "arraylist.ArrayCommandPanel.create": "Создать",
   "arraylist.ArrayCommandPanel.creating_replaces_the_list_and_clears":
-    "Создание заменит список и очистит историю.",
+    "Создание заменит список и очистит плеер.",
   "arraylist.ArrayCommandPanel.operation": "Операция",
   "arraylist.ArrayCommandPanel.index": "Индекс",
   "arraylist.ArrayCommandPanel.element_type": "Тип элемента",
@@ -267,7 +267,7 @@ export const uiRu = {
   "hashmap.presentation.load_factor": "коэффициент загрузки",
   "PlaybackPanel.synchronization_unconfirmed": "Синхронизация не подтверждена",
   "PlaybackPanel.working_snapshot": "Промежуточный снимок",
-  "PlaybackPanel.historical_snapshot": "Исторический снимок",
+  "PlaybackPanel.earlier_frame": "Ранний кадр воспроизведения",
   "PlaybackPanel.playback_controls": "Управление воспроизведением",
   "PlaybackPanel.go_to_beginning": "В начало",
   "PlaybackPanel.step_back": "Шаг назад",
@@ -284,9 +284,6 @@ export const uiRu = {
   "PlaybackPanel.playback_position": "Позиция воспроизведения",
   "PlaybackPanel.speed": "Скорость",
   "PlaybackPanel.playback_speed": "Скорость воспроизведения",
-  "PlaybackPanel.operation_history": "История операций",
-  "PlaybackPanel.current_server_state": "Текущее состояние сервера",
-  "PlaybackPanel.last_12": "последние 12",
 } as const;
 export const uiEn: Record<keyof typeof uiRu, string> = {
   "App.skip_to_playback_controls": "Skip to playback controls",
@@ -319,7 +316,7 @@ export const uiEn: Record<keyof typeof uiRu, string> = {
     "About the collection and switching",
   "CollectionHelp.teaching_model_openjdk_21": "Teaching model · OpenJDK 21",
   "CollectionHelp.switching_collections_replaces_the_contents_and":
-    "Switching collections replaces the contents and clears operation history.",
+    "Switching collections replaces the contents and clears the player.",
   "ScenarioSidebar.collection_scenarios": "Collection scenarios",
   "ScenarioSidebar.ready_made_scenarios": "Ready-made scenarios",
   "ScenarioSidebar.expand_sidebar": "Expand sidebar",
@@ -363,7 +360,7 @@ export const uiEn: Record<keyof typeof uiRu, string> = {
   "arraylist.ArrayCommandPanel.arraylist_constructor": "ArrayList constructor",
   "arraylist.ArrayCommandPanel.create": "Create",
   "arraylist.ArrayCommandPanel.creating_replaces_the_list_and_clears":
-    "Creating replaces the list and clears history.",
+    "Creating replaces the list and clears the player.",
   "arraylist.ArrayCommandPanel.operation": "Operation",
   "arraylist.ArrayCommandPanel.index": "Index",
   "arraylist.ArrayCommandPanel.element_type": "Element type",
@@ -556,7 +553,7 @@ export const uiEn: Record<keyof typeof uiRu, string> = {
   "hashmap.presentation.load_factor": "load factor",
   "PlaybackPanel.synchronization_unconfirmed": "Synchronization unconfirmed",
   "PlaybackPanel.working_snapshot": "Working snapshot",
-  "PlaybackPanel.historical_snapshot": "Historical snapshot",
+  "PlaybackPanel.earlier_frame": "Earlier playback frame",
   "PlaybackPanel.playback_controls": "Playback controls",
   "PlaybackPanel.go_to_beginning": "Go to beginning",
   "PlaybackPanel.step_back": "Step back",
@@ -573,7 +570,4 @@ export const uiEn: Record<keyof typeof uiRu, string> = {
   "PlaybackPanel.playback_position": "Playback position",
   "PlaybackPanel.speed": "Speed",
   "PlaybackPanel.playback_speed": "Playback speed",
-  "PlaybackPanel.operation_history": "Operation history",
-  "PlaybackPanel.current_server_state": "Current server state",
-  "PlaybackPanel.last_12": "last 12",
 };
