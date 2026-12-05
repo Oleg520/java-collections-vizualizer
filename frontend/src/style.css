@@ -1147,7 +1147,10 @@ main {
   font: 10px var(--mono);
   color: #859b7c;
 }
-.inspector-tabs button.active {
+.inspector-tabs button:focus-visible {
+  outline-offset: -3px;
+}
+.inspector-tabs button[aria-selected="true"] {
   border-bottom-color: var(--lime);
   color: var(--lime);
 }
@@ -1188,12 +1191,12 @@ main {
   background: transparent;
   border: 1px solid transparent;
   border-radius: 6px;
-  color: #809575;
+  color: #829970;
   align-items: flex-start;
 }
 .event-order {
   font: 9px var(--mono);
-  color: #637c54;
+  color: #829970;
   margin-top: 1px;
 }
 .event-row > span:nth-child(2) {
@@ -1211,7 +1214,7 @@ main {
   line-height: 1.6;
   display: block;
   margin-top: 4px;
-  color: #6f8962;
+  color: #8ca57d;
 }
 .event-row:hover {
   background: #202e1b;

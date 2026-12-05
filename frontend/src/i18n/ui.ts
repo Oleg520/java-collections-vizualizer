@@ -43,11 +43,9 @@ export const uiRu = {
   "StateMetrics.operation_result": "Результат операции",
   "TraceInspector.algorithm_and_events": "Алгоритм и события",
   "TraceInspector.semantic_stages": "СЕМАНТИЧЕСКИЕ ЭТАПЫ",
-  "TraceInspector.execution_events": "События выполнения",
   "TraceInspector.the_trace_is_empty": "Trace ещё пуст",
   "TraceInspector.events_from_actual_operation_execution_will":
     "Здесь появятся события реального выполнения операции.",
-  "TraceInspector.algorithm_stages": "Этапы алгоритма",
   "TraceInspector.a_stage_outline_not_executable_code":
     "Схема этапов, не исполняемый код. Активный этап приходит из Java trace.",
   "TraceInspector.openjdk_source": "Исходник OpenJDK",
@@ -331,11 +329,9 @@ export const uiEn: Record<keyof typeof uiRu, string> = {
   "StateMetrics.operation_result": "Operation result",
   "TraceInspector.algorithm_and_events": "Algorithm and events",
   "TraceInspector.semantic_stages": "SEMANTIC STAGES",
-  "TraceInspector.execution_events": "Execution events",
   "TraceInspector.the_trace_is_empty": "The trace is empty",
   "TraceInspector.events_from_actual_operation_execution_will":
     "Events from actual operation execution will appear here.",
-  "TraceInspector.algorithm_stages": "Algorithm stages",
   "TraceInspector.a_stage_outline_not_executable_code":
     "A stage outline, not executable code. The active stage comes from the Java trace.",
   "TraceInspector.openjdk_source": "OpenJDK source",
