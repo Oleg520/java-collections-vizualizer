@@ -35,7 +35,7 @@ python3 scripts/package-image.py --jar "$(sh scripts/backend-jar.sh)" \
 | ArrayList | `ArrayListEngineTest`, `ArrayListApiTest`: 10 000 seeded операций против JDK, конструкторы/ёмкость, сдвиги, null/duplicates, occurrence IDs, growth buffers, compact round trips |
 | API/сессии | `ApiIntegrationTest`, `ApiLimitsIntegrationTest`, `SessionLifecycleTest`, `SessionStoreTest`, protocol/serialization/admission fixtures: revision, изоляция, TTL, slot reuse, ограничения и отклонение без мутации |
 | Frontend | `api.test.ts`, `sessionConnection.test.ts`: lost response, 409/429/5xx, Retry-After, generic 404, совместимость, очереди и восстановление без автоматического повтора |
-| Trace и представление | `arraylist.test.ts`, `hashmap.test.ts`, graph/layout/identity/transitions, `collectionViews.test.ts`, `history.test.ts`, `DetailValue.test.tsx`: malformed refs, физические связи, результаты только на последнем кадре, 12 trace и границы навигации |
+| Trace и представление | `arraylist.test.ts`, `hashmap.test.ts`, graph/layout/identity/transitions, `collectionViews.test.ts`, `useTracePlayback.test.ts`, `DetailValue.test.tsx`: malformed refs, физические связи, результаты только на последнем кадре, замена trace, перемотка и повтор полного сценария, сброс и защита от устаревших таймеров |
 | Каталог и executor | `ScenarioCatalogTest`, `ScenarioExecutorTest`: строгая схема, диагностика, порядок, границы trace, аргументы, типизированный null, конструкторы и сохранение ID |
 | Все публичные сценарии | `PublicScenarioApiTest`: определения из YAML, порядок и RU/EN в API, один POST и одна revision, декодирование compact-кадров, GET, конфликт и последующий RESET |
 | JAR | `ScenarioJarIT` в Maven verify: состав архива сверяется с исходными ресурсами, процесс JAR обслуживает обе коллекции и отклоняет удалённые и неизвестные ID |
@@ -59,18 +59,23 @@ compact-ответа при большом split. Проверка `bucket-lifec
 владелец проверяет на локальном стенде:
 
 - HashMap/ArrayList: операции, все сценарии, смена коллекции и конструктора,
-  split/treeify, рост буфера, null/empty, результат и исторические кадры.
+  split/treeify, рост буфера, null/empty, результат и ранние кадры воспроизведения.
 - `bucket-lifecycle`: девятый сценарий HashMap в RU/EN, ёмкости 0 → 16 → 32 → 64,
   дерево с тремя узлами и переход к списку из двух при удалении K4.
-- Воспроизведение: rewind, replay без API-запросов, история и сворачивание,
-  смена скорости и reduced motion; SVG-переходы и сохранение физической selection.
+- Воспроизведение: выполнить две команды подряд, запустив вторую с раннего кадра
+  первой. Сервер применяет её к текущему состоянию, а плеер и инспектор показывают
+  только новую trace. Проверить полный многооперационный YAML-сценарий, итог на
+  последнем шаге, rewind и replay без API-запросов, сворачивание, скорость,
+  reduced motion, SVG-переходы и сохранение физической selection.
 - Desktop, короткий desktop, 412 и 320 px: размеры панелей, scroll, touch,
   keyboard/focus, zoom/pan, длинные значения, отсутствие перекрытий.
 - RU/EN: смена языка при активном playback и in-flight запросе, сохранение
-  истории, selection, формы, настроек, ошибки/cooldown и document metadata.
+  trace, cursor, selection, формы, настроек, ошибки/cooldown и document metadata.
 - Backend restart, потерянный ответ, 409/429/503, generic 404 и strict lifecycle:
   отображение последнего состояния/ошибки, отсутствие зависшего spinner,
-  единственное явное восстановление, отсутствие повторных мутаций.
+  очистка плеера при восстановлении, единственное явное восстановление,
+  отсутствие повторных мутаций. Старая trace не возвращается после смены
+  коллекции или конструктора во время запроса.
   Нижние уровни проверяют transport/admission, но не реальное взаимодействие
   mounted React hooks, браузера и backend.
 

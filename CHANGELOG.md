@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Remove operation history from the workbench. The player and inspector retain
+  the latest successful operation or complete scenario. Replaying earlier frames
+  is local, and new commands use the current Java session state
+  ([#53](https://github.com/Oleg520/java-collections-vizualizer/issues/53)).
+
 - Move all 18 built-in scenarios and their Russian and English metadata to a
   backend-owned YAML catalog. A new scenario using supported operations needs
   one YAML file. Remove the manual split scenarios from the workbench and

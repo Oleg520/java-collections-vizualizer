@@ -1,4 +1,3 @@
-import { scenarioText } from "../i18n/scenarios";
 import { eventExplanation } from "../i18n/events";
 import { useI18n } from "../i18n/LocaleProvider";
 import { useState } from "react";
@@ -8,7 +7,6 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Layers,
   Pause,
   Play,
   SkipBack,
@@ -16,29 +14,32 @@ import {
   StepBack,
   StepForward,
 } from "lucide-react";
-import { type Scenario, type Step } from "../api/types/index";
 import type { useTracePlayback } from "./useTracePlayback";
 export function PlaybackPanel({
   playback,
-  step,
-  historical = false,
   stale = false,
 }: {
   playback: ReturnType<typeof useTracePlayback>;
-  step?: Step;
-  historical?: boolean;
   stale?: boolean;
 }) {
   const { locale, t } = useI18n();
-  const { cursor, playing, speed, setSpeed, trace, navigate, togglePlay } =
-    playback;
+  const {
+    cursor,
+    playing,
+    speed,
+    setSpeed,
+    trace,
+    step,
+    navigate,
+    togglePlay,
+  } = playback;
   const [collapsed, setCollapsed] = useState(false);
   const snapshotStatus = stale
     ? t("PlaybackPanel.synchronization_unconfirmed")
     : step?.snapshot.phase === "WORKING"
       ? t("PlaybackPanel.working_snapshot")
-      : historical
-        ? t("PlaybackPanel.historical_snapshot")
+      : trace && cursor < trace.steps.length - 1
+        ? t("PlaybackPanel.earlier_frame")
         : undefined;
   return (
     <section
@@ -183,47 +184,5 @@ export function PlaybackPanel({
         </div>
       </div>
     </section>
-  );
-}
-
-export function OperationHistory({
-  playback: { history, historyIndex },
-  scenarios,
-  onSelectHistory,
-}: {
-  playback: ReturnType<typeof useTracePlayback>;
-  scenarios: Scenario[];
-  onSelectHistory: (index: number) => void;
-}) {
-  const { t, locale } = useI18n();
-  return (
-    <div className="history-bar">
-      <Layers size={14} />
-      <label htmlFor="history">{t("PlaybackPanel.operation_history")}</label>
-      <select
-        id="history"
-        value={historyIndex}
-        onChange={(e) => {
-          onSelectHistory(Number(e.target.value));
-        }}
-      >
-        <option value="-1">{t("PlaybackPanel.current_server_state")}</option>
-        {history.map(({ operation }, i) => {
-          const scenario =
-            operation.type === "SCENARIO"
-              ? scenarios.find((item) => item.id === operation.value)
-              : undefined;
-          return (
-            <option key={i} value={i}>
-              {i + 1}.{" "}
-              {scenario
-                ? scenarioText(locale, scenario).title
-                : operationLabel(operation)}
-            </option>
-          );
-        })}
-      </select>
-      <span>{t("PlaybackPanel.last_12")}</span>
-    </div>
   );
 }

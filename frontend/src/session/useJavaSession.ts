@@ -16,7 +16,6 @@ interface PlaybackActions {
   pause: () => void;
   reset: () => void;
   accept: (trace: Trace) => void;
-  showCommitted: () => void;
 }
 
 /** Owns committed Java state and serializes requests, including explicit session recovery. */
@@ -68,12 +67,11 @@ export function useJavaSession(playback: PlaybackActions) {
     if (changedCollection) {
       setSession(null);
       setScenarios([]);
-      playback.reset();
     }
     busyRef.current = true;
     setBusy(true);
     setError(null);
-    playback.pause();
+    playback.reset();
     try {
       const demos = await api.scenarios(next);
       if (generation === epoch.current) setScenarios(demos);
@@ -87,7 +85,6 @@ export function useJavaSession(playback: PlaybackActions) {
       if (!newSession) return;
       setSession(newSession);
       setScenarios(demos);
-      playback.reset();
     } catch (e) {
       if (generation !== epoch.current) return;
       reportError(e);
@@ -96,7 +93,6 @@ export function useJavaSession(playback: PlaybackActions) {
           ? connection.current.session
           : null,
       );
-      playback.showCommitted();
     } finally {
       if (generation === epoch.current) {
         setRetryAt(connection.current.retryAt);
@@ -159,8 +155,10 @@ export function useJavaSession(playback: PlaybackActions) {
       if (current && current.collection !== config.current.collection) {
         config.current = { collection: current.collection as CollectionType };
         setCollection(current.collection as CollectionType);
+      }
+      // A definite rejection keeps the same session object. Reconciliation replaces it.
+      if (current !== session || connection.current.needsRefresh)
         playback.reset();
-      } else playback.showCommitted();
     } finally {
       if (generation === epoch.current) {
         setRetryAt(connection.current.retryAt);
@@ -196,7 +194,7 @@ export function useJavaSession(playback: PlaybackActions) {
     busyRef.current = true;
     setBusy(true);
     setError(null);
-    playback.pause();
+    playback.reset();
     try {
       const current = await connection.current.refresh();
       if (generation !== epoch.current) return;
@@ -204,8 +202,7 @@ export function useJavaSession(playback: PlaybackActions) {
       if (current && current.collection !== collection) {
         config.current = { collection: current.collection as CollectionType };
         setCollection(current.collection as CollectionType);
-        playback.reset();
-      } else playback.showCommitted();
+      }
       const demos = await api.scenarios(
         (current?.collection ?? collection) as CollectionType,
       );
@@ -217,7 +214,6 @@ export function useJavaSession(playback: PlaybackActions) {
           ? connection.current.session
           : null,
       );
-      playback.showCommitted();
       reportError(e);
     } finally {
       if (generation === epoch.current) {

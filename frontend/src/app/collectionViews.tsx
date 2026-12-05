@@ -154,7 +154,7 @@ export const collectionOptions = (
   number: String(index + 1).padStart(2, "0"),
 }));
 
-/** Presentation follows the displayed snapshot and trace, including history and loading placeholders. */
+/** Presentation follows the displayed snapshot and trace, including early playback frames and loading placeholders. */
 export function statePresentation(
   snapshot?: CollectionSnapshot,
   trace?: Trace,

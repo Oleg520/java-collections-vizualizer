@@ -54,13 +54,13 @@
 также при неудачном восстановлении; таймер не отправляет запросы. Заголовок открыт
 через CORS и для отказов admission filter, и для MVC-ответов.
 
-«Обновить состояние» читает существующий UUID через GET, не сбрасывая коллекцию
-или историю. После чтения отображается полученный snapshot, а старые trace остаются
-доступны в истории. При неизвестном результате показан последний известный snapshot;
-блокировка команд не изображается как продолжающаяся загрузка. Только подтверждённый
-`404 SESSION_NOT_FOUND` удаляет ссылку на серверную сессию. Последний snapshot и
-локальная история доступны до явного создания новой сессии. Перезапуск JVM даёт тот
-же ответ; восстановить утраченный серверный движок из локальных trace нельзя.
+«Обновить состояние» читает существующий UUID через GET. При восстановлении
+плеер очищается и отображается полученный snapshot. При неизвестном результате
+клиент показывает последний известный snapshot и блокирует команды до успешного
+чтения. Только подтверждённый `404 SESSION_NOT_FOUND` удаляет ссылку на серверную
+сессию и оставляет последний снимок до явного создания новой сессии. Перезапуск
+JVM даёт тот же ответ. Окончательный отказ записи без изменения серверного
+состояния сохраняет последнюю успешную trace.
 
 Неудачное создание без известного UUID не повторяется автоматически, в том числе
 из уже поставленного в очередь переключения. Явное повторное подключение может
@@ -126,9 +126,8 @@ replacement. Every-frame graph checks and asymmetric split fixtures guard agains
 aliasing. Local resource medians and reproduction are recorded in
 [verification/hashmap-physical-identity.md](verification/hashmap-physical-identity.md).
 The probe is bounded and short; it does not prove leak freedom or a universal worst
-case. The decoder validates addressing before playback, increasing whole-history
-decode work; production quotas were not raised. HashMap V1 requests are rejected
-before mutation. Backend must be upgraded before the controlled frontend; old tabs
+case. The historical benchmark measured the cost of validating frame references
+during decoding. HashMap V1 requests are rejected before mutation. Backend must be upgraded before the controlled frontend; old tabs
 reload rather than retry writes or downgrade the protocol. HashMap presentation and transitions are covered by #47/#61; see the
 [local verification](verification/hashmap-visualization/README.md).
 
@@ -146,11 +145,9 @@ Docker/AppArmor проверяются отдельным Verify image. Гран
 
 ## Локаль и состояние (#9)
 
-RU/EN переключается только в представлении. Историческая браузерная квалификация
-подтверждала
-отсутствие API-запросов при переключении и сохранение истории (включая выбранную
-старую операцию), формы, selection, zoom, настроек диаграммы, конструктора,
-свёрнутого плеера, вкладки инспектора и активного playback-таймера. Запоздалый ответ
+RU/EN переключается в представлении без API-запросов. Смена языка сохраняет
+активную trace и её кадр, формы, selection, zoom, настройки диаграммы, конструктор,
+свёрнутый плеер, вкладку инспектора и активный playback-таймер. Запоздалый ответ
 команды принимается один раз с прежней revision-семантикой; открытая ошибка и
 cooldown переводятся без повторного запроса.
 
