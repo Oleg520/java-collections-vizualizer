@@ -28,6 +28,8 @@ export function TraceInspector({
 }) {
   const { locale, t } = useI18n();
   const [tab, setTab] = useState<"events" | "algorithm">("events");
+  const eventsTabRef = useRef<HTMLButtonElement>(null);
+  const algorithmTabRef = useRef<HTMLButtonElement>(null);
   const eventRef = useRef<HTMLButtonElement>(null);
   const [eventsShare, setEventsShare] = useState(0.55);
   const drag = useRef<{
@@ -53,17 +55,47 @@ export function TraceInspector({
       className="inspector panel"
       aria-label={t("TraceInspector.algorithm_and_events")}
     >
-      <div className="inspector-tabs">
+      <div
+        className="inspector-tabs"
+        role="tablist"
+        aria-label={t("TraceInspector.algorithm_and_events")}
+        onKeyDown={(event) => {
+          const otherTab = tab === "events" ? algorithmTabRef : eventsTabRef;
+          const target = {
+            ArrowLeft: otherTab,
+            ArrowRight: otherTab,
+            Home: eventsTabRef,
+            End: algorithmTabRef,
+          }[event.key];
+          if (!target) return;
+          event.preventDefault();
+          target.current?.focus();
+        }}
+      >
         <button
-          className={tab === "events" ? "active" : ""}
+          type="button"
+          ref={eventsTabRef}
+          id="inspector-events-tab"
+          role="tab"
+          aria-selected={tab === "events"}
+          aria-controls="inspector-events"
+          tabIndex={tab === "events" ? 0 : -1}
           onClick={() => setTab("events")}
+          onFocus={() => setTab("events")}
         >
           <Terminal size={14} /> {t("events")}{" "}
           <span>{trace?.steps.length ?? 0}</span>
         </button>
         <button
-          className={tab === "algorithm" ? "active" : ""}
+          type="button"
+          ref={algorithmTabRef}
+          id="inspector-algorithm-tab"
+          role="tab"
+          aria-selected={tab === "algorithm"}
+          aria-controls="inspector-algorithm"
+          tabIndex={tab === "algorithm" ? 0 : -1}
           onClick={() => setTab("algorithm")}
+          onFocus={() => setTab("algorithm")}
         >
           <Code2 size={14} /> {t("algorithm")}
         </button>
@@ -87,15 +119,16 @@ export function TraceInspector({
           } as CSSProperties
         }
       >
-        {tab === "events" ? (
-          <div
-            id="inspector-events"
-            className="event-list"
-            role="region"
-            aria-label={t("TraceInspector.execution_events")}
-            tabIndex={0}
-          >
-            {trace ? (
+        <div
+          id="inspector-events"
+          className="event-list"
+          role="tabpanel"
+          aria-labelledby="inspector-events-tab"
+          hidden={tab !== "events"}
+          tabIndex={0}
+        >
+          {tab === "events" &&
+            (trace ? (
               trace.steps.map((s, i) => (
                 <button
                   ref={i === cursor ? eventRef : undefined}
@@ -124,38 +157,34 @@ export function TraceInspector({
                   )}
                 </small>
               </div>
-            )}
-          </div>
-        ) : (
-          <div
-            id="inspector-events"
-            className="algorithm-list"
-            role="region"
-            aria-label={t("TraceInspector.algorithm_stages")}
-            tabIndex={0}
-          >
-            <p>{t("TraceInspector.a_stage_outline_not_executable_code")}</p>
-            {algorithm.map(([stage, code, note]) => (
-              <div
-                key={stage}
-                className={step?.stage === stage ? "active" : ""}
-              >
-                <code>{code}</code>
-                <small>{note}</small>
-              </div>
             ))}
-            <a href={sourceUrl} target="_blank" rel="noreferrer">
-              {t("TraceInspector.openjdk_source")} <ArrowUpRight size={12} />
-            </a>
-          </div>
-        )}
+        </div>
+        <div
+          id="inspector-algorithm"
+          className="algorithm-list"
+          role="tabpanel"
+          aria-labelledby="inspector-algorithm-tab"
+          hidden={tab !== "algorithm"}
+          tabIndex={0}
+        >
+          <p>{t("TraceInspector.a_stage_outline_not_executable_code")}</p>
+          {algorithm.map(([stage, code, note]) => (
+            <div key={stage} className={step?.stage === stage ? "active" : ""}>
+              <code>{code}</code>
+              <small>{note}</small>
+            </div>
+          ))}
+          <a href={sourceUrl} target="_blank" rel="noreferrer">
+            {t("TraceInspector.openjdk_source")} <ArrowUpRight size={12} />
+          </a>
+        </div>
         <div
           className="inspector-splitter"
           role="separator"
           tabIndex={0}
           aria-label={t("TraceInspector.size_of_the_events_and_technical")}
           aria-orientation="horizontal"
-          aria-controls="inspector-events inspector-details"
+          aria-controls={`inspector-${tab} inspector-details`}
           aria-valuemin={15}
           aria-valuemax={85}
           aria-valuenow={Math.round(eventsShare * 100)}

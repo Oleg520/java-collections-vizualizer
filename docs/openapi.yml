@@ -40,7 +40,7 @@ paths:
           - HASH_MAP
           - ARRAY_LIST
           default: HASH_MAP
-        description: Defaults to HashMap (8 scenarios); ArrayList has 9 scenarios.
+        description: Defaults to HashMap. Both HashMap and ArrayList have 9 scenarios.
   /sessions:
     post:
       operationId: createSession

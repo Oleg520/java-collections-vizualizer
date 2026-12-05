@@ -2,10 +2,21 @@
 
 ## Unreleased
 
+## 0.4.0
+
 - Remove operation history from the workbench. The player and inspector retain
   the latest successful operation or complete scenario. Replaying earlier frames
   is local, and new commands use the current Java session state
   ([#53](https://github.com/Oleg520/java-collections-vizualizer/issues/53)).
+
+- Improve contrast for inspector event numbers and explanations, and expose the
+  selected Events or Algorithm tab to assistive technology. The tab switcher
+  supports arrow keys, Home and End
+  ([#51](https://github.com/Oleg520/java-collections-vizualizer/issues/51)).
+- Correct the OpenAPI description to list nine HashMap scenarios
+  ([#51](https://github.com/Oleg520/java-collections-vizualizer/issues/51)).
+
+## 0.3.12 — 04.12.2026
 
 - Move all 18 built-in scenarios and their Russian and English metadata to a
   backend-owned YAML catalog. A new scenario using supported operations needs
