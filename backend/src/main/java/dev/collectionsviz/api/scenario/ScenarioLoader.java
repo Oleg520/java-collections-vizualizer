@@ -61,7 +61,7 @@ final class ScenarioLoader {
             if (bytes.length > MAX_BYTES) throw invalid("File exceeds " + MAX_BYTES + " bytes");
             var entry = parse(bytes, resource.getDescription());
             var definition = entry.definition();
-            var group = definition.collection() == CollectionType.HASH_MAP ? "hashmap" : "arraylist";
+            var group = definition.collection().name().replace("_", "").toLowerCase(java.util.Locale.ROOT);
             var path = resource.getURL().getPath();
             var stem = "/" + group + "/" + definition.id();
             if (!(path.endsWith(stem + ".yaml") || path.endsWith(stem + ".yml")))
@@ -122,6 +122,7 @@ final class ScenarioLoader {
         }
         var scenario = new ScenarioDefinition(collection, id, capacity, operations);
         var variants = collection == CollectionType.HASH_MAP ? Arrays.asList(null, 16, 32, 64)
+                : collection == CollectionType.LINKED_LIST ? java.util.Collections.<Integer>singletonList(null)
                 : Arrays.asList(null, 0, 5, 256);
         for (var variant : variants) ScenarioExecutor.execute(scenario, registry.create(variant));
         return new ScenarioCatalog.Entry(scenario, order, new ScenarioCatalog.Metadata(id, ru, en), source);
@@ -137,17 +138,19 @@ final class ScenarioLoader {
         var arguments = switch (type) {
             case PUT -> Set.of("key", "value");
             case GET, REMOVE -> Set.of("key");
-            case ADD, INDEX_OF -> Set.of("element");
+            case ADD, INDEX_OF, REMOVE_ELEMENT, LAST_INDEX_OF, ADD_FIRST, ADD_LAST -> Set.of("element");
             case GET_AT, REMOVE_AT -> Set.of("index");
             case ADD_AT, SET_AT -> Set.of("index", "element");
             case ENSURE_CAPACITY -> Set.of("minCapacity");
-            case CLEAR, RESET, TRIM_TO_SIZE -> Set.<String>of();
+            case CLEAR, RESET, TRIM_TO_SIZE, GET_FIRST, GET_LAST, REMOVE_FIRST, REMOVE_LAST -> Set.<String>of();
             case SCENARIO -> throw invalid("Nested scenarios are unsupported");
         };
         boolean supported = switch (type) {
             case RESET, CLEAR -> true;
             case PUT, GET, REMOVE -> collection == CollectionType.HASH_MAP;
-            default -> collection == CollectionType.ARRAY_LIST;
+            case ENSURE_CAPACITY, TRIM_TO_SIZE -> collection == CollectionType.ARRAY_LIST;
+            case ADD, INDEX_OF, GET_AT, REMOVE_AT, ADD_AT, SET_AT -> collection != CollectionType.HASH_MAP;
+            default -> collection == CollectionType.LINKED_LIST;
         };
         if (!supported) throw invalid(type + " is unsupported for " + collection);
         var required = new HashSet<>(arguments);

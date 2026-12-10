@@ -3,12 +3,14 @@ import { useI18n } from "../../i18n/LocaleProvider";
 import { useState, type FormEvent, type ReactNode } from "react";
 import type {
   ArrayCommand,
+  LinkedCommand,
   Element,
   Operation,
   Session,
 } from "../../api/types/index";
 
 export function ArrayCommandPanel({
+  linked = false,
   metrics,
   busy,
   blocked = false,
@@ -17,6 +19,7 @@ export function ArrayCommandPanel({
   onError,
   onCreate,
 }: {
+  linked?: boolean;
   metrics: ReactNode;
   busy: boolean;
   blocked?: boolean;
@@ -26,27 +29,51 @@ export function ArrayCommandPanel({
   onCreate: (capacity?: number) => void;
 }) {
   const { t } = useI18n();
-  const commands: [ArrayCommand, string][] = [
+  type Command = ArrayCommand | LinkedCommand;
+  const extra: [Command, string][] = linked
+    ? [
+        ["REMOVE_ELEMENT", "remove(Object)"],
+        ["LAST_INDEX_OF", "lastIndexOf(E)"],
+        ["ADD_FIRST", "addFirst(E)"],
+        ["GET_FIRST", "getFirst()"],
+        ["REMOVE_FIRST", "removeFirst()"],
+        ["ADD_LAST", "addLast(E)"],
+        ["GET_LAST", "getLast()"],
+        ["REMOVE_LAST", "removeLast()"],
+      ]
+    : [
+        ["ENSURE_CAPACITY", "ensureCapacity(n)"],
+        ["TRIM_TO_SIZE", "trimToSize()"],
+      ];
+  const commands: [Command, string][] = [
     ["ADD", "add(E)"],
     ["ADD_AT", "add(index, E)"],
     ["GET_AT", "get(index)"],
     ["SET_AT", "set(index, E)"],
     ["REMOVE_AT", "remove(index)"],
     ["INDEX_OF", "indexOf(E)"],
-    ["ENSURE_CAPACITY", "ensureCapacity(n)"],
-    ["TRIM_TO_SIZE", "trimToSize()"],
+    ...extra,
     ["CLEAR", "clear()"],
     ["RESET", t("arraylist.ArrayCommandPanel.reset_new_structure")],
   ];
 
-  const [mode, setMode] = useState<ArrayCommand>("ADD");
+  const [mode, setMode] = useState<Command>("ADD");
   const [type, setType] = useState<Element["type"]>("STRING");
   const [value, setValue] = useState("A");
   const [index, setIndex] = useState("0");
   const [minimum, setMinimum] = useState("20");
   const [constructor, setConstructor] = useState("default");
   const indexed = ["ADD_AT", "GET_AT", "SET_AT", "REMOVE_AT"].includes(mode);
-  const valued = ["ADD", "ADD_AT", "SET_AT", "INDEX_OF"].includes(mode);
+  const valued = [
+    "ADD",
+    "ADD_AT",
+    "SET_AT",
+    "INDEX_OF",
+    "LAST_INDEX_OF",
+    "ADD_FIRST",
+    "ADD_LAST",
+    "REMOVE_ELEMENT",
+  ].includes(mode);
   const int = (s: string) =>
     /^-?\d+$/.test(s) && Number(s) >= -2147483648 && Number(s) <= 2147483647;
   const submit = (e: FormEvent) => {
@@ -75,51 +102,59 @@ export function ArrayCommandPanel({
   return (
     <section
       className="workbench-controls command-panel panel"
-      aria-label={t("arraylist.ArrayCommandPanel.arraylist_operations")}
+      aria-label={
+        linked
+          ? t("linked.commands")
+          : t("arraylist.ArrayCommandPanel.arraylist_operations")
+      }
     >
-      <div className="controls-top has-constructor">
-        <div
-          className="array-constructor"
-          role="group"
-          aria-label={t("arraylist.ArrayCommandPanel.create_a_new_collection")}
-        >
-          <label className="field" htmlFor="array-constructor">
-            <span>{t("arraylist.ArrayCommandPanel.constructor")}</span>
-            <select
-              id="array-constructor"
-              aria-label={t(
-                "arraylist.ArrayCommandPanel.arraylist_constructor",
-              )}
-              aria-describedby="constructor-replacement-hint"
-              value={constructor}
-              onChange={(e) => setConstructor(e.target.value)}
-            >
-              <option value="default">new ArrayList&lt;&gt;()</option>
-              {[0, 1, 5, 10, 16, 128, 256].map((n) => (
-                <option key={n} value={n}>
-                  new ArrayList&lt;&gt;({n})
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            className="secondary-button"
-            aria-describedby="constructor-replacement-hint"
-            disabled={busy || blocked}
-            onClick={() =>
-              onCreate(
-                constructor === "default" ? undefined : Number(constructor),
-              )
-            }
-          >
-            {t("arraylist.ArrayCommandPanel.create")}
-          </button>
-          <p id="constructor-replacement-hint">
-            {t(
-              "arraylist.ArrayCommandPanel.creating_replaces_the_list_and_clears",
+      <div className={linked ? "controls-top" : "controls-top has-constructor"}>
+        {!linked && (
+          <div
+            className="array-constructor"
+            role="group"
+            aria-label={t(
+              "arraylist.ArrayCommandPanel.create_a_new_collection",
             )}
-          </p>
-        </div>
+          >
+            <label className="field" htmlFor="array-constructor">
+              <span>{t("arraylist.ArrayCommandPanel.constructor")}</span>
+              <select
+                id="array-constructor"
+                aria-label={t(
+                  "arraylist.ArrayCommandPanel.arraylist_constructor",
+                )}
+                aria-describedby="constructor-replacement-hint"
+                value={constructor}
+                onChange={(e) => setConstructor(e.target.value)}
+              >
+                <option value="default">new ArrayList&lt;&gt;()</option>
+                {[0, 1, 5, 10, 16, 128, 256].map((n) => (
+                  <option key={n} value={n}>
+                    new ArrayList&lt;&gt;({n})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              className="secondary-button"
+              aria-describedby="constructor-replacement-hint"
+              disabled={busy || blocked}
+              onClick={() =>
+                onCreate(
+                  constructor === "default" ? undefined : Number(constructor),
+                )
+              }
+            >
+              {t("arraylist.ArrayCommandPanel.create")}
+            </button>
+            <p id="constructor-replacement-hint">
+              {t(
+                "arraylist.ArrayCommandPanel.creating_replaces_the_list_and_clears",
+              )}
+            </p>
+          </div>
+        )}
         {metrics}
       </div>
       <form className="command-form array-command-form" onSubmit={submit}>
@@ -128,7 +163,7 @@ export function ArrayCommandPanel({
           <select
             aria-label={t("arraylist.ArrayCommandPanel.operation")}
             value={mode}
-            onChange={(e) => setMode(e.target.value as ArrayCommand)}
+            onChange={(e) => setMode(e.target.value as Command)}
           >
             {commands.map(([id, name]) => (
               <option key={id} value={id}>

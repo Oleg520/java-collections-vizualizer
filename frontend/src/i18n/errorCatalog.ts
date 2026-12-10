@@ -1,4 +1,8 @@
 export const errorRu = {
+  "validation.LINKED_OPERATION": "Операция недоступна для LinkedList",
+  "validation.LINKED_EMPTY": "Список пуст (NoSuchElementException)",
+  "validation.LINKED_ARGUMENTS": "LinkedList принимает только index и element",
+  "validation.LINKED_CAPACITY": "У LinkedList нет начальной ёмкости",
   "errors.request":
     "Не удалось выполнить запрос. Обновите состояние перед продолжением.",
   "errors.conflict":
@@ -78,6 +82,10 @@ export const errorRu = {
   "validation.MIN_CAPACITY_REQUIRED": "Укажите minCapacity (Java int)",
 } as const;
 export const errorEn: Record<keyof typeof errorRu, string> = {
+  "validation.LINKED_OPERATION": "Unsupported LinkedList operation",
+  "validation.LINKED_EMPTY": "List is empty (NoSuchElementException)",
+  "validation.LINKED_ARGUMENTS": "LinkedList accepts only index and element",
+  "validation.LINKED_CAPACITY": "LinkedList has no initial capacity",
   "errors.request": "The request failed. Refresh the state before continuing.",
   "errors.conflict":
     "State changed. Fetching the current version; the command is not repeated.",

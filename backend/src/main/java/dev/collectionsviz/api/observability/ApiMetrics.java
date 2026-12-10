@@ -31,6 +31,8 @@ public class ApiMetrics {
                 "HASH_MAP:" + COMPACT_ENCODING, traceMeters(registry, "HASH_MAP", COMPACT_ENCODING),
                 "HASH_MAP:" + FULL_ENCODING, traceMeters(registry, "HASH_MAP", FULL_ENCODING),
                 "ARRAY_LIST:" + COMPACT_ENCODING, traceMeters(registry, "ARRAY_LIST", COMPACT_ENCODING),
+                "LINKED_LIST:" + COMPACT_ENCODING, traceMeters(registry, "LINKED_LIST", COMPACT_ENCODING),
+                "LINKED_LIST:" + FULL_ENCODING, traceMeters(registry, "LINKED_LIST", FULL_ENCODING),
                 "ARRAY_LIST:" + FULL_ENCODING, traceMeters(registry, "ARRAY_LIST", FULL_ENCODING));
         Gauge.builder("visualizer.sessions.active", sessions, SessionStore::storedSessions)
                 .description("Occupied session slots; expired entries remain until ordinary cleanup/access")

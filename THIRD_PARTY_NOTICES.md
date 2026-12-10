@@ -50,3 +50,11 @@ Within the 256-slot teaching limit, sizing follows newLength's ordinary branch.
 Requests above that limit are rejected before allocation; hugeLength/OOM paths
 are intentionally outside the supported demonstration. Growth policy is an
 OpenJDK implementation detail, not an ArrayList public API guarantee.
+
+## LinkedList
+
+LinkedListEngine adapts linking, unlinking, indexed traversal, search and clear
+from [OpenJDK 21 LinkedList.java](https://github.com/openjdk/jdk21u/blob/jdk-21.0.5%2B11/src/java.base/share/classes/java/util/LinkedList.java).
+The original GPL-2.0 with Classpath exception header is retained. The adaptation
+adds node IDs, validation, an educational size limit and immutable trace frames.
+The upstream file SHA-256 is `9f6aced35412c469ed49f59e4f201ef9c0eccd06b62bf45fafe87881aef24e20`.

@@ -1,8 +1,12 @@
 package dev.collectionsviz.api.dto;
 
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.api.error.ApiException;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.collections.hashmap.HashMapSnapshot;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.collections.arraylist.ArrayListSnapshot;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.protocol.CollectionType;
 
 /**
@@ -21,6 +25,7 @@ public final class SnapshotProtocol {
     public static int schemaVersion(CollectionType collection) {
         return switch (collection) {
             case HASH_MAP -> HashMapSnapshot.SCHEMA_VERSION;
+            case LINKED_LIST -> LinkedListSnapshot.SCHEMA_VERSION;
             case ARRAY_LIST -> ArrayListSnapshot.SCHEMA_VERSION;
         };
     }

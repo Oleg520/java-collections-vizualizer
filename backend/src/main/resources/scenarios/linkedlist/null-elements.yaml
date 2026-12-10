@@ -1,0 +1,16 @@
+collection: LINKED_LIST
+id: null-elements
+order: 7
+ru:
+  title: "Элементы null"
+  description: "Найдите и удалите null по значению."
+en:
+  title: "Null Elements"
+  description: "Find and remove a null item by value."
+constructor: {mode: DEFAULT}
+operations:
+  - {"type": "ADD", "element": {"type": "STRING", "value": "A"}}
+  - {"type": "ADD", "element": {"type": "NULL"}}
+  - {"type": "ADD", "element": {"type": "INTEGER", "value": 0}}
+  - {"type": "INDEX_OF", "element": {"type": "NULL"}}
+  - {"type": "REMOVE_ELEMENT", "element": {"type": "NULL"}}

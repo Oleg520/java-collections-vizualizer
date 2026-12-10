@@ -4,6 +4,25 @@ import type { Locale } from "./locale";
 type Pair = readonly [string, string];
 /** Keys describe Java events/variants, never their human-readable message. */
 export const eventMessages = {
+  LINK_START: ["Выбран конец списка", "Choose the starting endpoint"],
+  LINK_FOLLOWED: ["Переход по ссылке", "Follow the pointer"],
+  ITEM_COMPARED: [
+    "Сравнение с искомым элементом",
+    "Compare the item with the search value",
+  ],
+  NODE_LINKED: ["Присоединён новый узел", "Link the new node"],
+  NODE_UNLINKED: [
+    "Узел отсоединён, ссылки обновлены",
+    "Unlink the node and reconnect its neighbors",
+  ],
+  ITEM_READ: ["Прочитано значение узла", "Read the node item"],
+  ITEM_REPLACED: [
+    "Заменено значение узла",
+    "Replace the item in the same node",
+  ],
+  NODE_CLEARED: ["Очищены item, prev и next", "Clear item, prev and next"],
+  LINKED_CLEARED: ["Очищены first и last", "Clear first and last"],
+  LINKED_RESET: ["Создан пустой список", "Create an empty list"],
   OPERATION_STARTED: ["Начало операции", "Operation started"],
   OPERATION_COMPLETED: [
     "Операция завершена; состояние зафиксировано",
@@ -281,6 +300,12 @@ export function eventExplanation(locale: Locale, step: Step): string {
   const text = pair[locale === "en" ? 1 : 0];
   if (step.event === "OPERATION_STARTED")
     return `${text}: ${operationLabel(step.operation)}`;
+  if (step.event === "LINK_FOLLOWED")
+    return `${text}: #${d.fromId} · ${d.direction} → ${d.nodeId == null ? "null" : "#" + d.nodeId}`;
+  if (step.event === "LINK_START")
+    return `${text}: ${d.direction === "prev" ? "last" : "first"}`;
+  if (step.event === "ITEM_COMPARED")
+    return `${text}: [${d.index}] → ${d.equal}`;
   if (step.event === "CONFIGURED") {
     const constructor =
       d.initialCapacity === 0

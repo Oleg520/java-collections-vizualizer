@@ -24,6 +24,22 @@ export function operationLabel(op: Operation): string {
       return `set(${index}, ${element})`;
     case "REMOVE_AT":
       return `remove(${index})`;
+    case "REMOVE_ELEMENT":
+      return `remove(${element})`;
+    case "LAST_INDEX_OF":
+      return `lastIndexOf(${element})`;
+    case "ADD_FIRST":
+      return `addFirst(${element})`;
+    case "GET_FIRST":
+      return `getFirst()`;
+    case "REMOVE_FIRST":
+      return `removeFirst()`;
+    case "ADD_LAST":
+      return `addLast(${element})`;
+    case "GET_LAST":
+      return `getLast()`;
+    case "REMOVE_LAST":
+      return `removeLast()`;
     case "INDEX_OF":
       return `indexOf(${element})`;
     case "ENSURE_CAPACITY":

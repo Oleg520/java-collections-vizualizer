@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add an instrumented LinkedList with stable node IDs, bidirectional traversal, compact traces and eight bilingual scenarios.
+
 ## 0.4.0
 
 - Remove operation history from the workbench. The player and inspector retain

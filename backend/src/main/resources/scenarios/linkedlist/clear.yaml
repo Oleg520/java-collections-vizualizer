@@ -1,0 +1,15 @@
+collection: LINKED_LIST
+id: clear
+order: 8
+ru:
+  title: "Очистка"
+  description: "Проследите за сохранённой ссылкой next при очистке каждого узла."
+en:
+  title: "Clear"
+  description: "Follow the saved next pointer as each node is cleared."
+constructor: {mode: DEFAULT}
+operations:
+  - {"type": "ADD", "element": {"type": "STRING", "value": "A"}}
+  - {"type": "ADD", "element": {"type": "INTEGER", "value": 42}}
+  - {"type": "ADD", "element": {"type": "NULL"}}
+  - {"type": "CLEAR"}

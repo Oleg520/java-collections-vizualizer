@@ -1,5 +1,14 @@
 /** Presentation messages. Keys are stable; values never identify Java operations. */
 export const uiRu = {
+  "linked.commands": "Операции LinkedList",
+  "linked.title": "Двусвязный список",
+  "linked.empty": "Список пуст",
+  "linked.description": "Следите за узлами и ссылками от first до last.",
+  "linked.traversal":
+    "Для индекса в первой половине двигаемся от first, иначе от last.",
+  "linked.read": "Чтение или замена значения по ссылке на узел.",
+  "linked.relink": "Изменяются ссылки соседей и крайних узлов.",
+  "linked.locate": "К активному узлу",
   "App.skip_to_playback_controls": "К управлению воспроизведением",
   "App.collection": "Коллекция",
   "App.project_source_on_github": "Исходный код проекта на GitHub",
@@ -284,6 +293,15 @@ export const uiRu = {
   "PlaybackPanel.playback_speed": "Скорость воспроизведения",
 } as const;
 export const uiEn: Record<keyof typeof uiRu, string> = {
+  "linked.commands": "LinkedList operations",
+  "linked.title": "Doubly linked list",
+  "linked.empty": "The list is empty",
+  "linked.description": "Follow nodes and pointers from first to last.",
+  "linked.traversal":
+    "Walk from first for an index in the first half, otherwise from last.",
+  "linked.read": "Read or replace an item through the node reference.",
+  "linked.relink": "Update the neighbors and endpoint references.",
+  "linked.locate": "Go to active node",
   "App.skip_to_playback_controls": "Skip to playback controls",
   "App.collection": "Collection",
   "App.project_source_on_github": "Project source on GitHub",

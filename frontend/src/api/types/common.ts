@@ -1,13 +1,21 @@
 import type { KeySpec, CommandType, Snapshot } from "./hashmap";
 import type { Element, ArrayCommand, ArraySnapshot } from "./arraylist";
 
-export type CollectionType = "HASH_MAP" | "ARRAY_LIST";
-export type CollectionSnapshot = Snapshot | ArraySnapshot;
+import type { LinkedSnapshot, LinkedCommand } from "./linkedlist";
+
+export type CollectionType = "HASH_MAP" | "ARRAY_LIST" | "LINKED_LIST";
+export type CollectionSnapshot = Snapshot | ArraySnapshot | LinkedSnapshot;
+export function isHashMap(s: CollectionSnapshot): s is Snapshot {
+  return !("collection" in s);
+}
+export function isLinked(s: CollectionSnapshot): s is LinkedSnapshot {
+  return "collection" in s && s.collection === "LINKED_LIST";
+}
 export function isArray(s: CollectionSnapshot): s is ArraySnapshot {
   return "collection" in s && s.collection === "ARRAY_LIST";
 }
 export interface Operation {
-  type: CommandType | ArrayCommand | "SCENARIO";
+  type: CommandType | ArrayCommand | LinkedCommand | "SCENARIO";
   index?: number | null;
   element?: Element | null;
   minCapacity?: number | null;

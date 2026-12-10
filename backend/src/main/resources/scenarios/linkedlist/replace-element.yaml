@@ -1,0 +1,13 @@
+collection: LINKED_LIST
+id: replace-element
+order: 5
+ru:
+  title: "Замена элемента"
+  description: "Замените значение с сохранением ID узла."
+en:
+  title: "Replace Element"
+  description: "Replace an item while keeping its node ID."
+constructor: {mode: DEFAULT}
+operations:
+  - {"type": "ADD", "element": {"type": "STRING", "value": "A"}}
+  - {"type": "SET_AT", "index": 0, "element": {"type": "INTEGER", "value": 42}}

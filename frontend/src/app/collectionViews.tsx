@@ -4,6 +4,8 @@ import { objectId, type NodeSelection } from "../features/hashmap/identity";
 import type { ComponentType, ReactNode } from "react";
 import {
   isArray,
+  isHashMap,
+  isLinked,
   type CollectionType,
   type CollectionSnapshot,
   type Operation,
@@ -16,6 +18,7 @@ import { Diagram } from "../features/hashmap/Diagram";
 import { selectedDetails } from "../features/hashmap/NodeDetails";
 import * as hashmap from "../features/hashmap/presentation";
 import { ArrayCommandPanel } from "../features/arraylist/ArrayCommandPanel";
+import { LinkedDiagram } from "../features/linkedlist/LinkedDiagram";
 import { ArrayDiagram } from "../features/arraylist/ArrayDiagram";
 import * as arraylist from "../features/arraylist/presentation";
 
@@ -99,7 +102,7 @@ export const collectionViews: Record<CollectionType, CollectionView> = {
       navigation,
       playing,
     }) =>
-      isArray(snapshot) ? null : (
+      !isHashMap(snapshot) ? null : (
         <Diagram
           state={snapshot}
           trace={trace}
@@ -143,6 +146,97 @@ export const collectionViews: Record<CollectionType, CollectionView> = {
         <ArrayDiagram state={snapshot} step={step} playing={playing} />
       ) : null,
     selectedDetails: () => undefined,
+  },
+  LINKED_LIST: {
+    name: "LinkedList",
+    family: "List",
+    description: (t = russian) => t("linked.description"),
+    sourceUrl:
+      "https://github.com/openjdk/jdk21u/blob/jdk-21.0.5%2B11/src/java.base/share/classes/java/util/LinkedList.java",
+    algorithm: (t = russian) => [
+      ["search", "index < (size >> 1)", t("linked.traversal")],
+      ["index", "node.item", t("linked.read")],
+      ["mutation", "link / unlink", t("linked.relink")],
+      ["operation", "first / last", t("linked.description")],
+    ],
+    metrics: (s, t = russian) =>
+      s && isLinked(s)
+        ? [
+            {
+              label: "size",
+              value: s.size,
+              caption: t("arraylist.presentation.number_of_entries"),
+            },
+            ...(["first", "last"] as const).map((label) => ({
+              label,
+              value: s[label] === null ? "null" : "#" + s[label],
+              caption: label,
+            })),
+          ]
+        : undefined,
+    resultText: arraylist.resultText,
+    resultCaption: (_trace, t = russian) =>
+      t("collectionViews.operation_executed_by_the_java_engine"),
+    idleCaption: (t = russian) =>
+      t("collectionViews.start_with_add_or_a_scenario"),
+    Commands: (props) => <ArrayCommandPanel {...props} linked />,
+    Diagram: ({
+      snapshot,
+      step,
+      trace,
+      cursor,
+      selectedId,
+      onSelect,
+      navigation,
+      playing,
+    }) =>
+      isLinked(snapshot) ? (
+        <LinkedDiagram
+          state={snapshot}
+          step={step}
+          trace={trace}
+          cursor={cursor}
+          animate={!!playing || navigation === "step"}
+          selected={selectedId?.logicalId}
+          select={(id) =>
+            onSelect(
+              id === selectedId?.logicalId
+                ? undefined
+                : { logicalId: id, preferredObjectId: id },
+            )
+          }
+        />
+      ) : null,
+    selectedDetails: (s, selection, close, onSelect, t = russian) => {
+      if (!s || !isLinked(s)) return;
+      const i = s.nodes.findIndex((n) => n.id === selection?.logicalId);
+      const n = s.nodes[i];
+      if (!n) return;
+      return {
+        title: t("nodeTitle") + " #" + n.id,
+        content: (
+          <div className="linked-details">
+            <code>{`[${i}] · ${n.item.type} · ${arraylist.elementLabel(n.item)}`}</code>
+            {(["prev", "next"] as const).map((link) => {
+              const target = n[link];
+              return (
+                <button
+                  key={link}
+                  disabled={target === null}
+                  onClick={() =>
+                    target !== null &&
+                    onSelect?.({ logicalId: target, preferredObjectId: target })
+                  }
+                >{`${link} → ${target === null ? "null" : "#" + target}`}</button>
+              );
+            })}
+            <button onClick={close}>
+              {t("hashmap.NodeDetails.close_node_details")}
+            </button>
+          </div>
+        ),
+      };
+    },
   },
 };
 

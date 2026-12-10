@@ -47,7 +47,6 @@ public final class ArrayListEngine implements CollectionEngine<ArrayListSnapshot
     private static final int DEFAULT_CAPACITY = 10;
     // Teaching limits, not java.util.ArrayList constraints.
     public static final int MAX_SIZE = 128, MAX_CAPACITY = 256;
-    private static final int MAX_VALUE_LENGTH = 128;
     private final Integer initialCapacity;
     private Object[] elementData;
     private long[] ids;
@@ -82,24 +81,6 @@ public final class ArrayListEngine implements CollectionEngine<ArrayListSnapshot
         size = 0;
     }
 
-    private static Object value(Element element) {
-        if (element == null || element.type() == null)
-            throw new InputException("ELEMENT_TYPE_REQUIRED", "Укажите element с типом STRING, INTEGER или NULL");
-        if (element.type() == ElementType.NULL) {
-            if (element.value() != null) throw new InputException("NULL_ELEMENT_VALUE", "NULL не имеет значения");
-            return null;
-        }
-        if (element.value() == null || element.value().length() > MAX_VALUE_LENGTH)
-            throw new InputException("VALUE_LENGTH", "Значение: до " + MAX_VALUE_LENGTH + " символов", "limit",
-                    MAX_VALUE_LENGTH);
-        if (element.type() == ElementType.STRING) return element.value();
-        try {
-            return Integer.valueOf(element.value());
-        } catch (NumberFormatException e) {
-            throw new InputException("INTEGER_RANGE", "Integer: целое число от −2147483648 до 2147483647");
-        }
-    }
-
     private int grownCapacity(int minimum) {
         // Within the demo bounds this is ArraysSupport.newLength's non-overflow branch.
         long length = defaultEmpty ? Math.max(DEFAULT_CAPACITY, minimum)
@@ -127,7 +108,7 @@ public final class ArrayListEngine implements CollectionEngine<ArrayListSnapshot
             throw new InputException("ARRAY_ARGUMENTS", "ArrayList использует index и element, а не key/value");
         Object input = null;
         switch (op.type()) {
-            case ADD, ADD_AT, SET_AT, INDEX_OF -> input = value(op.element());
+            case ADD, ADD_AT, SET_AT, INDEX_OF -> input = Element.requireValue(op.element());
             case GET_AT, REMOVE_AT, CLEAR, RESET, ENSURE_CAPACITY, TRIM_TO_SIZE -> {
                 if (op.element() != null)
                     throw new InputException("UNEXPECTED_ELEMENT", "Эта операция не принимает element");

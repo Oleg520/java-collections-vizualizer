@@ -1,36 +1,96 @@
 package dev.collectionsviz.api.scenario;
 
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import com.fasterxml.jackson.databind.JsonNode;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import com.fasterxml.jackson.databind.json.JsonMapper;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.api.trace.arraylist.CompactArrayTrace;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.api.trace.hashmap.CompactTrace;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.collections.arraylist.ArrayListSnapshot;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.collections.hashmap.HashMapSnapshot;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.protocol.CollectionType;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.protocol.Snapshot;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.protocol.Trace;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.protocol.command.Operation;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.protocol.command.OperationType;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.protocol.command.Result;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import org.junit.jupiter.params.ParameterizedTest;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import org.junit.jupiter.params.provider.EnumSource;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import org.junit.jupiter.params.provider.MethodSource;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import org.springframework.beans.factory.annotation.Autowired;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import org.springframework.boot.test.context.SpringBootTest;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import org.springframework.test.web.servlet.MockMvc;
 
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import java.io.IOException;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import java.util.ArrayList;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import java.util.List;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import java.util.Objects;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import java.util.function.Function;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import java.util.stream.Stream;
 
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import static dev.collectionsviz.api.trace.CompactTraceDecoders.decode;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import static org.junit.jupiter.api.Assertions.*;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 // One session per definition. Give the contract its own budget for a full 64-file catalog.
@@ -84,8 +144,10 @@ class PublicScenarioApiTest {
     void runsOneRevisionAndDecodesToTheSessionState(PublicCase test) throws Exception {
         var definition = test.entry().definition();
         boolean map = definition.collection() == CollectionType.HASH_MAP;
-        int sessionCapacity = map ? (Objects.equals(definition.initialCapacity(), 32) ? 64 : 32)
+        boolean linked = definition.collection() == CollectionType.LINKED_LIST;
+        Integer sessionCapacity = map ? (Objects.equals(definition.initialCapacity(), 32) ? 64 : 32)
                 : (Objects.equals(definition.initialCapacity(), 5) ? 7 : 5);
+        if (linked) sessionCapacity = null;
         var created = mvc.perform(post(API + "/sessions").param("snapshotVersion", "2").contentType("application/json")
                         .content(json.createObjectNode().put("collection", definition.collection().name())
                                 .put("initialCapacity", sessionCapacity).toString()))
@@ -103,7 +165,7 @@ class PublicScenarioApiTest {
                         .contentType("application/json").content("{\"expectedRevision\":1}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.sessionId").value(id))
                 .andExpect(jsonPath("$.revision").value(2))
-                .andExpect(jsonPath("$.encoding").value(map ? "node-table-v2" : "array-frames-v1"))
+                .andExpect(jsonPath("$.encoding").value(map ? "node-table-v2" : linked ? "linked-frames-v1" : "array-frames-v1"))
                 .andReturn().getResponse().getContentAsByteArray();
         var committed = state(path);
         assertEquals(2, committed.path("revision").asInt());
@@ -118,6 +180,12 @@ class PublicScenarioApiTest {
             var mapReset = assertInstanceOf(HashMapSnapshot.class, reset);
             assertEquals(0, mapReset.capacity());
             assertEquals(Objects.requireNonNullElse(definition.initialCapacity(), 0), mapReset.threshold());
+        } else if (linked) {
+            var wire = json.readValue(body, CompactLinkedTrace.class);
+            reset = checkTrace(wire.trace(), frame -> new LinkedListSnapshot("LINKED_LIST", frame.phase(),
+                    frame.size(), frame.first(), frame.last(), wire.chains().get(frame.chainRef()).stream()
+                    .map(wire.nodePool()::get).toList()), operations, before, committed, test);
+            assertNull(((LinkedListSnapshot) reset).first());
         } else {
             var wire = json.readValue(body, CompactArrayTrace.class);
             reset = checkTrace(wire.trace(), frame -> decode(frame, wire), operations, before, committed, test);
@@ -134,7 +202,8 @@ class PublicScenarioApiTest {
         command(path, 2, "{\"type\":\"RESET\"}", 3);
         var userReset = state(path).path("state");
         assertEquals(0, userReset.path("size").asInt());
-        assertEquals(sessionCapacity, userReset.path(map ? "threshold" : "capacity").asInt());
+        if (linked) assertFalse(userReset.has("capacity"));
+        else assertEquals(sessionCapacity, userReset.path(map ? "threshold" : "capacity").asInt());
     }
 
     private <F> Snapshot checkTrace(Trace<F> trace, Function<F, Snapshot> decodeFrame, List<Operation> operations,
@@ -163,7 +232,7 @@ class PublicScenarioApiTest {
         var last = trace.steps().getLast();
         assertEquals(finalFrame, decodeFrame.apply(last.snapshot()));
         assertNotNull(trace.result());
-        if (finalFrame instanceof ArrayListSnapshot) {
+        if (!(finalFrame instanceof HashMapSnapshot)) {
             assertEquals(trace.result(), json.convertValue(last.details().get("result"), Result.class));
         } else {
             assertHashMapResult(trace, last.operation());

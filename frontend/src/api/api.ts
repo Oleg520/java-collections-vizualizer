@@ -1,8 +1,10 @@
 import { validatePhysicalSnapshot } from "./trace/hashmap";
-import { isArray } from "./types";
+import { validateLinkedSnapshot } from "./trace/linkedlist";
+import { isHashMap, isLinked } from "./types";
 import {
   decodeTrace,
   type CompactArrayTrace,
+  type CompactLinkedTrace,
   type CompactSessionTrace,
 } from "./trace/decodeTrace";
 import type {
@@ -136,7 +138,12 @@ function checkedSession(session: Session): Session {
       0,
       "INCOMPATIBLE_RESPONSE",
     );
-  if (!isArray(session.state)) validatePhysicalSnapshot(session.state);
+  if (session.collection === "LINKED_LIST") {
+    if (session.schemaVersion !== 1 || !isLinked(session.state))
+      throw new ApiError("LinkedList schema", 0, "INCOMPATIBLE_RESPONSE");
+    validateLinkedSnapshot(session.state);
+  }
+  if (isHashMap(session.state)) validatePhysicalSnapshot(session.state);
   return session;
 }
 export const api = {
@@ -162,7 +169,7 @@ export const api = {
   scenarios: (collection: CollectionType = "HASH_MAP") =>
     request<Scenario[]>(`/scenarios?collection=${collection}`),
   command: (session: Session, operation: Operation) =>
-    request<CompactSessionTrace | CompactArrayTrace>(
+    request<CompactSessionTrace | CompactArrayTrace | CompactLinkedTrace>(
       `/sessions/${session.id}/commands?encoding=compact&${versionQuery(session.collection)}`,
       {
         expectedRevision: session.revision,
@@ -178,10 +185,15 @@ export const api = {
           0,
           "INCOMPATIBLE_RESPONSE",
         );
+      if (
+        session.collection === "LINKED_LIST" &&
+        response.encoding !== "linked-frames-v1"
+      )
+        throw new ApiError("LinkedList encoding", 0, "INCOMPATIBLE_RESPONSE");
       return decodeTrace(response);
     }),
   scenario: (session: Session, name: string) =>
-    request<CompactSessionTrace | CompactArrayTrace>(
+    request<CompactSessionTrace | CompactArrayTrace | CompactLinkedTrace>(
       `/sessions/${session.id}/scenarios/${name}?encoding=compact&${versionQuery(session.collection)}`,
       {
         expectedRevision: session.revision,
@@ -196,6 +208,11 @@ export const api = {
           0,
           "INCOMPATIBLE_RESPONSE",
         );
+      if (
+        session.collection === "LINKED_LIST" &&
+        response.encoding !== "linked-frames-v1"
+      )
+        throw new ApiError("LinkedList encoding", 0, "INCOMPATIBLE_RESPONSE");
       return decodeTrace(response);
     }),
 };

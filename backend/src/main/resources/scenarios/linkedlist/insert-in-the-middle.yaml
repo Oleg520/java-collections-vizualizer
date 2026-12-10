@@ -1,0 +1,14 @@
+collection: LINKED_LIST
+id: insert-in-the-middle
+order: 3
+ru:
+  title: "Вставка в середину"
+  description: "Вставьте B между A и C и проверьте обе ссылки."
+en:
+  title: "Insert in the Middle"
+  description: "Insert B between A and C and inspect both links."
+constructor: {mode: DEFAULT}
+operations:
+  - {"type": "ADD", "element": {"type": "STRING", "value": "A"}}
+  - {"type": "ADD", "element": {"type": "STRING", "value": "C"}}
+  - {"type": "ADD_AT", "index": 1, "element": {"type": "STRING", "value": "B"}}

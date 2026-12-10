@@ -1,13 +1,21 @@
 package dev.collectionsviz.api.trace;
 
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
 import dev.collectionsviz.api.dto.SessionTrace;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
 import dev.collectionsviz.api.trace.hashmap.CompactTrace;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
 import dev.collectionsviz.api.trace.arraylist.CompactArrayTrace;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
 import dev.collectionsviz.core.engine.CollectionDefinition;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
 import dev.collectionsviz.core.registry.CollectionRegistry;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
 import dev.collectionsviz.core.protocol.Snapshot;
 
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
 import java.util.*;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
 import java.util.function.Function;
 
 /**
@@ -20,6 +28,7 @@ public final class CompactTraceRegistry {
 
     public static final CompactTraceRegistry STANDARD = new CompactTraceRegistry(List.of(
             new Registration<>(CollectionRegistry.HASH_MAP, CompactTrace::encode),
+            new Registration<>(CollectionRegistry.LINKED_LIST, CompactLinkedTrace::encode),
             new Registration<>(CollectionRegistry.ARRAY_LIST, CompactArrayTrace::encode)));
 
     public record Registration<S extends Snapshot>(CollectionDefinition<S> definition,
