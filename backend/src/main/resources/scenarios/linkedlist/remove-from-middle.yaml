@@ -1,0 +1,11 @@
+collection: LINKED_LIST
+id: remove-from-middle
+order: 4
+ru: {title: "Удаление из середины", description: "Узел отсоединяется, соседи соединяются"}
+en: {title: "Remove from the Middle", description: "Remove a node and connect its neighbors"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: ADD, element: {type: STRING, value: "C"}}
+  - {type: REMOVE_AT, index: 1}

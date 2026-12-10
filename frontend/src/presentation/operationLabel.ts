@@ -26,6 +26,22 @@ export function operationLabel(op: Operation): string {
       return `remove(${index})`;
     case "INDEX_OF":
       return `indexOf(${element})`;
+    case "REMOVE_VALUE":
+      return `remove(${element})`;
+    case "LAST_INDEX_OF":
+      return `lastIndexOf(${element})`;
+    case "ADD_FIRST":
+      return `addFirst(${element})`;
+    case "GET_FIRST":
+      return "getFirst()";
+    case "REMOVE_FIRST":
+      return "removeFirst()";
+    case "ADD_LAST":
+      return `addLast(${element})`;
+    case "GET_LAST":
+      return "getLast()";
+    case "REMOVE_LAST":
+      return "removeLast()";
     case "ENSURE_CAPACITY":
       return `ensureCapacity(${op.minCapacity ?? ""})`;
     case "TRIM_TO_SIZE":

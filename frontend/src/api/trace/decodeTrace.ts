@@ -6,11 +6,17 @@ import {
   type CompactSessionTrace,
 } from "./hashmap";
 import { decodeArrayTrace, type CompactArrayTrace } from "./arraylist";
+import { decodeLinkedTrace, type CompactLinkedTrace } from "./linkedlist";
 export type { CompactSessionTrace, Frame } from "./hashmap";
 export type { CompactArrayTrace, ArrayFrame } from "./arraylist";
+export type { CompactLinkedTrace } from "./linkedlist";
 
 export function decodeTrace(
-  response: SessionTrace | CompactSessionTrace | CompactArrayTrace,
+  response:
+    | SessionTrace
+    | CompactSessionTrace
+    | CompactArrayTrace
+    | CompactLinkedTrace,
 ): SessionTrace {
   if (!("encoding" in response)) {
     if (
@@ -29,6 +35,8 @@ export function decodeTrace(
   }
   if (response.encoding === "array-frames-v1")
     return decodeArrayTrace(response);
+  if (response.encoding === "linked-nodes-v1")
+    return decodeLinkedTrace(response);
   if (response.encoding === "node-table-v2")
     return decodeHashMapTrace(response);
   throw new ClientError("errors.traceFormat");

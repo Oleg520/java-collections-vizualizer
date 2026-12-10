@@ -76,6 +76,10 @@ export const errorRu = {
   "validation.UNEXPECTED_INDEX": "Эта операция не принимает index",
   "validation.INDEX_RANGE": "Индекс вне диапазона: {index}; size = {size}",
   "validation.MIN_CAPACITY_REQUIRED": "Укажите minCapacity (Java int)",
+  "validation.LINKED_LIST_OPERATION": "Укажите допустимую операцию LinkedList",
+  "validation.LINKED_LIST_ARGUMENTS":
+    "LinkedList использует index и element; capacity не поддерживается",
+  "validation.NO_SUCH_ELEMENT": "В пустом списке нет элемента на этом конце",
 } as const;
 export const errorEn: Record<keyof typeof errorRu, string> = {
   "errors.request": "The request failed. Refresh the state before continuing.",
@@ -153,4 +157,9 @@ export const errorEn: Record<keyof typeof errorRu, string> = {
   "validation.UNEXPECTED_INDEX": "This operation does not accept index",
   "validation.INDEX_RANGE": "Index out of bounds: {index}; size = {size}",
   "validation.MIN_CAPACITY_REQUIRED": "Specify minCapacity (Java int)",
+  "validation.LINKED_LIST_OPERATION":
+    "Specify a supported LinkedList operation",
+  "validation.LINKED_LIST_ARGUMENTS":
+    "LinkedList uses index and element; capacity is unsupported",
+  "validation.NO_SUCH_ELEMENT": "The empty list has no element at this end",
 };

@@ -19,7 +19,11 @@ it("has matching nonempty catalogs and identical interpolation parameters", () =
   }
 });
 it("covers every backend validation reason", () => {
-  for (const name of ["hashmap/HashMapEngine", "arraylist/ArrayListEngine"]) {
+  for (const name of [
+    "hashmap/HashMapEngine",
+    "arraylist/ArrayListEngine",
+    "linkedlist/LinkedListEngine",
+  ]) {
     for (const match of source(
       `core/src/main/java/dev/collectionsviz/core/collections/${name}.java`,
     ).matchAll(/new InputException\("([A-Z_]+)"/g))
@@ -127,6 +131,7 @@ it("keeps UI JSX copy in catalogs, with an explicit allowlist for Java notation 
     "new ArrayList&lt;&gt;(",
     "String",
     "Integer",
+    "LinkedList",
     "minCapacity",
     "Object[",
     "· System.arraycopy",

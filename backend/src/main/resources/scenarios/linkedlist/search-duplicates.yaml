@@ -1,0 +1,12 @@
+collection: LINKED_LIST
+id: search-duplicates
+order: 6
+ru: {title: "Поиск и дубликаты", description: "indexOf и lastIndexOf находят разные вхождения"}
+en: {title: "Search and Duplicates", description: "indexOf and lastIndexOf find different matches"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "X"}}
+  - {type: ADD, element: {type: STRING, value: "Y"}}
+  - {type: ADD, element: {type: STRING, value: "X"}}
+  - {type: INDEX_OF, element: {type: STRING, value: "X"}}
+  - {type: LAST_INDEX_OF, element: {type: STRING, value: "X"}}

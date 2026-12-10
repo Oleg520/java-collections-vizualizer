@@ -2,7 +2,7 @@ import { fieldLabel } from "../../i18n/fields";
 import { russian, type Translator } from "../../i18n/locale";
 import { useI18n } from "../../i18n/LocaleProvider";
 import { objectId, resolveSelection, type NodeSelection } from "./identity";
-import { isArray, type CollectionSnapshot } from "../../api/types";
+import { isArray, isLinked, type CollectionSnapshot } from "../../api/types";
 import { X } from "lucide-react";
 import type { MapNode } from "../../api/types";
 import { keyLabel, valueLabel } from "./presentation";
@@ -122,7 +122,9 @@ export function selectedDetails(
   t: Translator = russian,
 ) {
   const node =
-    snapshot && !isArray(snapshot) ? resolveSelection(snapshot, id) : undefined;
+    snapshot && !isArray(snapshot) && !isLinked(snapshot)
+      ? resolveSelection(snapshot, id)
+      : undefined;
   return node
     ? {
         title: `${t("nodeTitle")} #${node.id}`,
@@ -130,7 +132,7 @@ export function selectedDetails(
           <NodeDetails
             node={node}
             references={
-              snapshot && !isArray(snapshot)
+              snapshot && !isArray(snapshot) && !isLinked(snapshot)
                 ? new Map(
                     [...snapshot.buckets, ...snapshot.pendingBuckets]
                       .flatMap((b) => b.nodes)
@@ -141,7 +143,7 @@ export function selectedDetails(
             onClose={close}
             onSelect={onSelect}
             representations={
-              snapshot && !isArray(snapshot)
+              snapshot && !isArray(snapshot) && !isLinked(snapshot)
                 ? [...snapshot.buckets, ...snapshot.pendingBuckets]
                     .flatMap((b) => b.nodes)
                     .filter((n) => n.id === node.id)

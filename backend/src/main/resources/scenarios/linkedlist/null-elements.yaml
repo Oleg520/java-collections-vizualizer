@@ -1,0 +1,11 @@
+collection: LINKED_LIST
+id: null-elements
+order: 7
+ru: {title: "Элементы null", description: "Null безопасно сравнивается при поиске и удалении"}
+en: {title: "Null Elements", description: "Search and remove null safely"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: "NULL"}}
+  - {type: ADD_LAST, element: {type: STRING, value: "tail"}}
+  - {type: INDEX_OF, element: {type: "NULL"}}
+  - {type: REMOVE_VALUE, element: {type: "NULL"}}

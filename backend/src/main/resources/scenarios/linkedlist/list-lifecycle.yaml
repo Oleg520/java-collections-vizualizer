@@ -1,0 +1,13 @@
+collection: LINKED_LIST
+id: list-lifecycle
+order: 1
+ru: {title: "Жизненный цикл списка", description: "Добавление в оба конца, чтение и удаление"}
+en: {title: "List Lifecycle", description: "Add at both ends, read, and remove"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD_FIRST, element: {type: STRING, value: "first"}}
+  - {type: ADD_LAST, element: {type: STRING, value: "last"}}
+  - {type: GET_FIRST}
+  - {type: GET_LAST}
+  - {type: REMOVE_FIRST}

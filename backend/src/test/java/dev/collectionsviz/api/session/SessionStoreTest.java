@@ -3,6 +3,7 @@ package dev.collectionsviz.api.session;
 import dev.collectionsviz.api.error.ApiException;
 import dev.collectionsviz.api.scenario.ScenarioCatalog;
 import dev.collectionsviz.core.protocol.CollectionType;
+import dev.collectionsviz.core.protocol.command.Element;
 import dev.collectionsviz.core.protocol.InputException;
 import dev.collectionsviz.core.scenario.ScenarioDefinition;
 import java.util.List;
@@ -67,6 +68,29 @@ class SessionStoreTest {
         var error = assertThrows(InputException.class, () -> store.scenario(session.id(), 0, "missing"));
         assertEquals("UNKNOWN_SCENARIO", error.reason());
         assertEquals(session, store.get(session.id()));
+    }
+
+    @Test
+    void resetSwitchesCollectionProtocolsAndRestoresTheSelectedEngine() {
+        var store = SessionFixtures.store(60, 2, new MutableClock());
+        var initial = store.create(CollectionType.HASH_MAP, null, "switch-test");
+
+        var linked = store.reset(initial.id(), 0, CollectionType.LINKED_LIST, null, "switch-test", 3);
+        assertEquals("LINKED_LIST", linked.collection());
+        assertEquals(3, linked.schemaVersion());
+        var added = store.execute(linked.id(), linked.revision(),
+                Operation.array(OperationType.ADD, null, Element.of("node"), null), 3);
+        assertEquals(1, added.trace().committed().size());
+
+        var array = store.reset(linked.id(), added.revision(), CollectionType.ARRAY_LIST, null, "switch-test", 1);
+        assertEquals("ARRAY_LIST", array.collection());
+        assertEquals(1, array.schemaVersion());
+        assertEquals(0, array.state().size());
+
+        var restored = store.reset(array.id(), array.revision(), CollectionType.LINKED_LIST, null, "switch-test", 3);
+        assertEquals("LINKED_LIST", restored.collection());
+        assertEquals(3, restored.schemaVersion());
+        assertEquals(0, restored.state().size());
     }
 
     @Test

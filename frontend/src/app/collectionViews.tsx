@@ -4,6 +4,7 @@ import { objectId, type NodeSelection } from "../features/hashmap/identity";
 import type { ComponentType, ReactNode } from "react";
 import {
   isArray,
+  isLinked,
   type CollectionType,
   type CollectionSnapshot,
   type Operation,
@@ -18,6 +19,9 @@ import * as hashmap from "../features/hashmap/presentation";
 import { ArrayCommandPanel } from "../features/arraylist/ArrayCommandPanel";
 import { ArrayDiagram } from "../features/arraylist/ArrayDiagram";
 import * as arraylist from "../features/arraylist/presentation";
+import { LinkedCommandPanel } from "../features/linkedlist/LinkedCommandPanel";
+import { LinkedDiagram } from "../features/linkedlist/LinkedDiagram";
+import * as linkedlist from "../features/linkedlist/presentation";
 
 import type { PlaybackNavigation } from "../playback/useTracePlayback";
 
@@ -99,7 +103,7 @@ export const collectionViews: Record<CollectionType, CollectionView> = {
       navigation,
       playing,
     }) =>
-      isArray(snapshot) ? null : (
+      isArray(snapshot) || isLinked(snapshot) ? null : (
         <Diagram
           state={snapshot}
           trace={trace}
@@ -141,6 +145,45 @@ export const collectionViews: Record<CollectionType, CollectionView> = {
     Diagram: ({ snapshot, step, playing }) =>
       isArray(snapshot) ? (
         <ArrayDiagram state={snapshot} step={step} playing={playing} />
+      ) : null,
+    selectedDetails: () => undefined,
+  },
+  LINKED_LIST: {
+    name: "LinkedList",
+    family: "List",
+    description: (t = russian) => t("collectionViews.linkedlist_description"),
+    sourceUrl:
+      "https://github.com/openjdk/jdk21u/blob/jdk-21.0.5%2B11/src/java.base/share/classes/java/util/LinkedList.java",
+    algorithm: linkedlist.algorithm,
+    metrics: (snapshot, t = russian) =>
+      snapshot && isLinked(snapshot)
+        ? linkedlist.metrics(snapshot, t)
+        : undefined,
+    resultText: linkedlist.resultText,
+    resultCaption: (_trace, t = russian) =>
+      t("collectionViews.operation_executed_by_the_java_engine"),
+    idleCaption: (t = russian) =>
+      t("collectionViews.start_with_add_or_a_scenario"),
+    Commands: LinkedCommandPanel,
+    Diagram: ({
+      snapshot,
+      step,
+      selectedId,
+      onSelect,
+      playing,
+      trace,
+      cursor,
+    }) =>
+      isLinked(snapshot) ? (
+        <LinkedDiagram
+          state={snapshot}
+          step={step}
+          selectedId={selectedId?.logicalId}
+          onSelect={onSelect}
+          playing={playing}
+          trace={trace}
+          cursor={cursor}
+        />
       ) : null,
     selectedDetails: () => undefined,
   },

@@ -108,6 +108,23 @@ it("checks backend capability before any create or mutation and never falls back
   expect(fetch.mock.calls[0][1].method).toBe("GET");
 });
 
+it("requires LinkedList schema v3 before creating or mutating a session", async () => {
+  const fetch = vi
+    .fn()
+    .mockResolvedValue(
+      new Response(
+        JSON.stringify({ status: "UP", linkedListSnapshotVersion: "2" }),
+      ),
+    );
+  vi.stubGlobal("fetch", fetch);
+  await expect(api.create("LINKED_LIST")).rejects.toMatchObject({
+    status: 426,
+    code: "API_VERSION_MISMATCH",
+  });
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(fetch.mock.calls[0][0]).toContain("/health");
+});
+
 it("retains additive validation metadata without requiring it from older servers", async () => {
   vi.stubGlobal(
     "fetch",

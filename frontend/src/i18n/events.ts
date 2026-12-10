@@ -207,6 +207,11 @@ export const eventMessages = {
   ],
   ELEMENT_FOUND: ["Найдено первое вхождение", "First occurrence found"],
   ELEMENT_NOT_FOUND: ["Значение не найдено: −1", "Value not found: −1"],
+  LINK_TRAVERSED: ["Выполнен переход по ссылке узла", "Followed a node link"],
+  LINKED_LIST_RESET: [
+    "Создан новый пустой LinkedList",
+    "Created a new empty LinkedList",
+  ],
   LIST_CLEARED: [
     "Все ссылки очищены; capacity сохранена",
     "All references cleared; capacity retained",
@@ -261,12 +266,14 @@ export function eventExplanation(locale: Locale, step: Step): string {
               ? d.direction
               : step.event === "TREE_RECOLORED" || step.event === "UNTREEIFIED"
                 ? d.reason
-                : step.event === "TREE_DIRECTION" ||
-                    step.event === "NODE_INSERTED"
-                  ? d.context
-                  : step.event === "CAPACITY_CHECKED"
-                    ? step.operation.type
-                    : "";
+                : step.event === "LINK_TRAVERSED"
+                  ? d.direction
+                  : step.event === "TREE_DIRECTION" ||
+                      step.event === "NODE_INSERTED"
+                    ? d.context
+                    : step.event === "CAPACITY_CHECKED"
+                      ? step.operation.type
+                      : "";
   const messages: Record<string, Pair> = eventMessages;
   const variantKey = `${step.event}.${String(variant)}`;
   const pair = Object.hasOwn(messages, variantKey)
@@ -281,6 +288,8 @@ export function eventExplanation(locale: Locale, step: Step): string {
   const text = pair[locale === "en" ? 1 : 0];
   if (step.event === "OPERATION_STARTED")
     return `${text}: ${operationLabel(step.operation)}`;
+  if (step.event === "LINK_TRAVERSED")
+    return `${text} (${String(d.direction ?? "?")})`;
   if (step.event === "CONFIGURED") {
     const constructor =
       d.initialCapacity === 0

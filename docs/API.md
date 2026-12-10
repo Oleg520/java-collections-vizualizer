@@ -370,3 +370,31 @@ limit или закреплённый hashCode). Пример:
 не изменены. Метаданные одинаково передаются в full и compact trace. Клиенты
 должны допускать дополнительные поля details; frontend принимает trace без новых
 полей и использует нейтральное пояснение вместо угадывания варианта алгоритма.
+
+## LinkedList
+
+Создание и переключение используют `collection: "LINKED_LIST"`; для LinkedList
+передавайте `snapshotVersion=3` (неуказанная версия 0 также принимается backend).
+Конструктор capacity отсутствует. `GET /scenarios?collection=LINKED_LIST`
+возвращает восемь YAML-сценариев.
+
+Поддерживаются операции `ADD`, `ADD_AT`, `GET_AT`, `SET_AT`, `REMOVE_AT`,
+`REMOVE_VALUE`, `INDEX_OF`, `LAST_INDEX_OF`, `ADD_FIRST`, `GET_FIRST`,
+`REMOVE_FIRST`, `ADD_LAST`, `GET_LAST`, `REMOVE_LAST`, `CLEAR` и `RESET`.
+Добавления и поиск принимают `element` формата ArrayList. Индексные операции
+используют `index`; остальные аргументы должны отсутствовать. `REMOVE_VALUE`
+возвращает BOOLEAN, `ADD` — BOOLEAN, чтения и удаления — ELEMENT, поиск — INT,
+остальные команды — VOID или RESET. У `getFirst/getLast/removeFirst/removeLast`
+пустой список вызывает ошибку до изменения состояния.
+
+Полный LinkedList snapshot: `collection`, `phase`, `size`, учебный `capacity` (128),
+nullable `firstId`/`lastId` и упорядоченный `nodes`. Узел содержит стабильный `id`,
+типизированный `element` и nullable `prevId`/`nextId`. ID сохраняется при `set`,
+пока узел находится в списке. Каждый переход по ссылке и сравнение элементов
+имеет отдельный trace step; изменения соседних ссылок при вставке/удалении являются
+согласованными кадрами.
+
+`encoding=compact` возвращает `linked-nodes-v1`: `nodePool` содержит версии узлов,
+`framePool` — снимки со ссылками на `nodePool`, а before/committed/step snapshot
+содержат индексы `framePool`. Все refs абсолютные в пределах одного ответа. Full
+trace подчиняется той же политике `ALLOW_FULL_TRACE`, что и другие коллекции.

@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Java Collections Visualizer
   version: 2.0.0
-  description: HashMap physical snapshot contract v2 only; ArrayList representation unchanged. Java owns state and
+  description: HashMap v2, ArrayList v1 and LinkedList v3 snapshots. Java owns state and
     immutable traces. Health advertises hashMapSnapshotVersion before writes. Routes retain /api/v1.
 servers:
 - url: http://localhost:8080/api/v1
@@ -39,8 +39,9 @@ paths:
           enum:
           - HASH_MAP
           - ARRAY_LIST
+          - LINKED_LIST
           default: HASH_MAP
-        description: Defaults to HashMap. Both HashMap and ArrayList have 9 scenarios.
+        description: Defaults to HashMap. Scenario counts are 9 HashMap, 9 ArrayList, 8 LinkedList.
   /sessions:
     post:
       operationId: createSession
@@ -93,13 +94,14 @@ paths:
       - in: query
         name: snapshotVersion
         description: Required value 2 for HashMap, including reset FROM HashMap. No HashMap V1 support. Validate
-          before mutation. ArrayList accepts 0/1/2 with unchanged representation.
+          before mutation. ArrayList accepts 0/1/2; LinkedList accepts 0/3 with schema v3.
         schema:
           type: integer
           enum:
           - 0
           - 1
           - 2
+          - 3
           default: 0
   /sessions/{id}:
     get:
@@ -153,13 +155,14 @@ paths:
       - in: query
         name: snapshotVersion
         description: Required value 2 for HashMap, including reset FROM HashMap. No HashMap V1 support. Validate
-          before mutation. ArrayList accepts 0/1/2 with unchanged representation.
+          before mutation. ArrayList accepts 0/1/2; LinkedList accepts 0/3 with schema v3.
         schema:
           type: integer
           enum:
           - 0
           - 1
           - 2
+          - 3
           default: 0
   /sessions/{id}/commands:
     post:
@@ -174,6 +177,7 @@ paths:
                 - $ref: '#/components/schemas/SessionTrace'
                 - $ref: '#/components/schemas/CompactSessionTrace'
                 - $ref: '#/components/schemas/CompactArraySessionTrace'
+                - $ref: '#/components/schemas/CompactLinkedSessionTrace'
         '400':
           description: Invalid input
           content:
@@ -245,13 +249,14 @@ paths:
       - in: query
         name: snapshotVersion
         description: Required value 2 for HashMap, including reset FROM HashMap. No HashMap V1 support. Validate
-          before mutation. ArrayList accepts 0/1/2 with unchanged representation.
+          before mutation. ArrayList accepts 0/1/2; LinkedList accepts 0/3 with schema v3.
         schema:
           type: integer
           enum:
           - 0
           - 1
           - 2
+          - 3
           default: 0
   /sessions/{id}/scenarios/{name}:
     post:
@@ -266,6 +271,7 @@ paths:
                 - $ref: '#/components/schemas/SessionTrace'
                 - $ref: '#/components/schemas/CompactSessionTrace'
                 - $ref: '#/components/schemas/CompactArraySessionTrace'
+                - $ref: '#/components/schemas/CompactLinkedSessionTrace'
         '400':
           description: Invalid input, including UNKNOWN_SCENARIO for an ID unavailable to this collection.
           content:
@@ -347,13 +353,14 @@ paths:
       - in: query
         name: snapshotVersion
         description: Required value 2 for HashMap, including reset FROM HashMap. No HashMap V1 support. Validate
-          before mutation. ArrayList accepts 0/1/2 with unchanged representation.
+          before mutation. ArrayList accepts 0/1/2; LinkedList accepts 0/3 with schema v3.
         schema:
           type: integer
           enum:
           - 0
           - 1
           - 2
+          - 3
           default: 0
   /sessions/{id}/reset:
     post:
@@ -371,13 +378,14 @@ paths:
       - in: query
         name: snapshotVersion
         description: Required value 2 for HashMap, including reset FROM HashMap. No HashMap V1 support. Validate
-          before mutation. ArrayList accepts 0/1/2 with unchanged representation.
+          before mutation. ArrayList accepts 0/1/2; LinkedList accepts 0/3 with schema v3.
         schema:
           type: integer
           enum:
           - 0
           - 1
           - 2
+          - 3
           default: 0
       requestBody:
         required: true
@@ -487,6 +495,14 @@ components:
           - INDEX_OF
           - ENSURE_CAPACITY
           - TRIM_TO_SIZE
+          - REMOVE_VALUE
+          - LAST_INDEX_OF
+          - ADD_FIRST
+          - GET_FIRST
+          - REMOVE_FIRST
+          - ADD_LAST
+          - GET_LAST
+          - REMOVE_LAST
         key:
           allOf:
           - $ref: '#/components/schemas/Key'
@@ -504,7 +520,7 @@ components:
           allOf:
           - $ref: '#/components/schemas/Element'
           nullable: true
-          description: Required for ADD, ADD_AT, SET_AT and INDEX_OF (including typed NULL). Other operations require
+          description: Required for ADD, ADD_AT, SET_AT, INDEX_OF, LAST_INDEX_OF, REMOVE_VALUE, ADD_FIRST and ADD_LAST (including typed NULL). Other operations require
             an omitted or JSON-null element; typed elements are rejected before mutation.
         minCapacity:
           type: integer
@@ -760,6 +776,7 @@ components:
         mapping:
           HASH_MAP: '#/components/schemas/HashMapSession'
           ARRAY_LIST: '#/components/schemas/ArrayListSession'
+          LINKED_LIST: '#/components/schemas/LinkedListSession'
     SessionTrace:
       type: object
       additionalProperties: false
@@ -769,7 +786,8 @@ components:
           enum:
           - 1
           - 2
-          description: 2 for HashMap, 1 for ArrayList.
+          - 3
+          description: 2 for HashMap, 1 for ArrayList, 3 for LinkedList.
         sessionId:
           type: string
           format: uuid
@@ -785,6 +803,7 @@ components:
             mapping:
               HASH_MAP: '#/components/schemas/Trace'
               ARRAY_LIST: '#/components/schemas/ArrayTrace'
+              LINKED_LIST: '#/components/schemas/LinkedTrace'
       required:
       - schemaVersion
       - sessionId
@@ -842,8 +861,7 @@ components:
           nullable: true
           minimum: 0
           maximum: 256
-          description: 'HashMap: omitted/0,16,32,64. ArrayList: omitted/null means default-empty, explicit 0 means
-            explicit-empty; positive capacity allocates immediately.'
+          description: 'HashMap: omitted/0,16,32,64. ArrayList: omitted/null is default-empty; explicit 0 is explicit-empty. LinkedList rejects initialCapacity.'
       required: []
     CommandRequest:
       type: object
@@ -1371,6 +1389,75 @@ components:
       - trace
       - bufferPool
       - cellPool
+    LinkedNode:
+      type: object
+      additionalProperties: false
+      properties:
+        id: {type: integer, format: int64, minimum: 1}
+        element: {$ref: '#/components/schemas/Element'}
+        prevId: {type: integer, format: int64, nullable: true}
+        nextId: {type: integer, format: int64, nullable: true}
+      required: [id, element, prevId, nextId]
+    LinkedSnapshot:
+      type: object
+      additionalProperties: false
+      properties:
+        collection: {type: string, enum: [LINKED_LIST]}
+        phase: {type: string, enum: [WORKING, COMMITTED]}
+        size: {type: integer, format: int32, minimum: 0, maximum: 128}
+        capacity: {type: integer, format: int32, enum: [128]}
+        firstId: {type: integer, format: int64, nullable: true}
+        lastId: {type: integer, format: int64, nullable: true}
+        nodes:
+          type: array
+          maxItems: 128
+          items: {$ref: '#/components/schemas/LinkedNode'}
+      required: [collection, phase, size, capacity, firstId, lastId, nodes]
+    LinkedTrace:
+      type: object
+      additionalProperties: false
+      properties:
+        schemaVersion: {type: integer, enum: [3]}
+        collection: {type: string, enum: [LINKED_LIST]}
+        operation: {$ref: '#/components/schemas/Operation'}
+        result: {$ref: '#/components/schemas/Result'}
+        before: {$ref: '#/components/schemas/LinkedSnapshot'}
+        steps:
+          type: array
+          items:
+            allOf:
+            - {$ref: '#/components/schemas/Step'}
+            - type: object
+              properties: {snapshot: {$ref: '#/components/schemas/LinkedSnapshot'}}
+        committed: {$ref: '#/components/schemas/LinkedSnapshot'}
+      required: [schemaVersion, collection, operation, result, before, steps, committed]
+    CompactLinkedFrame:
+      type: object
+      additionalProperties: false
+      properties:
+        collection: {type: string, enum: [LINKED_LIST]}
+        phase: {type: string, enum: [WORKING, COMMITTED]}
+        size: {type: integer, format: int32, minimum: 0, maximum: 128}
+        capacity: {type: integer, format: int32, enum: [128]}
+        firstId: {type: integer, format: int64, nullable: true}
+        lastId: {type: integer, format: int64, nullable: true}
+        nodes: {type: array, items: {type: integer, format: int32, minimum: 0}}
+      required: [collection, phase, size, capacity, firstId, lastId, nodes]
+    CompactLinkedSessionTrace:
+      type: object
+      additionalProperties: false
+      properties:
+        schemaVersion: {type: integer, enum: [3]}
+        sessionId: {type: string, format: uuid}
+        revision: {type: integer, format: int64}
+        encoding: {type: string, enum: [linked-nodes-v1]}
+        trace:
+          type: object
+          description: Trace whose before, committed and step snapshots are indexes into framePool.
+          additionalProperties: true
+        framePool: {type: array, items: {$ref: '#/components/schemas/CompactLinkedFrame'}}
+        nodePool: {type: array, items: {$ref: '#/components/schemas/LinkedNode'}}
+      required: [schemaVersion, sessionId, revision, encoding, trace, framePool, nodePool]
     HashMapSession:
       type: object
       additionalProperties: false
@@ -1430,6 +1517,17 @@ components:
       - revision
       - expiresInSeconds
       - state
+    LinkedListSession:
+      type: object
+      additionalProperties: false
+      properties:
+        schemaVersion: {type: integer, enum: [3]}
+        id: {type: string, format: uuid}
+        collection: {type: string, enum: [LINKED_LIST]}
+        revision: {type: integer, format: int64}
+        expiresInSeconds: {type: integer, format: int32}
+        state: {$ref: '#/components/schemas/LinkedSnapshot'}
+      required: [schemaVersion, id, collection, revision, expiresInSeconds, state]
     ResetSessionRequest:
       type: object
       additionalProperties: false
@@ -1446,9 +1544,10 @@ components:
           enum:
           - HASH_MAP
           - ARRAY_LIST
+          - LINKED_LIST
         initialCapacity:
           type: integer
           nullable: true
           minimum: 0
           maximum: 256
-          description: 'HashMap: omitted/null/0,16,32,64. ArrayList: omitted/null is default; explicit 0 is explicit-empty.'
+          description: 'HashMap: omitted/null/0,16,32,64. ArrayList: omitted/null is default; explicit 0 is explicit-empty. LinkedList rejects initialCapacity.'

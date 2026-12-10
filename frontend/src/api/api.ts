@@ -1,8 +1,9 @@
 import { validatePhysicalSnapshot } from "./trace/hashmap";
-import { isArray } from "./types";
+import { isArray, isLinked } from "./types";
 import {
   decodeTrace,
   type CompactArrayTrace,
+  type CompactLinkedTrace,
   type CompactSessionTrace,
 } from "./trace/decodeTrace";
 import type {
@@ -55,11 +56,17 @@ function apiMessage(status: number, code: string, message: unknown): string {
 
 async function request<T>(path: string, data?: unknown): Promise<T> {
   try {
-    if (data !== undefined && path.includes("snapshotVersion=2")) {
-      const health = await request<{ hashMapSnapshotVersion?: string }>(
-        "/health",
-      );
-      if (health.hashMapSnapshotVersion !== "2")
+    if (data !== undefined && /snapshotVersion=[23]/.test(path)) {
+      const health = await request<{
+        hashMapSnapshotVersion?: string;
+        linkedListSnapshotVersion?: string;
+      }>("/health");
+      if (
+        (path.includes("snapshotVersion=2") &&
+          health.hashMapSnapshotVersion !== "2") ||
+        (path.includes("snapshotVersion=3") &&
+          health.linkedListSnapshotVersion !== "3")
+      )
         throw new ApiError(
           "Несовместимый backend. Обновите backend и страницу; команда не отправлена.",
           426,
@@ -128,7 +135,11 @@ async function request<T>(path: string, data?: unknown): Promise<T> {
   }
 }
 const versionQuery = (collection: string) =>
-  collection === "HASH_MAP" ? "snapshotVersion=2" : "snapshotVersion=1";
+  collection === "HASH_MAP"
+    ? "snapshotVersion=2"
+    : collection === "LINKED_LIST"
+      ? "snapshotVersion=3"
+      : "snapshotVersion=1";
 function checkedSession(session: Session): Session {
   if (session.collection === "HASH_MAP" && session.schemaVersion !== 2)
     throw new ApiError(
@@ -136,7 +147,14 @@ function checkedSession(session: Session): Session {
       0,
       "INCOMPATIBLE_RESPONSE",
     );
-  if (!isArray(session.state)) validatePhysicalSnapshot(session.state);
+  if (session.collection === "LINKED_LIST" && session.schemaVersion !== 3)
+    throw new ApiError(
+      "Несовместимая версия LinkedList API; обновите backend.",
+      0,
+      "INCOMPATIBLE_RESPONSE",
+    );
+  if (!isArray(session.state) && !isLinked(session.state))
+    validatePhysicalSnapshot(session.state);
   return session;
 }
 export const api = {
@@ -150,11 +168,14 @@ export const api = {
     collection: CollectionType,
     initialCapacity?: number,
   ) =>
-    request<Session>(`/sessions/${session.id}/reset?snapshotVersion=2`, {
-      expectedRevision: session.revision,
-      collection,
-      initialCapacity,
-    }).then(checkedSession),
+    request<Session>(
+      `/sessions/${session.id}/reset?snapshotVersion=${collection === "LINKED_LIST" ? 3 : 2}`,
+      {
+        expectedRevision: session.revision,
+        collection,
+        initialCapacity,
+      },
+    ).then(checkedSession),
   get: (id: string, collection: string = "HASH_MAP") =>
     request<Session>(`/sessions/${id}?${versionQuery(collection)}`).then(
       checkedSession,
@@ -162,7 +183,7 @@ export const api = {
   scenarios: (collection: CollectionType = "HASH_MAP") =>
     request<Scenario[]>(`/scenarios?collection=${collection}`),
   command: (session: Session, operation: Operation) =>
-    request<CompactSessionTrace | CompactArrayTrace>(
+    request<CompactSessionTrace | CompactArrayTrace | CompactLinkedTrace>(
       `/sessions/${session.id}/commands?encoding=compact&${versionQuery(session.collection)}`,
       {
         expectedRevision: session.revision,
@@ -181,7 +202,7 @@ export const api = {
       return decodeTrace(response);
     }),
   scenario: (session: Session, name: string) =>
-    request<CompactSessionTrace | CompactArrayTrace>(
+    request<CompactSessionTrace | CompactArrayTrace | CompactLinkedTrace>(
       `/sessions/${session.id}/scenarios/${name}?encoding=compact&${versionQuery(session.collection)}`,
       {
         expectedRevision: session.revision,

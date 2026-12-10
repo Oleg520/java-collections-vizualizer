@@ -2,11 +2,13 @@ package dev.collectionsviz.api.trace;
 
 import dev.collectionsviz.api.trace.arraylist.CompactArrayTrace;
 import dev.collectionsviz.api.trace.hashmap.CompactTrace;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
 import dev.collectionsviz.core.collections.arraylist.ArrayListSnapshot;
 import dev.collectionsviz.core.collections.arraylist.Buffer;
 import dev.collectionsviz.core.collections.hashmap.Bucket;
 import dev.collectionsviz.core.collections.hashmap.HashMapSnapshot;
 import dev.collectionsviz.core.collections.hashmap.NodeView;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 
 import java.util.List;
 
@@ -35,5 +37,10 @@ public final class CompactTraceDecoders {
         return new ArrayListSnapshot(f.collection(), f.phase(), f.size(), f.capacity(), f.emptyMode(),
                 f.initialCapacity(), decodeBuffer(f.bufferRef(), t),
                 f.pendingBufferRef() == null ? null : decodeBuffer(f.pendingBufferRef(), t));
+    }
+
+    public static LinkedListSnapshot decode(CompactLinkedTrace.Frame frame, List<dev.collectionsviz.core.collections.linkedlist.LinkedNode> pool) {
+        return new LinkedListSnapshot(frame.collection(), frame.phase(), frame.size(), frame.capacity(),
+                frame.firstId(), frame.lastId(), frame.nodes().stream().map(pool::get).toList());
     }
 }

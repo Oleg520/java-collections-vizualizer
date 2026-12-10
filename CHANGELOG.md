@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add an instrumented LinkedList collection with bidirectional node traversal,
+  stable node identities, compact traces, localized controls, and eight scenarios.
+
 ## 0.4.0
 
 - Remove operation history from the workbench. The player and inspector retain

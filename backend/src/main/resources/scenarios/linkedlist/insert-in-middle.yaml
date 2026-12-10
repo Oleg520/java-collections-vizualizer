@@ -1,0 +1,10 @@
+collection: LINKED_LIST
+id: insert-in-middle
+order: 3
+ru: {title: "Вставка в середину", description: "Связи соседей согласованно меняются"}
+en: {title: "Insert in the Middle", description: "Neighbor links change together"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "C"}}
+  - {type: ADD_AT, index: 1, element: {type: STRING, value: "B"}}

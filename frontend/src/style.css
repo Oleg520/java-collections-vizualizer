@@ -3010,3 +3010,223 @@ summary:focus-visible {
     gap: 2px;
   }
 }
+
+.linked-diagram {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.linked-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.1rem 0.5rem;
+}
+.linked-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.linked-heading .eyebrow {
+  color: var(--muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+}
+.linked-zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.linked-zoom button,
+.linked-inspector button {
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  color: inherit;
+  background: var(--panel);
+  padding: 0.35rem 0.55rem;
+}
+.linked-zoom span {
+  min-width: 3.2rem;
+  text-align: center;
+  font-size: 0.75rem;
+}
+.linked-scroll {
+  min-height: 250px;
+  flex: 1;
+  overflow: auto;
+  padding: 1rem;
+  scrollbar-color: var(--line) transparent;
+}
+.linked-chain {
+  width: max-content;
+  min-width: 100%;
+  min-height: 205px;
+  padding: 0 0.5rem 1rem;
+}
+.linked-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--lime);
+  font:
+    600 0.75rem ui-monospace,
+    monospace;
+  padding: 0 0.5rem 0.85rem;
+}
+.linked-nodes {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  min-height: 145px;
+}
+.linked-node-wrap {
+  display: grid;
+  grid-template-columns: 74px 132px 74px;
+  grid-template-rows: 24px 84px 24px;
+  align-items: center;
+  justify-items: center;
+  position: relative;
+}
+.linked-node-wrap:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  right: -50%;
+  top: 66px;
+  height: 2px;
+  background: var(--line);
+  z-index: 0;
+}
+.linked-node-wrap.visited:before {
+  background: var(--lime);
+}
+.linked-node-wrap:last-child:before {
+  display: none;
+}
+.linked-prev,
+.linked-next {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  font:
+    0.66rem ui-monospace,
+    monospace;
+  z-index: 1;
+}
+.linked-prev {
+  grid-column: 1;
+  grid-row: 1/4;
+  flex-direction: column;
+}
+.linked-next {
+  grid-column: 3;
+  grid-row: 1/4;
+  flex-direction: column;
+}
+.linked-prev i,
+.linked-next i {
+  color: var(--lime);
+  font-size: 1.15rem;
+  font-style: normal;
+}
+.linked-node {
+  grid-column: 2;
+  grid-row: 2;
+  width: 124px;
+  min-height: 76px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  color: inherit;
+  background: var(--panel);
+  box-shadow: 0 6px 16px #0002;
+  cursor: pointer;
+}
+.linked-node:hover,
+.linked-node:focus-visible {
+  border-color: var(--lime);
+  outline: 2px solid transparent;
+}
+.linked-node.active {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 45%, transparent);
+  border-color: var(--lime);
+}
+.linked-node.selected {
+  background: color-mix(in srgb, var(--lime) 13%, var(--panel-raised));
+}
+.linked-node strong {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.88rem;
+}
+.linked-node small,
+.linked-index {
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+.linked-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 160px;
+  color: var(--muted);
+}
+.linked-empty span {
+  border: 1px dashed var(--line);
+  padding: 1rem;
+  border-radius: 50%;
+}
+.linked-empty p {
+  position: absolute;
+  margin-top: 5rem;
+}
+.linked-event {
+  margin: 0.25rem 1rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.linked-inspector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 1rem;
+  font-size: 0.75rem;
+}
+.linked-inspector div {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+.linked-inspector button:disabled {
+  opacity: 0.45;
+}
+@media (max-width: 680px) {
+  .linked-heading {
+    align-items: flex-start;
+    padding: 0.75rem;
+  }
+  .linked-scroll {
+    min-height: 220px;
+    padding: 0.5rem;
+  }
+  .linked-node-wrap {
+    grid-template-columns: 58px 112px 58px;
+  }
+  .linked-node {
+    width: 104px;
+  }
+  .linked-inspector div {
+    margin-left: 0;
+  }
+}

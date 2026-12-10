@@ -1,0 +1,11 @@
+collection: LINKED_LIST
+id: clear
+order: 8
+ru: {title: "Очистка", description: "clear отсоединяет каждый узел списка"}
+en: {title: "Clear", description: "clear detaches every list node"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: INTEGER, value: 21}}
+  - {type: ADD, element: {type: "NULL"}}
+  - {type: CLEAR}

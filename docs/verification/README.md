@@ -16,6 +16,9 @@ Browser JSON — снимки CDP после GC, а не автоматизир�
 [Проверки ArrayList от 8 ноября 2026](arraylist.md): дифференциальные тесты,
 размер компактного ответа, desktop/mobile и сборки.
 
+[Локальная приёмка LinkedList от 10 декабря 2026](linkedlist.md): Java 21 engine,
+compact trace на 128 узлах, все восемь сценариев и desktop/mobile интерфейс.
+
 ## Размер trace и ресурсы
 
 Измерения выполнялись локально: WSL2 / Ubuntu 26.04, Temurin 21.0.13,

@@ -122,8 +122,7 @@ public class SessionStore {
         if (owner == null || collection == null)
             throw new IllegalArgumentException("Client identity and collection required");
         return access(id, owner, s -> {
-            SnapshotProtocol.require(version, s.collection.name());
-            SnapshotProtocol.require(version, collection.name());
+            SnapshotProtocol.requireReset(version, s.collection, collection);
             if (s.revision != expectedRevision)
                 throw new ApiException(409, "REVISION_CONFLICT", "Состояние изменилось. Обновите сессию.");
             CollectionEngine<? extends Snapshot> replacement = CollectionRegistry.STANDARD.require(collection)

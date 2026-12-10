@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import dev.collectionsviz.core.collections.arraylist.ArrayListEngine;
 import dev.collectionsviz.core.collections.hashmap.HashMapEngine;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListEngine;
 import dev.collectionsviz.core.protocol.Step;
 import dev.collectionsviz.core.protocol.command.KeySpec;
 import dev.collectionsviz.core.protocol.command.Element;
@@ -103,6 +104,23 @@ class LocalizationEventContractTest {
         array(array, TRIM_TO_SIZE, null, null, null);
         array(array, CLEAR, null, null, null);
         array(new ArrayListEngine(0), RESET, null, null, null);
+        var linked = new LinkedListEngine();
+        linked(linked, ADD, null, Element.of("A"));
+        linked(linked, ADD_LAST, null, Element.of(null));
+        linked(linked, ADD_AT, 1, Element.of(21));
+        linked(linked, GET_AT, 1, null);
+        linked(linked, SET_AT, 1, Element.of("B"));
+        linked(linked, INDEX_OF, null, Element.of("B"));
+        linked(linked, LAST_INDEX_OF, null, Element.of(null));
+        linked(linked, INDEX_OF, null, Element.of("missing"));
+        linked(linked, REMOVE_VALUE, null, Element.of(null));
+        linked(linked, ADD_FIRST, null, Element.of("head"));
+        linked(linked, GET_FIRST, null, null);
+        linked(linked, GET_LAST, null, null);
+        linked(linked, REMOVE_FIRST, null, null);
+        linked(linked, REMOVE_LAST, null, null);
+        linked(linked, CLEAR, null, null);
+        linked(linked, RESET, null, null);
         var actual = json.valueToTree(examples);
         Path fixture = Path.of("src/test/resources/contracts/localization-events.json");
         if (Boolean.getBoolean("updateLocalizationFixtures"))
@@ -123,5 +141,9 @@ class LocalizationEventContractTest {
 
     private void array(ArrayListEngine engine, OperationType type, Integer index, Element element, Integer capacity) {
         collect(engine.execute(Operation.array(type, index, element, capacity)).steps());
+    }
+
+    private void linked(LinkedListEngine engine, OperationType type, Integer index, Element element) {
+        collect(engine.execute(Operation.array(type, index, element, null)).steps());
     }
 }

@@ -61,7 +61,7 @@ final class ScenarioLoader {
             if (bytes.length > MAX_BYTES) throw invalid("File exceeds " + MAX_BYTES + " bytes");
             var entry = parse(bytes, resource.getDescription());
             var definition = entry.definition();
-            var group = definition.collection() == CollectionType.HASH_MAP ? "hashmap" : "arraylist";
+            var group = switch (definition.collection()) { case HASH_MAP -> "hashmap"; case ARRAY_LIST -> "arraylist"; case LINKED_LIST -> "linkedlist"; };
             var path = resource.getURL().getPath();
             var stem = "/" + group + "/" + definition.id();
             if (!(path.endsWith(stem + ".yaml") || path.endsWith(stem + ".yml")))
@@ -121,8 +121,10 @@ final class ScenarioLoader {
             }
         }
         var scenario = new ScenarioDefinition(collection, id, capacity, operations);
-        var variants = collection == CollectionType.HASH_MAP ? Arrays.asList(null, 16, 32, 64)
-                : Arrays.asList(null, 0, 5, 256);
+        List<Integer> variants;
+        if (collection == CollectionType.HASH_MAP) variants = Arrays.asList(null, 16, 32, 64);
+        else if (collection == CollectionType.ARRAY_LIST) variants = Arrays.asList(null, 0, 5, 256);
+        else variants = java.util.Collections.singletonList(null);
         for (var variant : variants) ScenarioExecutor.execute(scenario, registry.create(variant));
         return new ScenarioCatalog.Entry(scenario, order, new ScenarioCatalog.Metadata(id, ru, en), source);
     }
@@ -137,17 +139,17 @@ final class ScenarioLoader {
         var arguments = switch (type) {
             case PUT -> Set.of("key", "value");
             case GET, REMOVE -> Set.of("key");
-            case ADD, INDEX_OF -> Set.of("element");
+            case ADD, INDEX_OF, LAST_INDEX_OF, REMOVE_VALUE, ADD_FIRST, ADD_LAST -> Set.of("element");
             case GET_AT, REMOVE_AT -> Set.of("index");
             case ADD_AT, SET_AT -> Set.of("index", "element");
             case ENSURE_CAPACITY -> Set.of("minCapacity");
-            case CLEAR, RESET, TRIM_TO_SIZE -> Set.<String>of();
+            case CLEAR, RESET, TRIM_TO_SIZE, GET_FIRST, REMOVE_FIRST, GET_LAST, REMOVE_LAST -> Set.<String>of();
             case SCENARIO -> throw invalid("Nested scenarios are unsupported");
         };
         boolean supported = switch (type) {
             case RESET, CLEAR -> true;
             case PUT, GET, REMOVE -> collection == CollectionType.HASH_MAP;
-            default -> collection == CollectionType.ARRAY_LIST;
+            default -> collection == CollectionType.ARRAY_LIST || collection == CollectionType.LINKED_LIST;
         };
         if (!supported) throw invalid(type + " is unsupported for " + collection);
         var required = new HashSet<>(arguments);

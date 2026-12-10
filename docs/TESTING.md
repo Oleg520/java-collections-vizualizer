@@ -33,6 +33,7 @@ python3 scripts/package-image.py --jar "$(sh scripts/backend-jar.sh)" \
 | --- | --- |
 | HashMap | `HashMapEngineTest`, `HashMapPhysicalIdentityTest`: операции против JDK, инварианты, treeify/resize/split, физическая идентичность, неизменяемость снимков |
 | ArrayList | `ArrayListEngineTest`, `ArrayListApiTest`: 10 000 seeded операций против JDK, конструкторы/ёмкость, сдвиги, null/duplicates, occurrence IDs, growth buffers, compact round trips |
+| LinkedList | `LinkedListEngineTest`, `CollectionListContractTest`, `PublicScenarioApiTest`: 4 000 seeded операций против Java 21 `LinkedList`, общий контракт со списком, стабильные node IDs, двусвязные инварианты, предел 128 узлов и компактный codec |
 | API/сессии | `ApiIntegrationTest`, `ApiLimitsIntegrationTest`, `SessionLifecycleTest`, `SessionStoreTest`, protocol/serialization/admission fixtures: revision, изоляция, TTL, slot reuse, ограничения и отклонение без мутации |
 | Frontend | `api.test.ts`, `sessionConnection.test.ts`: lost response, 409/429/5xx, Retry-After, generic 404, совместимость, очереди и восстановление без автоматического повтора |
 | Trace и представление | `arraylist.test.ts`, `hashmap.test.ts`, graph/layout/identity/transitions, `collectionViews.test.ts`, `useTracePlayback.test.ts`, `DetailValue.test.tsx`: malformed refs, физические связи, результаты только на последнем кадре, замена trace, перемотка и повтор полного сценария, сброс и защита от устаревших таймеров |
@@ -123,6 +124,15 @@ JDK. Проба вызывает GC только при явном указан�
 `ALLOW_FULL_TRACE=true`. В публичном процессе этот режим оставляйте выключенным.
 Вывод: `docs/verification/resource-profile.json`.
 Результаты и границы измерений: [ресурсные измерения](verification/README.md).
+
+## LinkedList
+
+Ручной локальный прогон сценариев и проверки интерфейса описаны в
+[приёмке LinkedList](verification/linkedlist.md). Он покрывает обе локали,
+двусвязные переходы, пустой/одноузловой список, selection и соседнюю навигацию,
+масштабирование, горизонтальную прокрутку, мобильные ширины, reduced motion и
+ограничение 128 узлов. Новые E2E-тесты не добавляются; автоматические проверки
+движка, API, compact trace и плеера остаются в стандартных наборах выше.
 
 
 ## RU/EN: обновление fixture

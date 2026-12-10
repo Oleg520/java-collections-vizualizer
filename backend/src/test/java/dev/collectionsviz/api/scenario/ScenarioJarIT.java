@@ -62,17 +62,18 @@ class ScenarioJarIT {
                 assertFalse(expected.isEmpty());
                 assertEquals(json.valueToTree(expected), json.readTree(response.body()));
 
-                var create = send(client, base + "/sessions?snapshotVersion=2",
+                var version = version(collection);
+                var create = send(client, base + "/sessions?snapshotVersion=" + version,
                         json.createObjectNode().put("collection", collection.name()).toString());
                 assertEquals(201, create.statusCode());
                 var session = base + "/sessions/" + json.readTree(create.body()).get("id").asText();
                 for (var id : List.of("_unknown", "local-split-6-7", "local-split-2-7")) {
-                    var hidden = send(client, scenario(session, id), "{\"expectedRevision\":0}");
+                    var hidden = send(client, scenario(session, id, version), "{\"expectedRevision\":0}");
                     assertEquals(400, hidden.statusCode());
                     assertEquals("UNKNOWN_SCENARIO", json.readTree(hidden.body()).path("reason").asText());
                 }
 
-                var builtIn = send(client, scenario(session, expected.getFirst().id()), "{\"expectedRevision\":0}");
+                var builtIn = send(client, scenario(session, expected.getFirst().id(), version), "{\"expectedRevision\":0}");
                 assertEquals(200, builtIn.statusCode());
                 assertEquals(1, json.readTree(builtIn.body()).path("revision").asInt());
             }
@@ -85,8 +86,16 @@ class ScenarioJarIT {
         }
     }
 
-    private static String scenario(String session, String id) {
-        return session + "/scenarios/" + id + "?encoding=compact&snapshotVersion=2";
+    private static int version(CollectionType collection) {
+        return switch (collection) {
+            case HASH_MAP -> 2;
+            case ARRAY_LIST -> 2;
+            case LINKED_LIST -> 3;
+        };
+    }
+
+    private static String scenario(String session, String id, int version) {
+        return session + "/scenarios/" + id + "?encoding=compact&snapshotVersion=" + version;
     }
 
     private static HttpResponse<String> send(HttpClient client, String url, String body) throws Exception {

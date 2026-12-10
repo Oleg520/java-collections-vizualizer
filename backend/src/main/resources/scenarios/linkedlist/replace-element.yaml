@@ -1,0 +1,9 @@
+collection: LINKED_LIST
+id: replace-element
+order: 5
+ru: {title: "Замена элемента", description: "Значение меняется, ID узла сохраняется"}
+en: {title: "Replace Element", description: "Change the value while preserving node ID"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "before"}}
+  - {type: SET_AT, index: 0, element: {type: STRING, value: "after"}}

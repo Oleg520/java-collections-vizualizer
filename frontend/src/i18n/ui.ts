@@ -20,6 +20,20 @@ export const uiRu = {
   "collectionViews.add_elements_explore_indices_shifts_and":
     "Добавляйте элементы. Следите за индексами, сдвигами и ростом массива.",
   "collectionViews.start_with_add_or_a_scenario": "начните с add или сценария",
+  "collectionViews.linkedlist_description":
+    "Добавляйте узлы с обоих концов. Исследуйте ссылки prev и next.",
+  "linkedlist.metrics.nodes": "узлы в списке",
+  "linkedlist.metrics.head": "начальная ссылка",
+  "linkedlist.metrics.tail": "конечная ссылка",
+  "linkedlist.metrics.teaching_limit": "учебный лимит узлов",
+  "linkedlist.empty.first_null": "first = null",
+  "linkedlist.empty.last_null": "last = null",
+  "linkedlist.first_link": "first → #{0}",
+  "linkedlist.last_link": "last → #{0}",
+  "linkedlist.prev": "prev",
+  "linkedlist.next": "next",
+  "linkedlist.scroll_hint":
+    "Используйте стрелки влево и вправо, чтобы прокрутить цепочку узлов.",
   "collectionViews.unknown_snapshot_type": "Неизвестный тип снимка",
   "collectionViews.unknown_trace_collection": "Неизвестная коллекция trace",
   "collectionViews.the_result_appears_when_the_trace":
@@ -263,6 +277,12 @@ export const uiRu = {
   "hashmap.presentation.resize_when_size_threshold":
     "resize при size > threshold",
   "hashmap.presentation.load_factor": "коэффициент загрузки",
+  "linkedlist.algorithm.traversal":
+    "Поиск начинается от first или last — выбирается более близкий конец",
+  "linkedlist.algorithm.links":
+    "Каждый переход и сравнение записываются отдельным шагом",
+  "linkedlist.algorithm.mutation":
+    "Соседние ссылки и first/last меняются согласованным кадром",
   "PlaybackPanel.synchronization_unconfirmed": "Синхронизация не подтверждена",
   "PlaybackPanel.working_snapshot": "Промежуточный снимок",
   "PlaybackPanel.earlier_frame": "Ранний кадр воспроизведения",
@@ -306,6 +326,20 @@ export const uiEn: Record<keyof typeof uiRu, string> = {
     "Add elements. Explore indices, shifts and array growth.",
   "collectionViews.start_with_add_or_a_scenario":
     "start with add or a scenario",
+  "collectionViews.linkedlist_description":
+    "Add nodes at either end. Explore prev and next links.",
+  "linkedlist.metrics.nodes": "nodes in the list",
+  "linkedlist.metrics.head": "head reference",
+  "linkedlist.metrics.tail": "tail reference",
+  "linkedlist.metrics.teaching_limit": "teaching node limit",
+  "linkedlist.empty.first_null": "first = null",
+  "linkedlist.empty.last_null": "last = null",
+  "linkedlist.first_link": "first → #{0}",
+  "linkedlist.last_link": "last → #{0}",
+  "linkedlist.prev": "prev",
+  "linkedlist.next": "next",
+  "linkedlist.scroll_hint":
+    "Use the left and right arrow keys to scroll through the node chain.",
   "collectionViews.unknown_snapshot_type": "Unknown snapshot type",
   "collectionViews.unknown_trace_collection": "Unknown trace collection",
   "collectionViews.the_result_appears_when_the_trace":
@@ -547,6 +581,12 @@ export const uiEn: Record<keyof typeof uiRu, string> = {
   "hashmap.presentation.resize_when_size_threshold":
     "resize when size > threshold",
   "hashmap.presentation.load_factor": "load factor",
+  "linkedlist.algorithm.traversal":
+    "Search starts at first or last, choosing the nearer end",
+  "linkedlist.algorithm.links":
+    "Each link traversal and element comparison has its own step",
+  "linkedlist.algorithm.mutation":
+    "Neighbor links and first/last change in one consistent frame",
   "PlaybackPanel.synchronization_unconfirmed": "Synchronization unconfirmed",
   "PlaybackPanel.working_snapshot": "Working snapshot",
   "PlaybackPanel.earlier_frame": "Earlier playback frame",
