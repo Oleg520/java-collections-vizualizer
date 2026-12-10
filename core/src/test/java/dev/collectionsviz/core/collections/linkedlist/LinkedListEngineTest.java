@@ -87,4 +87,28 @@ class LinkedListEngineTest {
         }
     }
 
+    @Test void clearRecordsEveryLinkReadAndPhysicalCleanup() {
+        var engine = new LinkedListEngine();
+        engine.execute(element(OperationType.ADD, "a"));
+        engine.execute(element(OperationType.ADD, "b"));
+        var trace = engine.execute(op(OperationType.CLEAR, null, null));
+        assertEquals(2, trace.steps().stream().filter(s -> s.event().equals("LINK_FOLLOWED")).count());
+        var cleared = trace.steps().stream().filter(s -> s.event().equals("NODE_CLEARED")).toList();
+        assertEquals(2, cleared.size());
+        assertNull(cleared.getFirst().snapshot().nodes().getFirst().next());
+        assertEquals(Element.of(null), cleared.getFirst().snapshot().nodes().getFirst().element());
+        assertEquals(0, trace.committed().size());
+    }
+    @Test void maxSizeSearchAndClearProduceBoundedTrace() {
+        var engine = new LinkedListEngine();
+        for (int i = 0; i < 128; i++) engine.execute(element(OperationType.ADD, i));
+        var search = engine.execute(element(OperationType.INDEX_OF, -1));
+        assertEquals(128, search.steps().stream().filter(s -> s.event().equals("ELEMENT_COMPARED")).count());
+        assertEquals(128, search.steps().stream().filter(s -> s.event().equals("LINK_FOLLOWED")).count());
+        assertThrows(InputException.class, () -> engine.execute(element(OperationType.ADD, "overflow")));
+        var clear = engine.execute(op(OperationType.CLEAR, null, null));
+        assertEquals(259, clear.steps().size());
+        assertEquals(0, engine.snapshot().size());
+    }
+
 }

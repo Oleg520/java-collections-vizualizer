@@ -4,6 +4,17 @@ import type { Locale } from "./locale";
 type Pair = readonly [string, string];
 /** Keys describe Java events/variants, never their human-readable message. */
 export const eventMessages = {
+  LINK_FOLLOWED: ["Переход по ссылке", "Follow a link"],
+  NODE_VISITED: ["Выбран узел", "Node selected"],
+  NODE_CLEARED: [
+    "Ссылки и значение узла очищены",
+    "Node links and value cleared",
+  ],
+  NODE_LINKED: ["Узел связан с соседями", "Node linked to its neighbours"],
+  NODE_UNLINKED: [
+    "Узел отсоединён от соседей",
+    "Node unlinked from its neighbours",
+  ],
   OPERATION_STARTED: ["Начало операции", "Operation started"],
   OPERATION_COMPLETED: [
     "Операция завершена; состояние зафиксировано",
@@ -288,6 +299,41 @@ export function eventExplanation(locale: Locale, step: Step): string {
         : `new HashMap(${String(d.initialCapacity ?? "?")})`;
     return `${text}: ${constructor}`;
   }
+  if (
+    step.event === "ELEMENT_COMPARED" &&
+    step.snapshot &&
+    "collection" in step.snapshot &&
+    step.snapshot.collection === "LINKED_LIST"
+  ) {
+    if (step.operation.type === "LAST_INDEX_OF")
+      return locale === "ru"
+        ? "Сравнение справа налево: null или equals"
+        : "Compare right to left using null or equals";
+    return locale === "ru"
+      ? "Сравнение слева направо: null или equals"
+      : "Compare left to right using null or equals";
+  }
+  if (
+    step.event === "LIST_CLEARED" &&
+    step.snapshot &&
+    "collection" in step.snapshot &&
+    step.snapshot.collection === "LINKED_LIST"
+  )
+    return locale === "ru" ? "Все узлы отсоединены" : "All nodes unlinked";
+  if (
+    step.event === "ELEMENT_REPLACED" &&
+    step.snapshot &&
+    "collection" in step.snapshot &&
+    step.snapshot.collection === "LINKED_LIST"
+  )
+    return locale === "ru" ? "Значение узла заменено" : "Node value replaced";
+  if (
+    step.event === "LIST_RESET" &&
+    step.snapshot &&
+    "collection" in step.snapshot &&
+    step.snapshot.collection === "LINKED_LIST"
+  )
+    return locale === "ru" ? "Создан новый LinkedList" : "New LinkedList";
   if (step.event === "LIST_RESET") {
     const capacity = Object.hasOwn(d, "constructor")
       ? d["constructor"]

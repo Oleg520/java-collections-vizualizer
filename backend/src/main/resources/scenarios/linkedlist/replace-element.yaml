@@ -1,0 +1,10 @@
+collection: LINKED_LIST
+id: replace-element
+order: 5
+ru: {title: "Замена элемента", description: "Замена элемента"}
+en: {title: "Replace Element", description: "Replace Element"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: SET_AT, index: 1, element: {type: STRING, value: "C"}}

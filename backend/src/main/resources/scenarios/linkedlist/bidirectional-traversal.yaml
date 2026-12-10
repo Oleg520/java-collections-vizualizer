@@ -1,0 +1,13 @@
+collection: LINKED_LIST
+id: bidirectional-traversal
+order: 2
+ru: {title: "Двунаправленный обход", description: "Двунаправленный обход"}
+en: {title: "Bidirectional Traversal", description: "Bidirectional Traversal"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: ADD, element: {type: STRING, value: "C"}}
+  - {type: ADD, element: {type: STRING, value: "D"}}
+  - {type: GET_AT, index: 0}
+  - {type: GET_AT, index: 3}

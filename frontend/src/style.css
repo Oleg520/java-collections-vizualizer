@@ -3010,3 +3010,67 @@ summary:focus-visible {
     gap: 2px;
   }
 }
+
+.linked-diagram {
+  padding: 1rem;
+  min-width: 0;
+}
+.linked-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  align-items: center;
+}
+.linked-tools button {
+  padding: 0.25rem 0.65rem;
+}
+.linked-scroll {
+  overflow-x: auto;
+  padding: 1rem 0;
+}
+.linked-chain,
+.linked-pair {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+.linked-node-wrap {
+  min-width: 8em;
+}
+.linked-pointers {
+  min-height: 1.5em;
+  color: #638ad5;
+  text-align: center;
+}
+.linked-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  width: 8em;
+  padding: 0.8em;
+  border: 1px solid #7790bb;
+  border-radius: 0.6em;
+  background: #1d2b24;
+  color: #e6f4eb;
+  overflow-wrap: anywhere;
+}
+.linked-node.active,
+.linked-node.selected {
+  outline: 3px solid #5f8ee8;
+}
+.linked-arrows {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding: 0.5em;
+  color: #638ad5;
+}
+.linked-terminal {
+  padding: 0.6em;
+  white-space: nowrap;
+}
+.linked-node.visited {
+  border-color: #5f8ee8;
+  background: #dce8ff;
+  color: #17213a;
+}

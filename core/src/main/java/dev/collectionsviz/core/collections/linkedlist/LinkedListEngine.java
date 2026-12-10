@@ -1,3 +1,28 @@
+/*
+ * Copyright (c) 1997, 2023, Oracle and/or its affiliates. All rights reserved.
+ * DO NOT ALTER OR REMOVE COPYRIGHT NOTICES OR THIS FILE HEADER.
+ *
+ * This code is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License version 2 only, as
+ * published by the Free Software Foundation.  Oracle designates this
+ * particular file as subject to the "Classpath" exception as provided
+ * by Oracle in the LICENSE file that accompanied this code.
+ *
+ * This code is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+ * version 2 for more details (a copy is included in the LICENSE file that
+ * accompanied this code).
+ *
+ * You should have received a copy of the GNU General Public License version
+ * 2 along with this work; if not, write to the Free Software Foundation,
+ * Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
+ *
+ * Please contact Oracle, 500 Oracle Parkway, Redwood Shores, CA 94065 USA
+ * or visit www.oracle.com if you need additional information or have any
+ * questions.
+ */
+
 package dev.collectionsviz.core.collections.linkedlist;
 
 import dev.collectionsviz.core.engine.CollectionEngine;
@@ -24,6 +49,7 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
     private long nextId = 1;
     private Operation current;
     private List<Step<LinkedListSnapshot>> steps;
+    private List<Node> clearingNodes;
 
     private static Object value(Element e) {
         if (e == null || e.type() == null) throw new InputException("ELEMENT_TYPE_REQUIRED", "Укажите тип element");
@@ -75,6 +101,7 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
                 }
                 case GET_FIRST, GET_LAST, REMOVE_FIRST, REMOVE_LAST -> {
                     Node n = (op.type() == OperationType.GET_FIRST || op.type() == OperationType.REMOVE_FIRST) ? first : last;
+                    emit("NODE_VISITED", "traversal", "nodeId", n.id);
                     result = Result.array("ELEMENT", Element.of(n.item), null, null);
                     if (op.type() == OperationType.REMOVE_FIRST || op.type() == OperationType.REMOVE_LAST) unlink(n);
                 }
@@ -96,8 +123,16 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
                     } else result = Result.array("INT", null, null, n == null ? -1 : index);
                 }
                 case CLEAR, RESET -> {
-                    for (Node n = first; n != null;) { Node next = n.next; n.item = null; n.next = null; n.prev = null; n = next; }
-                    first = last = null; size = 0;
+                    clearingNodes = new ArrayList<>();
+                    for (Node n = first; n != null; n = n.next) clearingNodes.add(n);
+                    for (Node n = first; n != null;) {
+                        Node next = n.next;
+                        emit("LINK_FOLLOWED", "traversal", "from", n.id, "to", id(next), "direction", "next");
+                        n.item = null; n.next = null; n.prev = null;
+                        emit("NODE_CLEARED", "mutation", "nodeId", n.id);
+                        n = next;
+                    }
+                    first = last = null; size = 0; clearingNodes = null;
                     emit(op.type() == OperationType.CLEAR ? "LIST_CLEARED" : "LIST_RESET", "mutation");
                     if (op.type() == OperationType.RESET) result = Result.array("RESET", null, null, null);
                 }
@@ -105,7 +140,7 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
             }
             emit("OPERATION_COMPLETED", "operation", "result", result);
             return new Trace<>(LinkedListSnapshot.SCHEMA_VERSION, "LINKED_LIST", op, result, before, List.copyOf(steps), snapshot());
-        } finally { current = null; steps = null; }
+        } finally { current = null; steps = null; clearingNodes = null; }
     }
     @Override public Trace<LinkedListSnapshot> resetForScenario(Integer capacity) {
         if (capacity != null) throw new InputException("LIST_ARGUMENTS", "LinkedList не принимает capacity");
@@ -115,6 +150,7 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
         boolean forward = index < (size >> 1);
         Node n = forward ? first : last;
         int i = forward ? 0 : size - 1;
+        emit("NODE_VISITED", "traversal", "nodeId", n.id, "index", i);
         while (i != index) {
             Node from = n; n = forward ? n.next : n.prev;
             emit("LINK_FOLLOWED", "traversal", "from", from.id, "to", n.id, "direction", forward ? "next" : "prev");
@@ -146,7 +182,11 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
     @Override public LinkedListSnapshot snapshot() { return snapshot("COMMITTED"); }
     private LinkedListSnapshot snapshot(String phase) {
         List<LinkedListSnapshot.Node> nodes = new ArrayList<>();
-        for (Node n = first; n != null; n = n.next) nodes.add(new LinkedListSnapshot.Node(n.id, Element.of(n.item), id(n.prev), id(n.next)));
+        if (clearingNodes != null) {
+            for (Node n : clearingNodes) nodes.add(new LinkedListSnapshot.Node(n.id, Element.of(n.item), id(n.prev), id(n.next)));
+        } else {
+            for (Node n = first; n != null; n = n.next) nodes.add(new LinkedListSnapshot.Node(n.id, Element.of(n.item), id(n.prev), id(n.next)));
+        }
         return new LinkedListSnapshot("LINKED_LIST", phase, size, size, id(first), id(last), List.copyOf(nodes));
     }
 }

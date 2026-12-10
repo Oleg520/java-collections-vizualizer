@@ -185,7 +185,7 @@ describe("registered collection presentation", () => {
     expect(formatResult).toHaveBeenCalledWith(operation, russian);
     expect(formatCaption).toHaveBeenCalledWith(operation, russian);
   });
-  it.each(["LINKED_LIST", "constructor", "toString"])(
+  it.each(["UNKNOWN_LIST", "constructor", "toString"])(
     "rejects unregistered trace collection %s",
     (collection) => {
       expect(() => statePresentation(map, trace(collection))).toThrow(
@@ -195,7 +195,7 @@ describe("registered collection presentation", () => {
   );
   it("rejects an unsupported snapshot instead of rendering HashMap metrics", () => {
     const unknown = {
-      collection: "LINKED_LIST",
+      collection: "UNKNOWN_LIST",
       phase: "COMMITTED",
       size: 0,
       capacity: 0,

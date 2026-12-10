@@ -1,0 +1,10 @@
+collection: LINKED_LIST
+id: clear
+order: 8
+ru: {title: "Очистка", description: "Очистка"}
+en: {title: "Clear", description: "Clear"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: CLEAR}

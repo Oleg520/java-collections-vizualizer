@@ -4,6 +4,7 @@ import { objectId, type NodeSelection } from "../features/hashmap/identity";
 import type { ComponentType, ReactNode } from "react";
 import {
   isArray,
+  isLinked,
   type CollectionType,
   type CollectionSnapshot,
   type Operation,
@@ -18,6 +19,10 @@ import * as hashmap from "../features/hashmap/presentation";
 import { ArrayCommandPanel } from "../features/arraylist/ArrayCommandPanel";
 import { ArrayDiagram } from "../features/arraylist/ArrayDiagram";
 import * as arraylist from "../features/arraylist/presentation";
+
+import { LinkedCommandPanel } from "../features/linkedlist/LinkedCommandPanel";
+import { LinkedDiagram } from "../features/linkedlist/LinkedDiagram";
+import { elementLabel } from "../features/arraylist/presentation";
 
 import type { PlaybackNavigation } from "../playback/useTracePlayback";
 
@@ -99,7 +104,7 @@ export const collectionViews: Record<CollectionType, CollectionView> = {
       navigation,
       playing,
     }) =>
-      isArray(snapshot) ? null : (
+      isArray(snapshot) || isLinked(snapshot) ? null : (
         <Diagram
           state={snapshot}
           trace={trace}
@@ -118,7 +123,97 @@ export const collectionViews: Record<CollectionType, CollectionView> = {
           }
         />
       ),
-    selectedDetails,
+    selectedDetails: (snapshot, id, close, onSelect, t) =>
+      snapshot && isLinked(snapshot)
+        ? undefined
+        : selectedDetails(snapshot, id, close, onSelect, t),
+  },
+  LINKED_LIST: {
+    name: "LinkedList",
+    family: "List",
+    description: (t = russian) => t("linked.description"),
+    sourceUrl:
+      "https://github.com/openjdk/jdk21u/blob/jdk-21.0.5%2B11/src/java.base/share/classes/java/util/LinkedList.java",
+    algorithm: (t = russian) => [
+      ["traversal", "first / last · prev / next", t("linked.traversal")],
+      ["mutation", "prev / next", t("linked.mutation")],
+      ["search", "null / equals", t("linked.search")],
+    ],
+    metrics: (snapshot) =>
+      snapshot && isLinked(snapshot)
+        ? [
+            { label: "size", value: snapshot.size, caption: "LinkedList" },
+            {
+              label: "first",
+              value: snapshot.first === null ? "null" : `#${snapshot.first}`,
+              caption: "first",
+            },
+            {
+              label: "last",
+              value: snapshot.last === null ? "null" : `#${snapshot.last}`,
+              caption: "last",
+            },
+          ]
+        : undefined,
+    resultText: arraylist.resultText,
+    resultCaption: (_trace, t = russian) =>
+      t("collectionViews.operation_executed_by_the_java_engine"),
+    idleCaption: (t = russian) =>
+      t("collectionViews.start_with_add_or_a_scenario"),
+    Commands: LinkedCommandPanel,
+    Diagram: ({ snapshot, step, trace, cursor, selectedId, onSelect }) =>
+      isLinked(snapshot) ? (
+        <LinkedDiagram
+          state={snapshot}
+          step={step}
+          trace={trace}
+          cursor={cursor}
+          selectedId={selectedId}
+          onSelect={onSelect}
+        />
+      ) : null,
+    selectedDetails: (snapshot, selection, close, onSelect, t = russian) => {
+      if (!snapshot || !isLinked(snapshot) || !selection) return undefined;
+      const node = snapshot.nodes.find((n) => n.id === selection.logicalId);
+      if (!node) return undefined;
+      const link = (id: number | null) =>
+        id === null ? (
+          "null"
+        ) : (
+          <button
+            type="button"
+            onClick={() => onSelect?.({ logicalId: id, preferredObjectId: id })}
+          >
+            #{id}
+          </button>
+        );
+      return {
+        title: `Node #${node.id}`,
+        content: (
+          <div>
+            <p>
+              {"item: "}
+              {elementLabel(node.element)}
+            </p>
+            <p>
+              {"prev: "}
+              {link(node.prev)}
+            </p>
+            <p>
+              {"next: "}
+              {link(node.next)}
+            </p>
+            <button
+              type="button"
+              aria-label={t("linked.close")}
+              onClick={close}
+            >
+              ×
+            </button>
+          </div>
+        ),
+      };
+    },
   },
   ARRAY_LIST: {
     name: "ArrayList",

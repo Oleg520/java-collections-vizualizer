@@ -1,0 +1,14 @@
+collection: LINKED_LIST
+id: list-lifecycle
+order: 1
+ru: {title: "Жизненный цикл списка", description: "Жизненный цикл списка"}
+en: {title: "List Lifecycle", description: "List Lifecycle"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD_FIRST, element: {type: STRING, value: "B"}}
+  - {type: ADD_LAST, element: {type: STRING, value: "C"}}
+  - {type: GET_FIRST}
+  - {type: GET_LAST}
+  - {type: REMOVE_FIRST}
+  - {type: REMOVE_LAST}

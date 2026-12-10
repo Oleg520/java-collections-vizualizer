@@ -22,6 +22,7 @@ public final class SnapshotProtocol {
         return switch (collection) {
             case HASH_MAP -> HashMapSnapshot.SCHEMA_VERSION;
             case ARRAY_LIST -> ArrayListSnapshot.SCHEMA_VERSION;
+            case LINKED_LIST -> dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot.SCHEMA_VERSION;
         };
     }
 

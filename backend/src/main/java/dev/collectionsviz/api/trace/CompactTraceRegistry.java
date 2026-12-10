@@ -20,7 +20,8 @@ public final class CompactTraceRegistry {
 
     public static final CompactTraceRegistry STANDARD = new CompactTraceRegistry(List.of(
             new Registration<>(CollectionRegistry.HASH_MAP, CompactTrace::encode),
-            new Registration<>(CollectionRegistry.ARRAY_LIST, CompactArrayTrace::encode)));
+            new Registration<>(CollectionRegistry.ARRAY_LIST, CompactArrayTrace::encode),
+            new Registration<>(CollectionRegistry.LINKED_LIST, dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace::encode)));
 
     public record Registration<S extends Snapshot>(CollectionDefinition<S> definition,
                                                    Function<SessionTrace<S>, ?> encoder) {

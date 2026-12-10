@@ -6,6 +6,9 @@ import dev.collectionsviz.core.collections.hashmap.HashMapSnapshot;
 import dev.collectionsviz.core.collections.arraylist.ArrayListEngine;
 import dev.collectionsviz.core.collections.arraylist.ArrayListSnapshot;
 import dev.collectionsviz.core.engine.CollectionDefinition;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListEngine;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
+import dev.collectionsviz.core.protocol.InputException;
 
 import java.util.*;
 
@@ -18,7 +21,12 @@ public final class CollectionRegistry {
             capacity -> new HashMapEngine(capacity == null ? 0 : capacity));
     public static final CollectionDefinition<ArrayListSnapshot> ARRAY_LIST = new CollectionDefinition<>(
             CollectionType.ARRAY_LIST, ArrayListSnapshot.class, ArrayListEngine::new);
-    public static final CollectionRegistry STANDARD = new CollectionRegistry(List.of(HASH_MAP, ARRAY_LIST));
+    public static final CollectionDefinition<LinkedListSnapshot> LINKED_LIST = new CollectionDefinition<>(
+            CollectionType.LINKED_LIST, LinkedListSnapshot.class, capacity -> {
+                if (capacity != null) throw new InputException("LIST_ARGUMENTS", "LinkedList does not accept capacity");
+                return new LinkedListEngine();
+            });
+    public static final CollectionRegistry STANDARD = new CollectionRegistry(List.of(HASH_MAP, ARRAY_LIST, LINKED_LIST));
 
     private final Map<CollectionType, CollectionDefinition<?>> definitions;
 

@@ -1,5 +1,14 @@
 /** Presentation messages. Keys are stable; values never identify Java operations. */
 export const uiRu = {
+  "linked.close": "Закрыть сведения об узле",
+  "linked.description":
+    "Исследуйте двусвязные узлы, переходы и изменение ссылок.",
+  "linked.operations": "Операции LinkedList",
+  "linked.element_hint":
+    "String, Integer и null различаются; ID сохраняется при замене значения узла.",
+  "linked.traversal": "Обход от ближайшего конца",
+  "linked.mutation": "Изменение связей узлов",
+  "linked.search": "Сравнение значений при поиске",
   "App.skip_to_playback_controls": "К управлению воспроизведением",
   "App.collection": "Коллекция",
   "App.project_source_on_github": "Исходный код проекта на GitHub",
@@ -284,6 +293,15 @@ export const uiRu = {
   "PlaybackPanel.playback_speed": "Скорость воспроизведения",
 } as const;
 export const uiEn: Record<keyof typeof uiRu, string> = {
+  "linked.close": "Close node details",
+  "linked.description":
+    "Explore doubly linked nodes, traversal and link changes.",
+  "linked.operations": "LinkedList operations",
+  "linked.element_hint":
+    "String, Integer and null are distinct; a node keeps its ID when its value changes.",
+  "linked.traversal": "Traverse from the nearer end",
+  "linked.mutation": "Change links between nodes",
+  "linked.search": "Compare values during search",
   "App.skip_to_playback_controls": "Skip to playback controls",
   "App.collection": "Collection",
   "App.project_source_on_github": "Project source on GitHub",

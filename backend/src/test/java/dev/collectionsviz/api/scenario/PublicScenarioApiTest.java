@@ -3,6 +3,8 @@ package dev.collectionsviz.api.scenario;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import dev.collectionsviz.api.trace.arraylist.CompactArrayTrace;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.api.trace.hashmap.CompactTrace;
 import dev.collectionsviz.core.collections.arraylist.ArrayListSnapshot;
 import dev.collectionsviz.core.collections.hashmap.HashMapSnapshot;
@@ -86,9 +88,11 @@ class PublicScenarioApiTest {
         boolean map = definition.collection() == CollectionType.HASH_MAP;
         int sessionCapacity = map ? (Objects.equals(definition.initialCapacity(), 32) ? 64 : 32)
                 : (Objects.equals(definition.initialCapacity(), 5) ? 7 : 5);
+        boolean linked = definition.collection() == CollectionType.LINKED_LIST;
+        var createBody = json.createObjectNode().put("collection", definition.collection().name());
+        if (!linked) createBody.put("initialCapacity", sessionCapacity);
         var created = mvc.perform(post(API + "/sessions").param("snapshotVersion", "2").contentType("application/json")
-                        .content(json.createObjectNode().put("collection", definition.collection().name())
-                                .put("initialCapacity", sessionCapacity).toString()))
+                        .content(createBody.toString()))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsByteArray();
         String id = json.readTree(created).path("id").asText();
         String path = API + "/sessions/" + id;
@@ -103,7 +107,7 @@ class PublicScenarioApiTest {
                         .contentType("application/json").content("{\"expectedRevision\":1}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.sessionId").value(id))
                 .andExpect(jsonPath("$.revision").value(2))
-                .andExpect(jsonPath("$.encoding").value(map ? "node-table-v2" : "array-frames-v1"))
+                .andExpect(jsonPath("$.encoding").value(map ? "node-table-v2" : linked ? "linked-frames-v1" : "array-frames-v1"))
                 .andReturn().getResponse().getContentAsByteArray();
         var committed = state(path);
         assertEquals(2, committed.path("revision").asInt());
@@ -118,6 +122,9 @@ class PublicScenarioApiTest {
             var mapReset = assertInstanceOf(HashMapSnapshot.class, reset);
             assertEquals(0, mapReset.capacity());
             assertEquals(Objects.requireNonNullElse(definition.initialCapacity(), 0), mapReset.threshold());
+        } else if (linked) {
+            var wire = json.readValue(body, CompactLinkedTrace.class);
+            reset = checkTrace(wire.trace(), frame -> new LinkedListSnapshot(frame.collection(), frame.phase(), frame.size(), frame.capacity(), frame.first(), frame.last(), wire.chainPool().get(frame.chainRef()).stream().map(wire.nodePool()::get).toList()), operations, before, committed, test);
         } else {
             var wire = json.readValue(body, CompactArrayTrace.class);
             reset = checkTrace(wire.trace(), frame -> decode(frame, wire), operations, before, committed, test);
@@ -134,7 +141,7 @@ class PublicScenarioApiTest {
         command(path, 2, "{\"type\":\"RESET\"}", 3);
         var userReset = state(path).path("state");
         assertEquals(0, userReset.path("size").asInt());
-        assertEquals(sessionCapacity, userReset.path(map ? "threshold" : "capacity").asInt());
+        assertEquals(linked ? 0 : sessionCapacity, userReset.path(map ? "threshold" : "capacity").asInt());
     }
 
     private <F> Snapshot checkTrace(Trace<F> trace, Function<F, Snapshot> decodeFrame, List<Operation> operations,
@@ -163,7 +170,7 @@ class PublicScenarioApiTest {
         var last = trace.steps().getLast();
         assertEquals(finalFrame, decodeFrame.apply(last.snapshot()));
         assertNotNull(trace.result());
-        if (finalFrame instanceof ArrayListSnapshot) {
+        if (finalFrame instanceof ArrayListSnapshot || finalFrame instanceof LinkedListSnapshot) {
             assertEquals(trace.result(), json.convertValue(last.details().get("result"), Result.class));
         } else {
             assertHashMapResult(trace, last.operation());

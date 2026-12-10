@@ -1,4 +1,7 @@
 export const errorRu = {
+  "validation.LIST_EMPTY": "Список пуст",
+  "validation.LIST_OPERATION": "Операция недоступна для LinkedList",
+  "validation.LIST_ARGUMENTS": "Недопустимые аргументы LinkedList",
   "errors.request":
     "Не удалось выполнить запрос. Обновите состояние перед продолжением.",
   "errors.conflict":
@@ -78,6 +81,9 @@ export const errorRu = {
   "validation.MIN_CAPACITY_REQUIRED": "Укажите minCapacity (Java int)",
 } as const;
 export const errorEn: Record<keyof typeof errorRu, string> = {
+  "validation.LIST_EMPTY": "The list is empty",
+  "validation.LIST_OPERATION": "Operation is unavailable for LinkedList",
+  "validation.LIST_ARGUMENTS": "Invalid LinkedList arguments",
   "errors.request": "The request failed. Refresh the state before continuing.",
   "errors.conflict":
     "State changed. Fetching the current version; the command is not repeated.",

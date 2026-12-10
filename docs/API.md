@@ -370,3 +370,20 @@ limit или закреплённый hashCode). Пример:
 не изменены. Метаданные одинаково передаются в full и compact trace. Клиенты
 должны допускать дополнительные поля details; frontend принимает trace без новых
 полей и использует нейтральное пояснение вместо угадывания варианта алгоритма.
+
+## LinkedList
+
+Создание: `{"collection":"LINKED_LIST"}`; `initialCapacity` не поддерживается.
+Общие методы списка используют команды `ADD`, `ADD_AT`, `GET_AT`, `SET_AT`,
+`REMOVE_AT`, `INDEX_OF`, `CLEAR`, `RESET` с теми же полями `index` и `element`,
+что и ArrayList. Дополнительно доступны `REMOVE_ELEMENT`, `LAST_INDEX_OF`,
+`ADD_FIRST`, `GET_FIRST`, `REMOVE_FIRST`, `ADD_LAST`, `GET_LAST`, `REMOVE_LAST`.
+Типы элементов — STRING, INTEGER и NULL, лимит — 128 узлов. Операции первого и
+последнего элемента пустого списка отклоняются с `LIST_EMPTY`.
+
+Снимок `LINKED_LIST` содержит `first`, `last` и упорядоченные `nodes` с
+устойчивым `id`, `element`, `prev`, `next`. Ссылки представлены ID или null.
+Во время `clear` WORKING-снимок сохраняет физические узлы и промежуточные
+ссылки, поэтому некоторые соседние ссылки могут уже быть очищены. Компактный
+формат `linked-frames-v1` содержит `nodePool`, `chainPool` и `chainRef` кадров;
+full trace содержит полные снимки. Доступны восемь YAML-сценариев.

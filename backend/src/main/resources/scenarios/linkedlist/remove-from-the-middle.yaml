@@ -1,0 +1,11 @@
+collection: LINKED_LIST
+id: remove-from-the-middle
+order: 4
+ru: {title: "Удаление из середины", description: "Удаление из середины"}
+en: {title: "Remove from the Middle", description: "Remove from the Middle"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: ADD, element: {type: STRING, value: "C"}}
+  - {type: REMOVE_AT, index: 1}

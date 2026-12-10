@@ -32,6 +32,7 @@ python3 scripts/package-image.py --jar "$(sh scripts/backend-jar.sh)" \
 | Область | Проверки |
 | --- | --- |
 | HashMap | `HashMapEngineTest`, `HashMapPhysicalIdentityTest`: операции против JDK, инварианты, treeify/resize/split, физическая идентичность, неизменяемость снимков |
+| LinkedList | `LinkedListEngineTest`, `ListContractTest`, public scenario API и компактный decoder: узлы, переходы, очистка и операции общего контракта |
 | ArrayList | `ArrayListEngineTest`, `ArrayListApiTest`: 10 000 seeded операций против JDK, конструкторы/ёмкость, сдвиги, null/duplicates, occurrence IDs, growth buffers, compact round trips |
 | API/сессии | `ApiIntegrationTest`, `ApiLimitsIntegrationTest`, `SessionLifecycleTest`, `SessionStoreTest`, protocol/serialization/admission fixtures: revision, изоляция, TTL, slot reuse, ограничения и отклонение без мутации |
 | Frontend | `api.test.ts`, `sessionConnection.test.ts`: lost response, 409/429/5xx, Retry-After, generic 404, совместимость, очереди и восстановление без автоматического повтора |
@@ -137,3 +138,9 @@ fixture:
 Фикстура фиксирует варианты событий и структурированные параметры.
 `LocalizationEventContractTest` получает их из независимых операций движков.
 Vitest проверяет локализацию этих вариантов для RU и EN.
+
+
+Локальная проба LinkedList на 128 узлах (10.12.2026, один процесс, компактный
+ответ, без сетевой задержки): поиск отсутствующего значения — 258 кадров,
+109122 байта, 6,7 мс; clear — 259 кадров, 168148 байт, 7,6 мс. Это разовая
+диагностическая проба, а не нагрузочный benchmark или гарантия задержки.

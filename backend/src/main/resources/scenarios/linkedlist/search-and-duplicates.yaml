@@ -1,0 +1,13 @@
+collection: LINKED_LIST
+id: search-and-duplicates
+order: 6
+ru: {title: "Поиск и повторы", description: "Поиск и повторы"}
+en: {title: "Search and Duplicates", description: "Search and Duplicates"}
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: INDEX_OF, element: {type: STRING, value: "A"}}
+  - {type: LAST_INDEX_OF, element: {type: STRING, value: "A"}}
+  - {type: REMOVE_ELEMENT, element: {type: STRING, value: "A"}}
