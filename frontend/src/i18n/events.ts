@@ -239,6 +239,21 @@ export const eventMessages = {
     "elementData переключён на новый буфер",
     "elementData switched to the new buffer",
   ],
+  LINKED_START: ["Чтение ссылки на конец списка", "Read a list endpoint"],
+  LINKED_HOP: ["Переход по ссылке", "Follow a link"],
+  LINKED_READ: ["Чтение значения узла", "Read the node value"],
+  LINKED_COMPARED: [
+    "Сравнение значения: null или equals",
+    "Compare the value using null or equals",
+  ],
+  LINKED_REPLACED: ["Значение узла заменено", "Node value replaced"],
+  LINKED_INSERTED: ["Узел связан с соседями", "Node linked to its neighbors"],
+  LINKED_REMOVED: [
+    "Узел отсоединён, соседние ссылки обновлены",
+    "Node unlinked and neighboring links updated",
+  ],
+  LINKED_CLEARED: ["Все узлы отсоединены", "All nodes detached"],
+  LINKED_RESET: ["Создан пустой LinkedList", "Empty LinkedList created"],
 } satisfies Record<string, Pair>;
 export function eventExplanation(locale: Locale, step: Step): string {
   const d = step.details;
@@ -288,6 +303,10 @@ export function eventExplanation(locale: Locale, step: Step): string {
         : `new HashMap(${String(d.initialCapacity ?? "?")})`;
     return `${text}: ${constructor}`;
   }
+  if (step.event === "LINKED_START" && typeof d.endpoint === "string")
+    return `${text} · ${d.endpoint} → ${d.nodeId == null ? "null" : `#${d.nodeId}`}`;
+  if (step.event === "LINKED_HOP" && typeof d.fromNodeId === "number")
+    return `${text} · #${d.fromNodeId}.${d.direction} → ${d.nodeId == null ? "null" : `#${d.nodeId}`}`;
   if (step.event === "LIST_RESET") {
     const capacity = Object.hasOwn(d, "constructor")
       ? d["constructor"]

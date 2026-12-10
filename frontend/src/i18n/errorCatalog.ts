@@ -69,6 +69,10 @@ export const errorRu = {
   "validation.NULL_ELEMENT_VALUE": "NULL не имеет значения",
   "validation.CAPACITY_LIMIT":
     "Учебный лимит capacity: {limit}; вычисленный рост: {capacity}",
+  "validation.LINKED_OPERATION": "Укажите допустимую операцию LinkedList",
+  "validation.LINKED_ARGUMENTS": "LinkedList использует index и element",
+  "validation.LINKED_INITIAL_CAPACITY": "У LinkedList нет начальной ёмкости",
+  "validation.LINKED_EMPTY": "Список пуст",
   "validation.ARRAY_OPERATION": "Укажите допустимую операцию ArrayList",
   "validation.ARRAY_ARGUMENTS":
     "ArrayList использует index и element, а не key/value",
@@ -146,6 +150,10 @@ export const errorEn: Record<keyof typeof errorRu, string> = {
   "validation.NULL_ELEMENT_VALUE": "NULL has no value",
   "validation.CAPACITY_LIMIT":
     "Teaching capacity limit: {limit}; calculated growth: {capacity}",
+  "validation.LINKED_OPERATION": "Specify a supported LinkedList operation",
+  "validation.LINKED_ARGUMENTS": "LinkedList uses index and element",
+  "validation.LINKED_INITIAL_CAPACITY": "LinkedList has no initial capacity",
+  "validation.LINKED_EMPTY": "The list is empty",
   "validation.ARRAY_OPERATION": "Specify a supported ArrayList operation",
   "validation.ARRAY_ARGUMENTS":
     "ArrayList uses index and element, rather than key/value",

@@ -19,7 +19,12 @@ it("has matching nonempty catalogs and identical interpolation parameters", () =
   }
 });
 it("covers every backend validation reason", () => {
-  for (const name of ["hashmap/HashMapEngine", "arraylist/ArrayListEngine"]) {
+  for (const name of [
+    "hashmap/HashMapEngine",
+    "arraylist/ArrayListEngine",
+    "linkedlist/LinkedListEngine",
+    "../protocol/command/Element",
+  ]) {
     for (const match of source(
       `core/src/main/java/dev/collectionsviz/core/collections/${name}.java`,
     ).matchAll(/new InputException\("([A-Z_]+)"/g))

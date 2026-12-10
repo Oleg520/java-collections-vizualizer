@@ -33,12 +33,13 @@ python3 scripts/package-image.py --jar "$(sh scripts/backend-jar.sh)" \
 | --- | --- |
 | HashMap | `HashMapEngineTest`, `HashMapPhysicalIdentityTest`: операции против JDK, инварианты, treeify/resize/split, физическая идентичность, неизменяемость снимков |
 | ArrayList | `ArrayListEngineTest`, `ArrayListApiTest`: 10 000 seeded операций против JDK, конструкторы/ёмкость, сдвиги, null/duplicates, occurrence IDs, growth buffers, compact round trips |
+| LinkedList | `ListContractTest`, `LinkedListEngineTest`, `LinkedListApiTest`, `linkedlist.test.ts`: общие операции против JDK, направление и шаги обхода, стабильность ID, инварианты всех кадров, full/compact, переключение и чтение сессии, перемотка маршрута |
 | API/сессии | `ApiIntegrationTest`, `ApiLimitsIntegrationTest`, `SessionLifecycleTest`, `SessionStoreTest`, protocol/serialization/admission fixtures: revision, изоляция, TTL, slot reuse, ограничения и отклонение без мутации |
 | Frontend | `api.test.ts`, `sessionConnection.test.ts`: lost response, 409/429/5xx, Retry-After, generic 404, совместимость, очереди и восстановление без автоматического повтора |
 | Trace и представление | `arraylist.test.ts`, `hashmap.test.ts`, graph/layout/identity/transitions, `collectionViews.test.ts`, `useTracePlayback.test.ts`, `DetailValue.test.tsx`: malformed refs, физические связи, результаты только на последнем кадре, замена trace, перемотка и повтор полного сценария, сброс и защита от устаревших таймеров |
 | Каталог и executor | `ScenarioCatalogTest`, `ScenarioExecutorTest`: строгая схема, диагностика, порядок, границы trace, аргументы, типизированный null, конструкторы и сохранение ID |
 | Все публичные сценарии | `PublicScenarioApiTest`: определения из YAML, порядок и RU/EN в API, один POST и одна revision, декодирование compact-кадров, GET, конфликт и последующий RESET |
-| JAR | `ScenarioJarIT` в Maven verify: состав архива сверяется с исходными ресурсами, процесс JAR обслуживает обе коллекции и отклоняет удалённые и неизвестные ID |
+| JAR | `ScenarioJarIT` в Maven verify: состав архива сверяется с исходными ресурсами, процесс JAR обслуживает все коллекции и отклоняет удалённые и неизвестные ID |
 | RU/EN | Java localization fixtures и Vitest в `src/i18n`: semantic events, ключи/параметры, fallback, сохранение языка, escaping |
 | Релиз | Python fixtures: точные Git-версии, release gate, manifest, image identity и Docker smoke command; реальный образ проверяет security/runtime |
 
@@ -60,6 +61,9 @@ compact-ответа при большом split. Проверка `bucket-lifec
 
 - HashMap/ArrayList: операции, все сценарии, смена коллекции и конструктора,
   split/treeify, рост буфера, null/empty, результат и ранние кадры воспроизведения.
+- LinkedList: запустить Bidirectional Traversal и сравнить next/prev; перемотать
+  вставку, удаление, замену и clear; проверить ID, переходы по ссылкам
+  в инспекторе, одиночный узел, пустой список, масштаб и прокрутку.
 - `bucket-lifecycle`: девятый сценарий HashMap в RU/EN, ёмкости 0 → 16 → 32 → 64,
   дерево с тремя узлами и переход к списку из двух при удалении K4.
 - Воспроизведение: выполнить две команды подряд, запустив вторую с раннего кадра

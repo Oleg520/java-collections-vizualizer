@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add LinkedList with indexed and deque operations, per-link traversal and comparison
+  steps, an inspectable doubly linked diagram, and eight RU/EN scenarios.
+
 ## 0.4.0
 
 - Remove operation history from the workbench. The player and inspector retain

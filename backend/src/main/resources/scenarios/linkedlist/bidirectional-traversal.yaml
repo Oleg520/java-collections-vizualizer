@@ -1,0 +1,19 @@
+collection: LINKED_LIST
+id: bidirectional-traversal
+order: 2
+ru:
+  title: "Двунаправленный обход"
+  description: "Доступ по индексам с разных концов."
+en:
+  title: "Bidirectional Traversal"
+  description: "Read indices near opposite ends."
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: INTEGER, value: 0}}
+  - {type: ADD, element: {type: INTEGER, value: 1}}
+  - {type: ADD, element: {type: INTEGER, value: 2}}
+  - {type: ADD, element: {type: INTEGER, value: 3}}
+  - {type: ADD, element: {type: INTEGER, value: 4}}
+  - {type: ADD, element: {type: INTEGER, value: 5}}
+  - {type: GET_AT, index: 1}
+  - {type: GET_AT, index: 4}

@@ -25,7 +25,7 @@ class ScenarioJarIT {
     Path temporary;
 
     @Test
-    void releaseJarIncludesTheSourceDefinitionsAndRunsBothCollections() throws Exception {
+    void releaseJarIncludesTheSourceDefinitionsAndRunsEveryCollection() throws Exception {
         var jar = Path.of(System.getProperty("scenario.jar"));
         var sourcePaths = PublicScenarioSources.files().stream().map(PublicScenarioSources.RESOURCES::relativize)
                 .map(path -> "BOOT-INF/classes/" + path.toString().replace(java.io.File.separatorChar, '/'))

@@ -185,7 +185,7 @@ describe("registered collection presentation", () => {
     expect(formatResult).toHaveBeenCalledWith(operation, russian);
     expect(formatCaption).toHaveBeenCalledWith(operation, russian);
   });
-  it.each(["LINKED_LIST", "constructor", "toString"])(
+  it.each(["UNKNOWN", "constructor", "toString"])(
     "rejects unregistered trace collection %s",
     (collection) => {
       expect(() => statePresentation(map, trace(collection))).toThrow(
@@ -193,9 +193,32 @@ describe("registered collection presentation", () => {
       );
     },
   );
+  it("shows size and a typed value for LinkedList", () => {
+    const linked = {
+      collection: "LINKED_LIST",
+      phase: "COMMITTED",
+      size: 1,
+      first: 3,
+      last: 3,
+      nodes: [
+        {
+          id: 3,
+          prev: null,
+          next: null,
+          element: { type: "NULL", value: null },
+        },
+      ],
+    } satisfies CollectionSnapshot;
+    expect(metricValues(linked)).toEqual([["size", 1]]);
+    const operation = trace("LINKED_LIST", {
+      kind: "ELEMENT",
+      element: { type: "NULL", value: null },
+    });
+    expect(statePresentation(linked, operation, 1).result).toBe("null");
+  });
   it("rejects an unsupported snapshot instead of rendering HashMap metrics", () => {
     const unknown = {
-      collection: "LINKED_LIST",
+      collection: "UNKNOWN",
       phase: "COMMITTED",
       size: 0,
       capacity: 0,

@@ -1,4 +1,4 @@
-# JSON API: HashMap snapshots V2
+# JSON API
 
 Базовый путь: `/api/v1`. Машиночитаемая спецификация: [openapi.yml](openapi.yml).
 Все команды принимают `Content-Type: application/json`. Ошибки:
@@ -370,3 +370,41 @@ limit или закреплённый hashCode). Пример:
 не изменены. Метаданные одинаково передаются в full и compact trace. Клиенты
 должны допускать дополнительные поля details; frontend принимает trace без новых
 полей и использует нейтральное пояснение вместо угадывания варианта алгоритма.
+
+## LinkedList V1
+
+Создайте сессию с `collection: "LINKED_LIST"` и `snapshotVersion=1`. Начальная
+ёмкость отсутствует или равна JSON null. Для перехода между коллекциями
+через HTTP reset используется `snapshotVersion=2`. В обоих случаях ответ
+LinkedList содержит `schemaVersion: 1`.
+
+| Методы Java | Operation.type | Аргументы |
+| --- | --- | --- |
+| add(e), add(i,e) | ADD, ADD_AT | element, для ADD_AT также index (0…size) |
+| get(i), set(i,e), remove(i) | GET_AT, SET_AT, REMOVE_AT | index (0…size−1), для SET_AT также element |
+| remove(Object), indexOf(e), lastIndexOf(e) | REMOVE_OBJECT, INDEX_OF, LAST_INDEX_OF | element |
+| addFirst(e), addLast(e) | ADD_FIRST, ADD_LAST | element |
+| getFirst(), getLast(), removeFirst(), removeLast() | GET_FIRST, GET_LAST, REMOVE_FIRST, REMOVE_LAST | — |
+| clear(), учебный reset | CLEAR, RESET | — |
+
+`element` использует общую модель STRING, INTEGER или NULL. Передавайте
+`{"type":"NULL"}` для null, включая поиск и удаление. `REMOVE_OBJECT`
+возвращает boolean и удаляет первое совпадение. `INDEX_OF` и `LAST_INDEX_OF`
+возвращают индекс либо −1. `SET_AT` возвращает прежний элемент. Чтение и
+удаление с концов пустого списка возвращают 400 с `reason=LINKED_EMPTY`.
+Учебный лимит 128 узлов и проверки аргументов срабатывают до мутации и
+изменения revision.
+
+В полном снимке есть `collection`, `phase`, `size`, `first`, `last` и
+массив `nodes` в порядке от first к last. Узел имеет `id`, `element`, `prev`
+и `next`. Все ссылки обозначают ID узлов либо JSON null, включая обе ссылки
+в пустом списке. ID сохраняется при SET_AT и не переиспользуется внутри
+движка после CLEAR или RESET. HTTP reset создаёт новый движок.
+
+Компактный ответ `linked-frames-v1` хранит неизменяемые версии узлов в
+`nodePool` и топологии в `topologyPool`. Каждый кадр содержит `collection`,
+`phase` и индекс `topologyRef`. Топология содержит `size`, `first`,
+`last` и массив индексов `nodeRefs` в `nodePool`. ID указателей
+восстанавливаются без изменений. `LINKED_START` сообщает конец обхода,
+`LINKED_HOP` — исходный узел, направление и цель (включая null),
+`LINKED_COMPARED` — узел, индекс, элемент и результат сравнения.

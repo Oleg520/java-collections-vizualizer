@@ -1498,4 +1498,355 @@
   "details" : {
     "constructor" : 0
   }
+}, {
+  "event" : "LINKED_INSERTED",
+  "operation" : {
+    "type" : "ADD",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1
+  }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "ADD_LAST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_INSERTED",
+  "operation" : {
+    "type" : "ADD_LAST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 2
+  }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "ADD_LAST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "first",
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_COMPARED",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : false,
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_HOP",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "direction" : "next",
+    "fromNodeId" : 1,
+    "nodeId" : 2
+  }
+}, {
+  "event" : "LINKED_COMPARED",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : true,
+    "nodeId" : 2
+  }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "last",
+    "nodeId" : 2
+  }
+}, {
+  "event" : "LINKED_COMPARED",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : false,
+    "nodeId" : 2
+  }
+}, {
+  "event" : "LINKED_HOP",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "direction" : "prev",
+    "fromNodeId" : 2,
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_COMPARED",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : true,
+    "nodeId" : 1
+  }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "GET_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "first",
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_READ",
+  "operation" : {
+    "type" : "GET_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "SET_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "first",
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_READ",
+  "operation" : {
+    "type" : "SET_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_REPLACED",
+  "operation" : {
+    "type" : "SET_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1
+  }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "first",
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_REMOVED",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1
+  }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "first",
+    "nodeId" : 2
+  }
+}, {
+  "event" : "LINKED_HOP",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "direction" : "next",
+    "fromNodeId" : 2,
+    "nodeId" : null
+  }
+}, {
+  "event" : "LINKED_CLEARED",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_RESET",
+  "operation" : {
+    "type" : "RESET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
 } ]

@@ -1,6 +1,10 @@
 import type { Translator } from "./locale";
 export const fieldRu = {
   "field.size": "Размер",
+  "field.endpoint": "Конец списка",
+  "field.fromNodeId": "Исходный узел",
+  "field.previousElement": "Предыдущий элемент",
+
   "field.capacity": "Ёмкость",
   "field.threshold": "Порог",
   "field.loadFactor": "Коэффициент загрузки",
@@ -64,6 +68,10 @@ export const fieldRu = {
 } as const;
 export const fieldEn: Record<keyof typeof fieldRu, string> = {
   "field.size": "Size",
+  "field.endpoint": "List endpoint",
+  "field.fromNodeId": "Source node",
+  "field.previousElement": "Previous element",
+
   "field.capacity": "Capacity",
   "field.threshold": "Threshold",
   "field.loadFactor": "Load factor",

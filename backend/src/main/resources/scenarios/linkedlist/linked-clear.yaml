@@ -1,0 +1,15 @@
+collection: LINKED_LIST
+id: linked-clear
+order: 8
+ru:
+  title: "Очистка"
+  description: "Обход по next при очистке списка."
+en:
+  title: "Clear"
+  description: "Follow next links as the list is cleared."
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: ADD, element: {type: STRING, value: "C"}}
+  - {type: CLEAR}

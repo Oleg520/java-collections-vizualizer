@@ -1,0 +1,18 @@
+collection: LINKED_LIST
+id: search-and-duplicates
+order: 6
+ru:
+  title: "Поиск и дубликаты"
+  description: "Поиск первого и последнего совпадений, удаление первого."
+en:
+  title: "Search and Duplicates"
+  description: "Find the first and last matches, then remove the first."
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: ADD, element: {type: STRING, value: "C"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: INDEX_OF, element: {type: STRING, value: "B"}}
+  - {type: LAST_INDEX_OF, element: {type: STRING, value: "B"}}
+  - {type: REMOVE_OBJECT, element: {type: STRING, value: "B"}}
