@@ -143,6 +143,8 @@ final class ScenarioLoader {
             case ENSURE_CAPACITY -> Set.of("minCapacity");
             case CLEAR, RESET, TRIM_TO_SIZE -> Set.<String>of();
             case SCENARIO -> throw invalid("Nested scenarios are unsupported");
+            case REMOVE_ELEMENT, LAST_INDEX_OF, ADD_FIRST, GET_FIRST, REMOVE_FIRST, ADD_LAST, GET_LAST, REMOVE_LAST ->
+                    throw invalid(type + " is unsupported for " + collection);
         };
         boolean supported = switch (type) {
             case RESET, CLEAR -> true;
