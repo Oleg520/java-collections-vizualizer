@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Update the Jackson dependency family to 2.21.8 to address security advisories
+  affecting JSON processing ([#111](https://github.com/Oleg520/java-collections-vizualizer/issues/111)).
+
 - Refresh the public English and Russian documentation and collection screenshots.
 
 - Include gzip and Zstandard copies of released JavaScript and CSS assets in
