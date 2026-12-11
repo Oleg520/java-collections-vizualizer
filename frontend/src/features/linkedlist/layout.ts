@@ -68,12 +68,13 @@ export function positionsFor(
   const nodes = [...state.nodes].sort(
     (a, b) => positions.get(a.id)!.slot - positions.get(b.id)!.slot,
   );
-  // Keep the old right edge in view while a removal closes its empty slot.
-  const length = Math.max(
-    3,
-    nodes.length,
-    operation?.before?.nodes.length ?? 0,
-  );
+  // The closing animation needs space for the former slot. Empty states
+  // collapse the scroll extent so their endpoint labels stay in view.
+  const closingSlot =
+    state.phase === "COMMITTED" &&
+    nodes.length > 0 &&
+    operation?.before?.nodes.length === nodes.length + 1;
+  const length = Math.max(1, nodes.length + (closingSlot ? 1 : 0));
   return {
     positions,
     nodes,

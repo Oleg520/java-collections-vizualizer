@@ -88,7 +88,10 @@ export function LinkedDiagram({
     box.scrollLeft = x + (card.width * scale) / 2 - box.clientWidth / 2;
   };
 
-  useLayoutEffect(() => follow(focus), [focus, positions, scale]);
+  useLayoutEffect(() => {
+    if (!positions.size && scroller.current) scroller.current.scrollLeft = 0;
+    else follow(focus);
+  }, [focus, positions, scale]);
   useLayoutEffect(() => follow(selected), [selected]);
 
   useLayoutEffect(() => {

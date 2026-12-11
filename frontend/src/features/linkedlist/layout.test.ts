@@ -227,6 +227,35 @@ describe("LinkedList physical layout", () => {
     expect(at(1).positions.get(2)).toEqual(at(0).positions.get(2));
   });
 
+  it("closes the scroll extent when a sought clear frame is empty", () => {
+    const chain = Array.from({ length: 10 }, (_, i) => ({
+      id: i + 1,
+      element,
+      prev: i > 0 ? i : null,
+      next: i < 9 ? i + 2 : null,
+    }));
+    const before = snapshot(chain, "COMMITTED");
+    const stillVisible = snapshot(
+      chain.map((node) => ({ ...node, prev: null, next: null })),
+      "WORKING",
+      null,
+      null,
+    );
+    const settled = snapshot([], "COMMITTED");
+    const frames = [
+      step({ ...before, phase: "WORKING" }, "OPERATION_STARTED"),
+      step(stillVisible, "LINKED_SIZE_WRITTEN"),
+      step(settled, "OPERATION_COMPLETED"),
+    ];
+    const operations = traceOperations({ before, steps: frames } as Trace)!;
+    expect(positionsFor(stillVisible, operations[1]).width).toBe(
+      positionsFor(before).width,
+    );
+    expect(positionsFor(settled, operations[2]).width).toBe(
+      positionsFor(settled).width,
+    );
+  });
+
   it("shows a colored null terminal and one position per endpoint during a write", () => {
     const only = { ...a, next: null };
     const emptyFirst = snapshot([only], "WORKING", null, 1);
