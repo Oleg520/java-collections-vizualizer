@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Modified for Java Collections Visualizer, 2026-11-08 through 2026-12-10:
+// Selected algorithms adapted with validation, occurrence IDs, snapshots
+// and semantic trace events.
 package dev.collectionsviz.core.collections.arraylist;
 
 import dev.collectionsviz.core.protocol.Step;
