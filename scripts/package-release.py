@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Package verified application bytes; no delivery credentials or infrastructure."""
+import gzip
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -33,6 +35,39 @@ def build_manifest(sha, version, api_origin, files):
                       for name, data in files.items()}}
 
 
+def add_frontend_file(archive, name, content):
+    entry = tarfile.TarInfo(name)
+    entry.mode = 0o644
+    entry.size = len(content)
+    archive.addfile(entry, io.BytesIO(content))
+
+
+def package_frontend(dist, destination):
+    with tarfile.open(destination, 'w') as archive:
+        for path in sorted(dist.rglob('*')):
+            if path.is_symlink() or not (path.is_file() or path.is_dir()):
+                raise ValueError('Unexpected frontend output type')
+            if path.is_dir():
+                continue
+            relative = path.relative_to(dist)
+            name = relative.as_posix()
+            content = path.read_bytes()
+            add_frontend_file(archive, name, content)
+            if relative.parts[0] != 'assets' or path.suffix not in ('.js', '.css'):
+                continue
+            for suffix in ('.gz', '.zst'):
+                sidecar = dist / (name + suffix)
+                if sidecar.exists() or sidecar.is_symlink():
+                    raise ValueError(f'Unexpected precompressed frontend output: {name}{suffix}')
+            compressed = io.BytesIO()
+            with gzip.GzipFile(filename='', mode='wb', fileobj=compressed, mtime=0) as stream:
+                stream.write(content)
+            add_frontend_file(archive, name + '.gz', compressed.getvalue())
+            zstd = subprocess.run(['zstd', '-q', '-12', '--single-thread', '-c'], input=content,
+                                  stdout=subprocess.PIPE, check=True, timeout=30)
+            add_frontend_file(archive, name + '.zst', zstd.stdout)
+
+
 def main():
     api_origin = origin(os.environ['VITE_API_URL'])
     version = subprocess.check_output(['sh', 'scripts/require-frontend-release.sh'], cwd=ROOT, text=True).strip()
@@ -50,17 +85,7 @@ def main():
             or any((dist / name).exists() for name in ('404.html', '_redirects', '_worker.js', 'functions'))):
         raise ValueError('Unexpected static SPA output')
     (dist / 'release.json').write_text(json.dumps({'sha': sha, 'version': version}) + '\n')
-    with tarfile.open(output / 'frontend.tar', 'w') as archive:
-        for path in sorted(dist.rglob('*')):
-            if path.is_symlink() or not (path.is_file() or path.is_dir()):
-                raise ValueError('Unexpected frontend output type')
-            if path.is_file():
-                entry = archive.gettarinfo(str(path), str(path.relative_to(dist)))
-                entry.uid = entry.gid = entry.mtime = 0
-                entry.uname = entry.gname = ''
-                entry.mode = 0o644
-                with path.open('rb') as stream:
-                    archive.addfile(entry, stream)
+    package_frontend(dist, output / 'frontend.tar')
     files = {name: (output / name).read_bytes() for name in ('backend.jar', 'frontend.tar')}
     manifest = build_manifest(sha, version, api_origin, files)
     (output / 'release.json').write_text(json.dumps(manifest, sort_keys=True, indent=2) + '\n')

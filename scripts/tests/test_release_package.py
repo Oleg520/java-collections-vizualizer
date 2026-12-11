@@ -1,3 +1,4 @@
+import gzip
 import importlib.util
 import json
 import os
@@ -16,6 +17,53 @@ SPEC.loader.exec_module(package)
 
 
 class ReleasePackageTests(unittest.TestCase):
+    def test_packages_reproducible_assets_and_negotiated_representations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dist = root / 'dist'
+            (dist / 'assets/styles').mkdir(parents=True)
+            originals = {
+                'assets/index-abcd.js': b'export const value = "JCV";\n' * 64,
+                'assets/styles/index-abcd.css': b'.fixture { color: red; }\n' * 64,
+                'assets/logo.svg': b'<svg></svg>',
+                'index.html': b'<!doctype html>',
+            }
+            encoded = ('assets/index-abcd.js', 'assets/styles/index-abcd.css')
+            for name, content in originals.items():
+                (dist / name).write_bytes(content)
+            first = root / 'first.tar'
+            package.package_frontend(dist, first)
+            for name in originals:
+                os.utime(dist / name, (123456789, 123456789))
+            second = root / 'second.tar'
+            package.package_frontend(dist, second)
+            self.assertEqual(first.read_bytes(), second.read_bytes())
+            self.assertEqual(set(originals), {p.relative_to(dist).as_posix()
+                                              for p in dist.rglob('*') if p.is_file()})
+            with tarfile.open(first) as archive:
+                self.assertEqual(set(originals) | {name + suffix for name in encoded
+                                                   for suffix in ('.gz', '.zst')}, set(archive.getnames()))
+                for entry in archive:
+                    self.assertEqual((0, 0, 0, 0o644), (entry.mtime, entry.uid, entry.gid, entry.mode))
+                for name, content in originals.items():
+                    self.assertEqual(content, archive.extractfile(name).read())
+                for name in encoded:
+                    self.assertEqual(originals[name], gzip.decompress(archive.extractfile(name + '.gz').read()))
+                    zstd = archive.extractfile(name + '.zst').read()
+                    decoded = subprocess.run(['zstd', '-q', '-d', '-c'], input=zstd,
+                                             stdout=subprocess.PIPE, check=True, timeout=10)
+                    self.assertEqual(originals[name], decoded.stdout)
+
+    def test_rejects_packager_owned_asset_sidecar(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            assets = root / 'dist/assets'
+            assets.mkdir(parents=True)
+            (assets / 'index.js').write_bytes(b'const value = 1;')
+            (assets / 'index.js.gz').write_bytes(b'unexpected sidecar')
+            with self.assertRaisesRegex(ValueError, 'Unexpected precompressed frontend output'):
+                package.package_frontend(assets.parent, root / 'frontend.tar')
+
     def test_identity_and_digests(self):
         manifest = package.build_manifest('a' * 40, '1.2.3', 'https://api.example.com', {'backend.jar': b'fixture'})
         self.assertEqual(7, manifest['files']['backend.jar']['size'])
