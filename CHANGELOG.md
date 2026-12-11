@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.5.1
+
+- Update Jackson to 2.21.8 and embedded Tomcat to 10.1.62 to address
+  dependency security advisories ([#111](https://github.com/Oleg520/java-collections-vizualizer/issues/111)).
+
 - Refresh the public English and Russian documentation and collection screenshots.
 
 - Include gzip and Zstandard copies of released JavaScript and CSS assets in
