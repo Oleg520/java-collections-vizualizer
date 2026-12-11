@@ -4,7 +4,8 @@
 
 - Add LinkedList with indexed and deque operations and eight RU/EN scenarios.
   Show individual OpenJDK field writes, traversal and comparison steps, and
-  the physical links in intermediate frames.
+  the physical links in intermediate frames. Separate opposing arrows, label
+  null references and distinguish staged and detached nodes.
 - Recover the actual collection and revision after a lost collection-switch
   response. Advertise the LinkedList snapshot capability before writes.
 

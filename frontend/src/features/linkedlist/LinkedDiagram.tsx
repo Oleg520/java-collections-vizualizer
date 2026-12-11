@@ -10,11 +10,15 @@ import {
 } from "../hashmap/transitions";
 import { focusedNode, selection, type NodeSelection } from "./presentation";
 import {
+  canvasHeight,
   card,
-  endpointX,
-  linkPath,
+  endpoints,
+  endpointTargets,
   linksFor,
+  nodePlacements,
+  pointerPosition,
   positionsFor,
+  referenceRoute,
   traceOperations,
   type Position,
 } from "./layout";
@@ -55,11 +59,17 @@ export function LinkedDiagram({
   const interrupted = useRef(false);
   const [zoom, setZoom] = useState(100);
   const operations = useMemo(() => traceOperations(trace), [trace]);
+  const operation = operations?.[cursor];
   const { positions, width } = useMemo(
-    () => positionsFor(state, operations?.[cursor]),
-    [state, operations, cursor],
+    () => positionsFor(state, operation),
+    [state, operation],
+  );
+  const placements = useMemo(
+    () => nodePlacements(state, operation),
+    [state, operation],
   );
   const links = useMemo(() => linksFor(state, step), [state, step]);
+  const pointers = useMemo(() => endpointTargets(links), [links]);
   const focus = focusedNode(step, positions);
   const selected = selectedId?.logicalId;
   const active = focus ?? selected;
@@ -110,8 +120,16 @@ export function LinkedDiagram({
         `[data-linked-id="${id}"]`,
       ),
     }));
+    const isMoving = (id: number | null) => id !== null && moving.has(id);
+    const isEndpointMoving = (field: "first" | "last") =>
+      isMoving(pointers[field]);
     const paths = links.flatMap((link, index) => {
-      if (!moving.has(link.owner ?? -1) && !moving.has(link.target ?? -1))
+      const field = link.field;
+      if (
+        !isMoving(link.owner) &&
+        !isMoving(link.target) &&
+        !((field === "first" || field === "last") && isEndpointMoving(field))
+      )
         return [];
       return [
         {
@@ -119,22 +137,52 @@ export function LinkedDiagram({
           path: canvas.current?.querySelector<SVGPathElement>(
             `[data-link-path="${index}"]`,
           ),
-          label: canvas.current?.querySelector<SVGTextElement>(
-            `[data-link-label="${index}"]`,
+          terminal: canvas.current?.querySelector<SVGGElement>(
+            `[data-link-null="${index}"]`,
           ),
         },
       ];
     });
+    const labels = endpoints.filter(isEndpointMoving).map((field) => ({
+      field,
+      label: canvas.current?.querySelector<SVGGElement>(
+        `[data-pointer-label="${field}"]`,
+      ),
+    }));
+    const shifts = nodes.some(
+      ({ id }) => moving.get(id)?.x !== positions.get(id)?.x,
+    );
+    const lifting =
+      shifts &&
+      nodes.some(({ id }) => moving.get(id)!.y > positions.get(id)!.y);
+    const lowering =
+      shifts &&
+      nodes.some(({ id }) => moving.get(id)!.y < positions.get(id)!.y);
     let animation = 0;
     let running = true;
+    const ease = (fraction: number) => 1 - (1 - fraction) ** 2;
     const draw = (fraction: number) => {
+      // Open the target slot before lifting the new node. When stepping back,
+      // lower it before closing the slot, so edges can use the side gaps.
+      const firstPart = ease(Math.min(1, fraction * 2));
+      const secondPart = ease(Math.max(0, fraction * 2 - 1));
+      const horizontal = lifting
+        ? firstPart
+        : lowering
+          ? secondPart
+          : ease(fraction);
+      const vertical = lifting
+        ? secondPart
+        : lowering
+          ? firstPart
+          : ease(fraction);
       const coordinates = new Map(positions);
       for (const { id, element } of nodes) {
         const old = moving.get(id)!;
         const end = positions.get(id)!;
         const point = {
-          x: old.x + (end.x - old.x) * fraction,
-          y: old.y + (end.y - old.y) * fraction,
+          x: old.x + (end.x - old.x) * horizontal,
+          y: old.y + (end.y - old.y) * vertical,
         };
         coordinates.set(id, point);
         element?.style.setProperty(
@@ -142,15 +190,18 @@ export function LinkedDiagram({
           `translate(${point.x}px, ${point.y}px)`,
         );
       }
-      for (const { link, path, label } of paths) {
-        path?.style.setProperty(
-          "d",
-          `path("${linkPath(link, coordinates) ?? ""}")`,
-        );
-        label?.style.setProperty(
-          "transform",
-          `translateX(${endpointX(link, coordinates) - endpointX(link, positions)}px)`,
-        );
+      for (const { link, path, terminal } of paths) {
+        const route = referenceRoute(link, coordinates, pointers);
+        if (!route) continue;
+        path?.style.setProperty("d", `path("${route.d}")`);
+        if (route.terminal) {
+          const { x, y } = route.terminal;
+          terminal?.style.setProperty("transform", `translate(${x}px, ${y}px)`);
+        }
+      }
+      for (const { field, label } of labels) {
+        const { x, y } = pointerPosition(field, coordinates, pointers);
+        label?.style.setProperty("transform", `translate(${x}px, ${y}px)`);
       }
     };
     const settle = () => {
@@ -158,10 +209,11 @@ export function LinkedDiagram({
       running = false;
       for (const { element } of nodes)
         element?.style.removeProperty("--linked-animated-position");
-      for (const { path, label } of paths) {
+      for (const { path, terminal } of paths) {
         path?.style.removeProperty("d");
-        label?.style.removeProperty("transform");
+        terminal?.style.removeProperty("transform");
       }
+      for (const { label } of labels) label?.style.removeProperty("transform");
     };
     const start = performance.now();
     const tick = (now: number) => {
@@ -173,7 +225,7 @@ export function LinkedDiagram({
         settle();
         return;
       }
-      draw(1 - (1 - fraction) ** 2);
+      draw(fraction);
       animation = requestAnimationFrame(tick);
     };
     draw(0);
@@ -184,7 +236,7 @@ export function LinkedDiagram({
       settle();
       motion.removeEventListener("change", settle);
     };
-  }, [positions, links, trace, cursor, navigation, speed, playing]);
+  }, [positions, links, pointers, trace, cursor, navigation, speed, playing]);
 
   return (
     <section
@@ -241,17 +293,17 @@ export function LinkedDiagram({
       >
         <div
           className="linked-extent"
-          style={{ width: width * scale, height: 278 * scale }}
+          style={{ width: width * scale, height: canvasHeight * scale }}
         >
           <div
             ref={canvas}
             className="linked-canvas"
-            style={{ width, height: 278, scale }}
+            style={{ width, height: canvasHeight, scale }}
           >
             <svg
               className="linked-links"
               width={width}
-              height={278}
+              height={canvasHeight}
               aria-hidden="true"
             >
               <defs>
@@ -274,44 +326,62 @@ export function LinkedDiagram({
                 ))}
               </defs>
               {links.map((link, index) => {
-                const end = link.owner === null;
-                const d = linkPath(link, positions);
+                const route = referenceRoute(link, positions, pointers);
+                if (!route) return null;
                 return (
                   <g
                     key={`${link.field}:${link.owner}:${link.tone === "removed" ? "old" : "current"}`}
                     className={`linked-edge ${link.tone}`}
                     data-field={link.field}
                     data-owner={link.owner}
-                    data-target={link.target}
+                    data-target={link.target ?? "null"}
                   >
-                    {d && (
-                      <path
-                        d={d}
-                        data-link-path={index}
-                        markerEnd={
-                          link.target === null && link.tone === "normal"
-                            ? undefined
-                            : `url(#${marker}-${link.tone})`
-                        }
-                      />
-                    )}
-                    {end && (
-                      <text
-                        x={endpointX(link, positions)}
-                        y="23"
-                        textAnchor="middle"
-                        data-link-label={index}
+                    <path
+                      d={route.d}
+                      data-link-path={index}
+                      markerEnd={
+                        route.terminal
+                          ? undefined
+                          : `url(#${marker}-${link.tone})`
+                      }
+                    />
+                    {route.terminal && (
+                      <g
+                        className="linked-null"
+                        data-link-null={index}
+                        transform={`translate(${route.terminal.x} ${route.terminal.y})`}
                       >
-                        {link.field}
-                        {link.target === null ? " → null" : ""}
-                      </text>
+                        <rect x="-14" y="-7" width="28" height="14" rx="4" />
+                        <text textAnchor="middle" dominantBaseline="central">
+                          null
+                        </text>
+                      </g>
                     )}
+                  </g>
+                );
+              })}
+              {endpoints.map((field) => {
+                const point = pointerPosition(field, positions, pointers);
+                const tone = links.find(
+                  (link) => link.field === field && link.tone !== "removed",
+                )?.tone;
+                return (
+                  <g
+                    key={field}
+                    data-pointer-label={field}
+                    className={`linked-pointer ${tone}`}
+                    transform={`translate(${point.x} ${point.y})`}
+                  >
+                    <rect x="-20" y="-9" width="40" height="18" rx="5" />
+                    <text textAnchor="middle" dominantBaseline="central">
+                      {field}
+                    </text>
                   </g>
                 );
               })}
             </svg>
             <span className="sr-only">
-              {(["first", "last"] as const)
+              {endpoints
                 .map(
                   (field) =>
                     `${field} → ${state[field] === null ? "null" : `#${state[field]}`}`,
@@ -325,6 +395,7 @@ export function LinkedDiagram({
               const point = positions.get(node.id)!;
               const label = elementLabel(node.element);
               const committed = state.phase === "COMMITTED";
+              const placement = placements.get(node.id);
               const itemWrite =
                 step?.event === "LINKED_ITEM_WRITTEN" &&
                 step.details.nodeId === node.id;
@@ -332,7 +403,7 @@ export function LinkedDiagram({
                 <button
                   key={node.id}
                   type="button"
-                  className={`array-cell linked-node ${focus === node.id ? "highlighted" : ""} ${itemWrite ? "item-written" : ""}`}
+                  className={`array-cell linked-node ${placement} ${focus === node.id ? "highlighted" : ""} ${itemWrite ? "item-written" : ""}`}
                   aria-pressed={selected === node.id}
                   aria-label={
                     committed
@@ -341,10 +412,14 @@ export function LinkedDiagram({
                           index,
                           value: label,
                         })
-                      : t("linked.physicalNodeLabel", {
-                          id: node.id,
-                          value: label,
-                        })
+                      : t(
+                          placement === "detached"
+                            ? "linked.detachedNodeLabel"
+                            : placement === "staged"
+                              ? "linked.stagedNodeLabel"
+                              : "linked.physicalNodeLabel",
+                          { id: node.id, value: label },
+                        )
                   }
                   data-linked-id={node.id}
                   style={
