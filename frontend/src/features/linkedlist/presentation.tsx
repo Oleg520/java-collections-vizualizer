@@ -32,6 +32,7 @@ export const algorithm = (t: Translator = russian) => [
   ],
   ["index", "0 ≤ index < size (add: ≤ size)", t("linked.indexNote")],
   ["search", "indexOf / lastIndexOf / remove(Object)", t("linked.searchNote")],
+  ["constructor", "Node(prev, item, next)", t("linked.constructorNote")],
   [
     "mutation",
     "linkFirst / linkLast / linkBefore / unlinkFirst / unlinkLast / unlink / clear",

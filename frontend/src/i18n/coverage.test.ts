@@ -80,21 +80,28 @@ it("covers every real Java fixture variant, ignoring the Russian message", () =>
     const found = fixture.some(
       (s) =>
         s.event === event &&
-        (["TREE_RECOLORED", "UNTREEIFIED"].includes(event)
-          ? detail.startsWith("SPLIT_COUNT_")
-            ? `${s.details.reason}_${s.details.partition}` === detail
-            : s.details.reason === detail
-          : ["NODE_INSERTED", "TREE_DIRECTION"].includes(event)
-            ? s.details.context === detail
-            : event === "TREE_ROTATED"
-              ? s.details.direction === detail
-              : ["CAPACITY_CHECKED", "TREE_BALANCED"].includes(event)
-                ? s.operation.type === detail
-                : detail === "found"
-                  ? s.details.found === true || s.details.equal === true
-                  : false),
+        (detail === "constructor"
+          ? s.stage === detail
+          : ["TREE_RECOLORED", "UNTREEIFIED"].includes(event)
+            ? detail.startsWith("SPLIT_COUNT_")
+              ? `${s.details.reason}_${s.details.partition}` === detail
+              : s.details.reason === detail
+            : ["NODE_INSERTED", "TREE_DIRECTION"].includes(event)
+              ? s.details.context === detail
+              : event === "TREE_ROTATED"
+                ? s.details.direction === detail
+                : ["CAPACITY_CHECKED", "TREE_BALANCED"].includes(event)
+                  ? s.operation.type === detail
+                  : detail === "found"
+                    ? s.details.found === true || s.details.equal === true
+                    : false),
     );
     expect(found, `Missing real Java variant ${variant}`).toBe(true);
+    if (detail === "constructor") {
+      const row = fixture.find((s) => s.event === event && s.stage === detail)!;
+      expect(eventExplanation("ru", row)).toMatch(/^Конструктор Node/);
+      expect(eventExplanation("en", row)).toMatch(/^The Node constructor/);
+    }
   }
 });
 it("uses localized safe fallbacks and grammatical counts", () => {

@@ -39,8 +39,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.Objects;
 import java.util.List;
+import java.util.Objects;
 
 import static dev.collectionsviz.core.protocol.command.OperationType.*;
 
@@ -48,6 +48,7 @@ import static dev.collectionsviz.core.protocol.command.OperationType.*;
 public final class LinkedListEngine implements CollectionEngine<LinkedListSnapshot> {
     public static final int MAX_SIZE = 128;
     private static final String COLLECTION = CollectionType.LINKED_LIST.name();
+    private static final String NODE_CONSTRUCTOR = "constructor";
 
     private static final class Node {
         final long id;
@@ -55,11 +56,8 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
         Node prev;
         Node next;
 
-        Node(long id, Node prev, Object item, Node next) {
+        Node(long id) {
             this.id = id;
-            this.prev = prev;
-            this.item = item;
-            this.next = next;
         }
     }
 
@@ -215,10 +213,14 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
     }
 
     private Node allocate(Node prev, Object item, Node next) {
-        var node = new Node(nextId++, prev, item, next);
+        var node = new Node(nextId++);
         recordNode(node);
-        emit("LINKED_NODE_CREATED", "mutation", "Создан узел", "nodeId", node.id,
-                "prev", id(prev), "next", id(next), "element", Element.of(item));
+        emit("LINKED_NODE_CREATED", NODE_CONSTRUCTOR, "Выделен узел с полями null",
+                "nodeId", node.id, "successorId", id(next));
+        // OpenJDK Node assigns these fields in this order before publishing the node.
+        writeItem(node, item, NODE_CONSTRUCTOR);
+        writeReference(node, Reference.NEXT, next, NODE_CONSTRUCTOR);
+        writeReference(node, Reference.PREV, prev, NODE_CONSTRUCTOR);
         return node;
     }
 
@@ -280,6 +282,10 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
     }
 
     private void writeReference(Node owner, Reference field, Node target) {
+        writeReference(owner, field, target, "mutation");
+    }
+
+    private void writeReference(Node owner, Reference field, Node target, String stage) {
         var previous = switch (field) {
             case FIRST -> first;
             case LAST -> last;
@@ -295,17 +301,21 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
         }
         changed = true;
         if (owner != null) recordNode(owner);
-        emit("LINKED_REFERENCE_WRITTEN", "mutation", "Изменена ссылка",
+        emit("LINKED_REFERENCE_WRITTEN", stage, "Изменена ссылка",
                 "nodeId", id(owner), "field", field.name().toLowerCase(java.util.Locale.ROOT),
                 "previousTargetId", id(previous), "targetId", id(target));
     }
 
     private void writeItem(Node node, Object item) {
+        writeItem(node, item, "mutation");
+    }
+
+    private void writeItem(Node node, Object item, String stage) {
         var old = node.item;
         node.item = item;
         if (Objects.equals(old, item)) return;
         recordNode(node);
-        emit("LINKED_ITEM_WRITTEN", "mutation", "Изменено значение узла", "nodeId", node.id,
+        emit("LINKED_ITEM_WRITTEN", stage, "Изменено значение узла", "nodeId", node.id,
                 "previousElement", Element.of(old), "element", Element.of(item));
     }
 

@@ -133,49 +133,136 @@ it("decodes physical states, preserves header changes and requires a complete co
   expect(() => decodeTrace(response)).toThrow();
 });
 
-it("keeps existing coordinates during insertion and renders removed and new links independently", () => {
+it("keeps the allocation slot stable as compact frames initialize the new node", () => {
   const response = wire();
   const { trace, topologyPool, nodePool } = response;
+  const empty: LinkedNode = {
+    id: 10,
+    prev: null,
+    next: null,
+    element: { type: "NULL", value: null },
+  };
+  const valued: LinkedNode = {
+    ...empty,
+    element: { type: "INTEGER", value: "9" },
+  };
+  const forward = { ...valued, next: 4 };
+  const linked = { ...forward, prev: 8 };
   nodePool.push(
-    { id: 10, prev: 8, next: 4, element: { type: "INTEGER", value: "9" } },
+    empty,
+    valued,
+    forward,
+    linked,
     { ...nodePool[1], prev: 10 },
     { ...nodePool[0], next: 10 },
   );
-  topologyPool.push(
-    { size: 2, first: 8, last: 4, nodeRefs: [0, 1, 2] },
-    { size: 2, first: 8, last: 4, nodeRefs: [0, 3, 2] },
-    { size: 3, first: 8, last: 4, nodeRefs: [4, 2, 3] },
-  );
-  trace.steps[1] = {
-    ...trace.steps[1],
-    event: "LINKED_NODE_CREATED",
-    details: { nodeId: 10, next: 4 },
-    snapshot: { ...trace.steps[1].snapshot, topologyRef: 1 },
-  };
-  trace.steps[2] = {
-    ...trace.steps[2],
-    event: "LINKED_REFERENCE_WRITTEN",
-    details: { nodeId: 4, field: "prev", previousTargetId: 8, targetId: 10 },
-    snapshot: { ...trace.steps[2].snapshot, topologyRef: 2 },
-  };
-  trace.steps[4].snapshot = { ...trace.steps[4].snapshot, topologyRef: 3 };
-  trace.committed = trace.steps[4].snapshot;
+  for (const nodeRefs of [
+    [0, 1, 2],
+    [0, 1, 3],
+    [0, 1, 4],
+    [0, 1, 5],
+    [0, 6, 5],
+    [7, 6, 5],
+  ])
+    topologyPool.push({ size: 2, first: 8, last: 4, nodeRefs });
+  topologyPool.push({ size: 3, first: 8, last: 4, nodeRefs: [7, 5, 6] });
+  const operation = {
+    type: "ADD_AT",
+    index: 1,
+    element: valued.element,
+    key: null,
+    value: null,
+  } as const;
+  const start = trace.steps[0];
+  const frames = [
+    { event: "OPERATION_STARTED", details: {}, stage: "operation" },
+    {
+      event: "LINKED_NODE_CREATED",
+      details: { nodeId: 10, successorId: 4 },
+      stage: "constructor",
+    },
+    {
+      event: "LINKED_ITEM_WRITTEN",
+      details: {
+        nodeId: 10,
+        previousElement: empty.element,
+        element: valued.element,
+      },
+      stage: "constructor",
+    },
+    {
+      event: "LINKED_REFERENCE_WRITTEN",
+      details: {
+        nodeId: 10,
+        field: "next",
+        previousTargetId: null,
+        targetId: 4,
+      },
+      stage: "constructor",
+    },
+    {
+      event: "LINKED_REFERENCE_WRITTEN",
+      details: {
+        nodeId: 10,
+        field: "prev",
+        previousTargetId: null,
+        targetId: 8,
+      },
+      stage: "constructor",
+    },
+    {
+      event: "LINKED_REFERENCE_WRITTEN",
+      details: { nodeId: 4, field: "prev", previousTargetId: 8, targetId: 10 },
+      stage: "mutation",
+    },
+    {
+      event: "LINKED_REFERENCE_WRITTEN",
+      details: { nodeId: 8, field: "next", previousTargetId: 4, targetId: 10 },
+      stage: "mutation",
+    },
+    {
+      event: "LINKED_SIZE_WRITTEN",
+      details: { previousSize: 2, size: 3 },
+      stage: "mutation",
+    },
+    { event: "OPERATION_COMPLETED", details: {}, stage: "operation" },
+  ];
+  trace.operation = operation;
+  trace.steps = frames.map(({ event, details, stage }, index) => ({
+    ...start,
+    operation,
+    event,
+    details,
+    stage,
+    index,
+    snapshot: {
+      ...start.snapshot,
+      phase: index === 8 ? "COMMITTED" : "WORKING",
+      topologyRef: Math.min(index, 7),
+    },
+  }));
+  trace.committed = trace.steps[8].snapshot;
   const decoded = decodeTrace(response).trace;
   const operations = traceOperations(decoded)!;
   const before = decoded.before;
-  const working = decoded.steps[2].snapshot;
   const end = decoded.committed;
-  if (!isLinked(before) || !isLinked(working) || !isLinked(end))
+  if (!isLinked(before) || !isLinked(end))
     throw new Error("expected LinkedList");
   const original = positionsFor(before).positions;
-  const during = positionsFor(working, operations[2]).positions;
-  const after = positionsFor(end, operations[4]).positions;
-  expect(during.get(8)).toEqual(original.get(8));
-  expect(during.get(10)).toEqual(original.get(4));
-  expect(during.get(4)!.x).toBeGreaterThan(original.get(4)!.x);
-  expect(after).toEqual(during);
+  const after = positionsFor(end).positions;
+  expect(after.get(10)).toEqual(original.get(4));
+  expect(after.get(4)!.x).toBeGreaterThan(original.get(4)!.x);
+  for (const [offset, expected] of [empty, valued, forward, linked].entries()) {
+    const index = offset + 1;
+    const frame = decoded.steps[index].snapshot;
+    if (!isLinked(frame)) throw new Error("expected LinkedList");
+    expect(frame.nodes.find((n) => n.id === 10)).toBe(expected);
+    expect(positionsFor(frame, operations[index]).positions).toEqual(after);
+  }
+  const rewrite = decoded.steps[5];
+  if (!isLinked(rewrite.snapshot)) throw new Error("expected LinkedList");
   expect(
-    linksFor(working, decoded.steps[2]).filter(
+    linksFor(rewrite.snapshot, rewrite).filter(
       (link) => link.tone !== "normal",
     ),
   ).toEqual([

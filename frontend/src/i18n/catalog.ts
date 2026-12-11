@@ -29,6 +29,8 @@ export const ru = {
     "Проверка допустимого индекса и чтение значения найденного узла.",
   "linked.searchNote":
     "indexOf и remove(Object) идут от first, lastIndexOf идёт от last. null сравнивается отдельно.",
+  "linked.constructorNote":
+    "Поля нового узла равны null. Конструктор записывает item, next и prev по порядку.",
   "linked.mutationNote":
     "Кадр показывает согласованные изменения ссылок, концов цепочки или значения.",
 
@@ -105,6 +107,8 @@ export const en: Catalog = {
     "Validate the index and read the value of the located node.",
   "linked.searchNote":
     "indexOf and remove(Object) start at first, lastIndexOf starts at last. Null uses a separate comparison.",
+  "linked.constructorNote":
+    "A new node starts with null fields. The constructor writes item, next, and prev in order.",
   "linked.mutationNote":
     "A consistent frame shows changes to links, endpoints, or the value.",
 

@@ -415,7 +415,12 @@ HTTP reset создаёт новый движок.
 `LINKED_HOP` — исходный узел, направление и цель (включая null),
 `LINKED_COMPARED` — узел, индекс, элемент и результат сравнения.
 
-`LINKED_NODE_CREATED` передаёт поля нового узла после конструктора.
+`LINKED_NODE_CREATED` показывает новый узел с полями `item`, `next` и `prev`,
+равными null. В деталях кадра `successorId` обозначает узел после будущего
+места вставки или null для хвоста. Фактические ссылки содержатся в снимке.
+Кадры стадии `constructor` показывают записи `item`, `next` и `prev` в
+этом порядке. Присваивания null → null пропускаются.
+
 `LINKED_REFERENCE_WRITTEN` передаёт `field`, `nodeId` (null для first и last),
 `previousTargetId` и `targetId`. `LINKED_ITEM_WRITTEN` сообщает ID узла,
 прежнее и новое значения, а `LINKED_SIZE_WRITTEN` — `previousSize` и `size`.

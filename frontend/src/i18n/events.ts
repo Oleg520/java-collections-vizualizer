@@ -246,9 +246,20 @@ export const eventMessages = {
     "Сравнение значения: null или equals",
     "Compare the value using null or equals",
   ],
-  LINKED_NODE_CREATED: ["Создан узел", "Allocate a node"],
+  LINKED_NODE_CREATED: [
+    "Выделен узел с полями null",
+    "Allocate a node with null fields",
+  ],
   LINKED_REFERENCE_WRITTEN: ["Изменена ссылка", "Write a reference"],
   LINKED_ITEM_WRITTEN: ["Изменено значение узла", "Write the node value"],
+  "LINKED_ITEM_WRITTEN.constructor": [
+    "Конструктор Node присваивает item",
+    "The Node constructor assigns item",
+  ],
+  "LINKED_REFERENCE_WRITTEN.constructor": [
+    "Конструктор Node присваивает ссылку",
+    "The Node constructor assigns a reference",
+  ],
   LINKED_SIZE_WRITTEN: ["Изменён размер списка", "Write the list size"],
   LINKED_RESET: ["Создан пустой LinkedList", "Empty LinkedList created"],
 } satisfies Record<string, Pair>;
@@ -280,7 +291,7 @@ export function eventExplanation(locale: Locale, step: Step): string {
                     ? step.operation.type
                     : "";
   const messages: Record<string, Pair> = eventMessages;
-  const variantKey = `${step.event}.${String(variant)}`;
+  const variantKey = `${step.event}.${step.stage === "constructor" ? step.stage : String(variant)}`;
   const pair = Object.hasOwn(messages, variantKey)
     ? messages[variantKey]
     : Object.hasOwn(messages, step.event)

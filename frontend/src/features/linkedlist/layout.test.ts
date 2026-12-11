@@ -17,6 +17,12 @@ const element = { type: "STRING", value: "A" } as const;
 const a: LinkedNode = { id: 1, prev: null, next: 2, element };
 const b: LinkedNode = { id: 2, prev: 1, next: null, element };
 const x: LinkedNode = { id: 3, prev: 1, next: 2, element };
+const uninitialized: LinkedNode = {
+  id: 3,
+  prev: null,
+  next: null,
+  element: { type: "NULL", value: null },
+};
 
 function snapshot(
   nodes: LinkedNode[],
@@ -92,19 +98,17 @@ describe("LinkedList physical layout", () => {
     "opens a slot before $successor from allocation until commit and on rewind",
     ({ successor, order }) => {
       const before = snapshot([a, b], "COMMITTED");
-      const allocated = snapshot(
-        [a, b, { ...x, next: successor }],
-        "WORKING",
-        1,
-        2,
-      );
+      const allocated = snapshot([a, b, uninitialized], "WORKING", 1, 2);
       const settled = snapshot(
         order.map((id) => allocated.nodes.find((n) => n.id === id)!),
         "COMMITTED",
       );
       const frames = [
         step({ ...before, phase: "WORKING" }, "OPERATION_STARTED"),
-        step(allocated, "LINKED_NODE_CREATED", { nodeId: 3, next: successor }),
+        step(allocated, "LINKED_NODE_CREATED", {
+          nodeId: 3,
+          successorId: successor,
+        }),
         step(allocated, "LINKED_REFERENCE_WRITTEN"),
         step(settled, "OPERATION_COMPLETED"),
       ];
@@ -126,7 +130,13 @@ describe("LinkedList physical layout", () => {
 
   it("makes both physical bypasses visible before, during and after a middle insert", () => {
     const before = snapshot([a, b], "COMMITTED");
-    const allocated = snapshot([a, b, x], "WORKING", 1, 2);
+    const allocated = snapshot([a, b, uninitialized], "WORKING", 1, 2);
+    const itemWritten = {
+      ...allocated,
+      nodes: [a, b, { ...uninitialized, element }],
+    };
+    const nextWritten = { ...allocated, nodes: [a, b, { ...x, prev: null }] };
+    const prevWritten = { ...allocated, nodes: [a, b, x] };
     const rewrotePrev = { ...allocated, nodes: [a, { ...b, prev: 3 }, x] };
     const rewroteNext = {
       ...rewrotePrev,
@@ -138,7 +148,20 @@ describe("LinkedList physical layout", () => {
     );
     const steps = [
       step({ ...before, phase: "WORKING" }, "OPERATION_STARTED"),
-      step(allocated, "LINKED_NODE_CREATED", { nodeId: 3, next: 2 }),
+      step(allocated, "LINKED_NODE_CREATED", { nodeId: 3, successorId: 2 }),
+      step(itemWritten, "LINKED_ITEM_WRITTEN", { nodeId: 3 }),
+      step(nextWritten, "LINKED_REFERENCE_WRITTEN", {
+        nodeId: 3,
+        field: "next",
+        previousTargetId: null,
+        targetId: 2,
+      }),
+      step(prevWritten, "LINKED_REFERENCE_WRITTEN", {
+        nodeId: 3,
+        field: "prev",
+        previousTargetId: null,
+        targetId: 1,
+      }),
       step(rewrotePrev, "LINKED_REFERENCE_WRITTEN", {
         nodeId: 2,
         field: "prev",
@@ -162,29 +185,41 @@ describe("LinkedList physical layout", () => {
     expect(at(0)("next", 1, 2)?.d).toContain("H");
     expectBypass(at(1)("next", 1, 2)!, "next");
     expectBypass(at(1)("prev", 2, 1)!, "prev");
-    expect(at(1)("next", 3, 2)).toMatchObject({
+    for (const index of [1, 2]) {
+      expect(at(index)("next", 3, 2)).toBeUndefined();
+      expect(at(index)("prev", 3, 1)).toBeUndefined();
+      expect(linksFor(steps[index].snapshot, steps[index])).toEqual(
+        expect.arrayContaining([
+          { field: "next", owner: 3, target: null, tone: "normal" },
+          { field: "prev", owner: 3, target: null, tone: "normal" },
+        ]),
+      );
+    }
+    expect(at(3)("next", 3, 2)).toMatchObject({
       tone: "added",
       d: expect.stringContaining("H"),
     });
-    expect(at(1)("prev", 3, 1)).toMatchObject({
+    expect(at(3)("prev", 3, 1)).toBeUndefined();
+    expect(at(4)("next", 3, 2)?.tone).toBe("normal");
+    expect(at(4)("prev", 3, 1)).toMatchObject({
       tone: "added",
       d: expect.stringContaining("H"),
     });
-    expect(at(2)("prev", 2, 1)?.tone).toBe("removed");
-    expectBypass(at(2)("prev", 2, 1)!, "prev");
-    expect(at(2)("prev", 2, 3)).toMatchObject({
+    expect(at(5)("prev", 2, 1)?.tone).toBe("removed");
+    expectBypass(at(5)("prev", 2, 1)!, "prev");
+    expect(at(5)("prev", 2, 3)).toMatchObject({
       tone: "added",
       d: expect.stringContaining("H"),
     });
-    expect(at(3)("next", 1, 2)?.tone).toBe("removed");
-    expectBypass(at(3)("next", 1, 2)!, "next");
-    expect(at(3)("next", 1, 3)).toMatchObject({
+    expect(at(6)("next", 1, 2)?.tone).toBe("removed");
+    expectBypass(at(6)("next", 1, 2)!, "next");
+    expect(at(6)("next", 1, 3)).toMatchObject({
       tone: "added",
       d: expect.stringContaining("H"),
     });
-    expect(at(4)("next", 1, 2)).toBeUndefined();
-    expect(at(4)("prev", 2, 3)?.d).toContain("H");
-    expect(at(1)("next", 1, 2)?.d).toBe(at(3)("next", 1, 2)?.d);
+    expect(at(7)("next", 1, 2)).toBeUndefined();
+    expect(at(7)("prev", 2, 3)?.d).toContain("H");
+    expect(at(1)("next", 1, 2)?.d).toBe(at(6)("next", 1, 2)?.d);
   });
 
   it("keeps a removed node in its slot until commit and then closes the gap", () => {
@@ -318,14 +353,14 @@ describe("LinkedList physical layout", () => {
   it("distinguishes staged and detached nodes using only physical pointers", () => {
     const before = snapshot([a, b], "COMMITTED");
     const working = snapshot(
-      [{ ...a, next: null, prev: null }, { ...b, prev: null }, x],
+      [{ ...a, next: null, prev: null }, { ...b, prev: null }, uninitialized],
       "WORKING",
       1,
       2,
     );
     const allocation = step(working, "LINKED_NODE_CREATED", {
       nodeId: 3,
-      next: 2,
+      successorId: 2,
     });
     const frames = [
       step({ ...before, phase: "WORKING" }, "OPERATION_STARTED"),

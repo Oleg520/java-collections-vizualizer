@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -23,10 +25,11 @@ class LinkedListApiTest {
 
     @Autowired MockMvc mvc;
 
-    @Test
-    void fullAndCompactProduceIdenticalSnapshotsAndMetadata() throws Exception {
-        var full = play("full");
-        var wire = json.treeToValue(play("compact"), CompactLinkedTrace.class);
+    @ParameterizedTest
+    @CsvSource({"linked-clear, 0", "insert-in-the-middle, 4"})
+    void fullAndCompactProduceIdenticalSnapshotsAndMetadata(String scenario, int size) throws Exception {
+        var full = play(scenario, "full");
+        var wire = json.treeToValue(play(scenario, "compact"), CompactLinkedTrace.class);
         assertEquals("linked-frames-v1", wire.encoding());
         assertEquals(1, wire.schemaVersion());
         var trace = full.path("trace");
@@ -38,6 +41,7 @@ class LinkedListApiTest {
             var expected = trace.path("steps").get(step.index());
             assertEquals(expected.path("snapshot"), tree(decode(step.snapshot(), wire)));
             assertEquals(expected.path("event").asText(), step.event());
+            assertEquals(expected.path("stage").asText(), step.stage());
             assertEquals(expected.path("details"), json.valueToTree(step.details()));
         }
         assertTrue(wire.topologyPool().size() < wire.trace().steps().size());
@@ -51,7 +55,7 @@ class LinkedListApiTest {
                     wire.topologyPool().get(write.snapshot().topologyRef()).nodeRefs());
         }
         var end = wire.trace().committed();
-        assertEquals(0, wire.topologyPool().get(end.topologyRef()).size());
+        assertEquals(size, wire.topologyPool().get(end.topologyRef()).size());
     }
 
     @Test
@@ -110,10 +114,10 @@ class LinkedListApiTest {
         return json.readTree(json.writeValueAsBytes(value));
     }
 
-    private JsonNode play(String encoding) throws Exception {
+    private JsonNode play(String scenario, String encoding) throws Exception {
         String id = create("LINKED_LIST");
         return json.readTree(mvc.perform(post(API + "/" + id
-                        + "/scenarios/linked-clear?snapshotVersion=1&encoding=" + encoding)
+                        + "/scenarios/" + scenario + "?snapshotVersion=1&encoding=" + encoding)
                         .contentType("application/json").content("{\"expectedRevision\":0}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.revision").value(1))
                 .andReturn().getResponse().getContentAsByteArray());

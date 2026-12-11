@@ -36,10 +36,11 @@ class LocalizationEventContractTest {
             }
             if (step.event().startsWith("LINKED_"))
                 for (String field : List.of("endpoint", "fromNodeId", "nodeId", "field",
-                        "previousTargetId", "targetId", "previousSize", "size"))
+                        "previousTargetId", "targetId", "previousSize", "size", "successorId"))
                     if (step.details().containsKey(field)) details.put(field, step.details().get(field));
             var row = new LinkedHashMap<String, Object>();
             row.put("event", step.event());
+            if (step.stage().equals("constructor")) row.put("stage", step.stage());
             // Operation type selects semantics; arbitrary user data is tested separately in frontend.
             row.put("operation", new Operation(step.operation().type(), null, null));
             row.put("details", details);
@@ -112,6 +113,7 @@ class LocalizationEventContractTest {
         for (var operation : List.of(
                 Operation.array(ADD, null, Element.of(null), null),
                 Operation.array(ADD_LAST, null, Element.of("x"), null),
+                Operation.array(ADD_AT, 1, Element.of("middle"), null),
                 Operation.array(INDEX_OF, null, Element.of("x"), null),
                 Operation.array(LAST_INDEX_OF, null, Element.of(null), null),
                 Operation.array(GET_AT, 0, null, null),

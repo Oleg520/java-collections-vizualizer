@@ -36,10 +36,13 @@ export function traceOperations(trace?: Trace) {
     if (step.event === "OPERATION_STARTED")
       operation = { before: before && isLinked(before) ? before : undefined };
     if (step.event === "LINKED_NODE_CREATED") {
-      const { nodeId, next } = step.details;
+      const { nodeId, successorId, next } = step.details;
+      const successor = successorId === undefined ? next : successorId;
       const nodes = operation.before?.nodes ?? [];
       const slot =
-        next === null ? nodes.length : nodes.findIndex((n) => n.id === next);
+        successor === null
+          ? nodes.length
+          : nodes.findIndex((n) => n.id === successor);
       if (typeof nodeId === "number" && slot >= 0)
         operation = { ...operation, insertion: { id: nodeId, slot } };
     }
@@ -104,12 +107,9 @@ export function linksFor(state: LinkedSnapshot, step?: Step): Link[] {
       (step?.event === "LINKED_START" && details.endpoint === field) ||
       (step?.event === "LINKED_HOP" &&
         details.direction === field &&
-        details.fromNodeId === owner) ||
-      (step?.event === "LINKED_NODE_CREATED" &&
-        details.nodeId === owner &&
-        target !== null)
+        details.fromNodeId === owner)
     ) {
-      tone = step?.event === "LINKED_NODE_CREATED" ? "added" : "followed";
+      tone = "followed";
     }
     links.push({ field, owner, target, tone });
   };

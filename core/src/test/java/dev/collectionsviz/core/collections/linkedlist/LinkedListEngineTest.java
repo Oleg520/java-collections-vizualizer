@@ -99,22 +99,60 @@ class LinkedListEngineTest {
     }
 
     @Test
+    void constructorRecordsEmptyFrontAndTailInsertionsBeforePublishingLinks() {
+        var empty = run(ADD_FIRST, null, "A");
+        assertConstructor(empty, null, version(1, null, null, null), version(1, "A", null, null));
+        assertEquals(List.of("new#1", "item#1", "first", "last", "size"), writes(empty));
+
+        var prepend = run(ADD_FIRST, null, null);
+        assertConstructor(prepend, 1L, version(2, null, null, null), version(2, null, null, 1L));
+        assertEquals(List.of("new#2", "next#2", "first", "prev#1", "size"), writes(prepend));
+
+        var append = run(ADD_LAST, null, "B");
+        assertConstructor(append, null, version(3, null, null, null), version(3, "B", null, null),
+                version(3, "B", 1L, null));
+        assertEquals(List.of("new#3", "item#3", "prev#3", "last", "next#1", "size"), writes(append));
+    }
+
+    @Test
     void middleInsertionShowsAllocationAndAsymmetricReferencesBeforeSizeChanges() {
         for (String item : List.of("A", "B", "C")) run(ADD, null, item);
         var trace = run(ADD_AT, 1, "X");
-        assertEquals(List.of("new#4", "prev#2", "next#1", "size"), writes(trace));
+        assertConstructor(trace, 2L, version(4, null, null, null), version(4, "X", null, null),
+                version(4, "X", null, 2L), version(4, "X", 1L, 2L));
+        assertEquals(List.of("new#4", "item#4", "next#4", "prev#4", "prev#2", "next#1", "size"), writes(trace));
         var physical = trace.steps().stream().filter(step -> step.stage().equals("mutation")).toList();
-        var allocated = physical.get(0).snapshot();
-        assertEquals(List.of(1L, 2L, 3L, 4L), ids(allocated));
-        assertEquals(3, allocated.size());
-        assertEquals(1L, allocated.nodes().getLast().prev());
-        assertEquals(2L, allocated.nodes().getLast().next());
-        assertEquals(4L, physical.get(1).snapshot().nodes().get(1).prev());
-        assertEquals(2L, physical.get(1).snapshot().nodes().getFirst().next());
-        assertEquals(4L, physical.get(2).snapshot().nodes().getFirst().next());
-        assertEquals(3, physical.get(2).snapshot().size());
-        assertSame(physical.get(2).snapshot().nodes(), physical.get(3).snapshot().nodes());
+        var changedSuccessor = physical.get(0).snapshot();
+        assertEquals(List.of(1L, 2L, 3L, 4L), ids(changedSuccessor));
+        assertEquals(4L, changedSuccessor.nodes().get(1).prev());
+        assertEquals(2L, changedSuccessor.nodes().getFirst().next());
+        assertEquals(4L, physical.get(1).snapshot().nodes().getFirst().next());
+        assertEquals(3, physical.get(1).snapshot().size());
+        assertSame(physical.get(1).snapshot().nodes(), physical.get(2).snapshot().nodes());
         assertEquals(List.of(1L, 4L, 2L, 3L), ids(trace.committed()));
+    }
+
+    private static void assertConstructor(Trace<LinkedListSnapshot> trace, Long successor,
+                                          LinkedListSnapshot.Node... expected) {
+        var before = trace.before();
+        var frames = trace.steps().stream().filter(step -> step.stage().equals("constructor")).toList();
+        assertEquals(expected.length, frames.size());
+        assertEquals("LINKED_NODE_CREATED", frames.getFirst().event());
+        assertEquals(successor, frames.getFirst().details().get("successorId"));
+        for (int i = 0; i < expected.length; i++) {
+            var frame = frames.get(i).snapshot();
+            assertEquals("WORKING", frame.phase());
+            assertEquals(before.size(), frame.size());
+            assertEquals(before.first(), frame.first());
+            assertEquals(before.last(), frame.last());
+            assertEquals(before.nodes(), frame.nodes().subList(0, before.size()));
+            assertEquals(before.size() + 1, frame.nodes().size());
+            assertEquals(expected[i], frame.nodes().getLast());
+        }
+    }
+
+    private static LinkedListSnapshot.Node version(long id, String item, Long prev, Long next) {
+        return new LinkedListSnapshot.Node(id, Element.of(item), prev, next);
     }
 
     @Test
