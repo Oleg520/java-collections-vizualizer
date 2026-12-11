@@ -1,0 +1,15 @@
+collection: LINKED_LIST
+id: insert-in-the-middle
+order: 3
+ru:
+  title: "Вставка в середину"
+  description: "Создание узла и последовательное изменение ссылок соседей."
+en:
+  title: "Insert in the Middle"
+  description: "Allocate a node and update its neighbors one link at a time."
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: STRING, value: "B"}}
+  - {type: ADD, element: {type: STRING, value: "C"}}
+  - {type: ADD_AT, index: 1, element: {type: STRING, value: "X"}}

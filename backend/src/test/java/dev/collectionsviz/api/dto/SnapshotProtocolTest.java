@@ -13,10 +13,14 @@ class SnapshotProtocolTest {
         assertEquals("0", SnapshotProtocol.DEFAULT_REQUEST_VERSION);
         assertEquals(2, SnapshotProtocol.schemaVersion(CollectionType.HASH_MAP));
         assertEquals(1, SnapshotProtocol.schemaVersion(CollectionType.ARRAY_LIST));
+        assertEquals(1, SnapshotProtocol.schemaVersion(CollectionType.LINKED_LIST));
         for (int version : new int[]{Integer.MIN_VALUE, -1, 0, 1, 2, 3, Integer.MAX_VALUE}) {
             for (var collection : CollectionType.values()) {
-                boolean accepted = collection == CollectionType.HASH_MAP ? version == 2
-                        : version == 0 || version == 1 || version == 2;
+                boolean accepted = switch (collection) {
+                    case HASH_MAP -> version == 2;
+                    case ARRAY_LIST -> version == 0 || version == 1 || version == 2;
+                    case LINKED_LIST -> version == 1 || version == 2;
+                };
                 if (accepted) assertDoesNotThrow(() -> SnapshotProtocol.require(version, collection.name()));
                 else {
                     var error = assertThrows(ApiException.class,

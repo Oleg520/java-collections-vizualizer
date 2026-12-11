@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.json.JsonMapper;
 import dev.collectionsviz.core.collections.arraylist.ArrayListEngine;
 import dev.collectionsviz.core.collections.hashmap.HashMapEngine;
 import dev.collectionsviz.core.protocol.Step;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListEngine;
 import dev.collectionsviz.core.protocol.command.KeySpec;
 import dev.collectionsviz.core.protocol.command.Element;
 import dev.collectionsviz.core.protocol.command.KeyType;
@@ -33,8 +34,13 @@ class LocalizationEventContractTest {
                     "initialCapacity", "constructor", "minimumCapacity")) {
                 if (step.details().containsKey(field)) details.put(field, step.details().get(field));
             }
+            if (step.event().startsWith("LINKED_"))
+                for (String field : List.of("endpoint", "fromNodeId", "nodeId", "field",
+                        "previousTargetId", "targetId", "previousSize", "size", "successorId"))
+                    if (step.details().containsKey(field)) details.put(field, step.details().get(field));
             var row = new LinkedHashMap<String, Object>();
             row.put("event", step.event());
+            if (step.stage().equals("constructor")) row.put("stage", step.stage());
             // Operation type selects semantics; arbitrary user data is tested separately in frontend.
             row.put("operation", new Operation(step.operation().type(), null, null));
             row.put("details", details);
@@ -103,7 +109,20 @@ class LocalizationEventContractTest {
         array(array, TRIM_TO_SIZE, null, null, null);
         array(array, CLEAR, null, null, null);
         array(new ArrayListEngine(0), RESET, null, null, null);
-        var actual = json.valueToTree(examples);
+        var linked = new LinkedListEngine();
+        for (var operation : List.of(
+                Operation.array(ADD, null, Element.of(null), null),
+                Operation.array(ADD_LAST, null, Element.of("x"), null),
+                Operation.array(ADD_AT, 1, Element.of("middle"), null),
+                Operation.array(INDEX_OF, null, Element.of("x"), null),
+                Operation.array(LAST_INDEX_OF, null, Element.of(null), null),
+                Operation.array(GET_AT, 0, null, null),
+                Operation.array(SET_AT, 0, Element.of(17), null),
+                Operation.array(REMOVE_FIRST, null, null, null),
+                Operation.array(CLEAR, null, null, null),
+                Operation.array(RESET, null, null, null)))
+            collect(linked.execute(operation).steps());
+        var actual = json.readTree(json.writeValueAsBytes(examples));
         Path fixture = Path.of("src/test/resources/contracts/localization-events.json");
         if (Boolean.getBoolean("updateLocalizationFixtures"))
             Files.writeString(fixture, json.writerWithDefaultPrettyPrinter().writeValueAsString(actual) + "\n");

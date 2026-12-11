@@ -2,6 +2,16 @@ import type { Operation } from "../api/types";
 import { keyLabel, valueLabel } from "../features/hashmap/presentation";
 import { elementLabel } from "../features/arraylist/presentation";
 
+const linkedMethods = {
+  LAST_INDEX_OF: "lastIndexOf",
+  ADD_FIRST: "addFirst",
+  ADD_LAST: "addLast",
+  GET_FIRST: "getFirst",
+  GET_LAST: "getLast",
+  REMOVE_FIRST: "removeFirst",
+  REMOVE_LAST: "removeLast",
+};
+
 export function operationLabel(op: Operation): string {
   const key = op.key ? keyLabel(op.key) : "";
   const element = op.element ? elementLabel(op.element) : "";
@@ -26,6 +36,16 @@ export function operationLabel(op: Operation): string {
       return `remove(${index})`;
     case "INDEX_OF":
       return `indexOf(${element})`;
+    case "REMOVE_OBJECT":
+      return `remove((Object) ${element})`;
+    case "LAST_INDEX_OF":
+    case "ADD_FIRST":
+    case "ADD_LAST":
+    case "GET_FIRST":
+    case "GET_LAST":
+    case "REMOVE_FIRST":
+    case "REMOVE_LAST":
+      return `${linkedMethods[op.type]}(${element})`;
     case "ENSURE_CAPACITY":
       return `ensureCapacity(${op.minCapacity ?? ""})`;
     case "TRIM_TO_SIZE":

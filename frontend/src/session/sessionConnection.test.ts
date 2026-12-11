@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { SessionConnection } from "./sessionConnection";
-import { ApiError } from "../api/api";
+import { ApiError, ApiPreflightError } from "../api/api";
 import type { CollectionType, Session, SessionTrace } from "../api/types/index";
 const session = (
   collection: CollectionType = "HASH_MAP",
@@ -215,7 +215,9 @@ it.each([0, 409, 502, 503])(
     await expect(c.execute(mutation)).rejects.toThrow("uncertain");
     expect(c.needsRefresh).toBe(true);
     expect(c.session?.id).toBe("tab");
-    await expect(c.execute(mutation)).rejects.toMatchObject({ key: "errors.refreshRequired" });
+    await expect(c.execute(mutation)).rejects.toMatchObject({
+      key: "errors.refreshRequired",
+    });
     expect(mutation).toHaveBeenCalledTimes(1);
     await c.refresh();
     expect(c.needsRefresh).toBe(false);
@@ -286,4 +288,48 @@ it("retains the creation failure guard for user intents delayed before queue ent
   expect(t.create).toHaveBeenCalledTimes(1);
   await c.change("ARRAY_LIST", 0, () => true);
   expect(t.create).toHaveBeenCalledTimes(2);
+});
+
+it("does not recover or recreate a slot when the health check fails before POST", async () => {
+  const t = transport();
+  const c = new SessionConnection(t);
+  await c.change("HASH_MAP", undefined, () => true);
+  const original = c.session;
+  for (const [status, code] of [
+    [404, "SESSION_NOT_FOUND"],
+    [503, "ERROR"],
+    [0, "NETWORK_ERROR"],
+  ] as const) {
+    t.reset.mockRejectedValueOnce(
+      new ApiPreflightError(new ApiError("preflight", status, code)),
+    );
+    await expect(
+      c.change("LINKED_LIST", undefined, () => true),
+    ).rejects.toThrow("preflight");
+    expect(c.session).toBe(original);
+    expect(c.needsRefresh).toBe(false);
+  }
+  expect(t.get).not.toHaveBeenCalled();
+  expect(t.create).toHaveBeenCalledTimes(1);
+});
+
+it("refreshes a lost LinkedList switch response without sending a second reset", async () => {
+  const t = transport();
+  const c = new SessionConnection(t);
+  await c.change("ARRAY_LIST", undefined, () => true);
+  t.reset.mockRejectedValueOnce(new ApiError("lost reset", 0, "NETWORK_ERROR"));
+  t.get.mockRejectedValueOnce(new ApiError("offline", 0, "NETWORK_ERROR"));
+  await expect(c.change("LINKED_LIST", undefined, () => true)).rejects.toThrow(
+    "lost reset",
+  );
+  expect(c.needsRefresh).toBe(true);
+  t.get.mockResolvedValueOnce(session("LINKED_LIST", 1));
+  await expect(c.refresh()).resolves.toMatchObject({
+    collection: "LINKED_LIST",
+    revision: 1,
+    id: "tab",
+  });
+  expect(t.get).toHaveBeenLastCalledWith("tab");
+  expect(t.reset).toHaveBeenCalledTimes(1);
+  expect(t.create).toHaveBeenCalledTimes(1);
 });

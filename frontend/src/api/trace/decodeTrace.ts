@@ -1,16 +1,27 @@
 import { ClientError } from "../../i18n/errors";
-import type { SessionTrace, Snapshot } from "../types";
+import type { SessionTrace, Snapshot, Trace } from "../types";
 import {
   decodeHashMapTrace,
   validatePhysicalSnapshot,
   type CompactSessionTrace,
 } from "./hashmap";
 import { decodeArrayTrace, type CompactArrayTrace } from "./arraylist";
+import {
+  decodeLinkedTrace,
+  validateFullLinkedTrace,
+  type CompactLinkedTrace,
+} from "./linkedlist";
+import type { LinkedSnapshot } from "../types";
+export type { CompactLinkedTrace } from "./linkedlist";
 export type { CompactSessionTrace, Frame } from "./hashmap";
 export type { CompactArrayTrace, ArrayFrame } from "./arraylist";
 
 export function decodeTrace(
-  response: SessionTrace | CompactSessionTrace | CompactArrayTrace,
+  response:
+    | SessionTrace
+    | CompactSessionTrace
+    | CompactArrayTrace
+    | CompactLinkedTrace,
 ): SessionTrace {
   if (!("encoding" in response)) {
     if (
@@ -25,8 +36,15 @@ export function decodeTrace(
       );
       validatePhysicalSnapshot(response.trace.committed as Snapshot);
     }
+    if (response.trace.collection === "LINKED_LIST") {
+      if (response.schemaVersion !== 1 || response.trace.schemaVersion !== 1)
+        throw new ClientError("errors.traceVersion");
+      validateFullLinkedTrace(response.trace as Trace<LinkedSnapshot>);
+    }
     return response;
   }
+  if (response.encoding === "linked-frames-v1")
+    return decodeLinkedTrace(response);
   if (response.encoding === "array-frames-v1")
     return decodeArrayTrace(response);
   if (response.encoding === "node-table-v2")

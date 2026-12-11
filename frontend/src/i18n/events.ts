@@ -239,6 +239,29 @@ export const eventMessages = {
     "elementData переключён на новый буфер",
     "elementData switched to the new buffer",
   ],
+  LINKED_START: ["Чтение ссылки на конец списка", "Read a list endpoint"],
+  LINKED_HOP: ["Переход по ссылке", "Follow a link"],
+  LINKED_READ: ["Чтение значения узла", "Read the node value"],
+  LINKED_COMPARED: [
+    "Сравнение значения: null или equals",
+    "Compare the value using null or equals",
+  ],
+  LINKED_NODE_CREATED: [
+    "Выделен узел с полями null",
+    "Allocate a node with null fields",
+  ],
+  LINKED_REFERENCE_WRITTEN: ["Изменена ссылка", "Write a reference"],
+  LINKED_ITEM_WRITTEN: ["Изменено значение узла", "Write the node value"],
+  "LINKED_ITEM_WRITTEN.constructor": [
+    "Конструктор Node присваивает item",
+    "The Node constructor assigns item",
+  ],
+  "LINKED_REFERENCE_WRITTEN.constructor": [
+    "Конструктор Node присваивает ссылку",
+    "The Node constructor assigns a reference",
+  ],
+  LINKED_SIZE_WRITTEN: ["Изменён размер списка", "Write the list size"],
+  LINKED_RESET: ["Создан пустой LinkedList", "Empty LinkedList created"],
 } satisfies Record<string, Pair>;
 export function eventExplanation(locale: Locale, step: Step): string {
   const d = step.details;
@@ -268,7 +291,7 @@ export function eventExplanation(locale: Locale, step: Step): string {
                     ? step.operation.type
                     : "";
   const messages: Record<string, Pair> = eventMessages;
-  const variantKey = `${step.event}.${String(variant)}`;
+  const variantKey = `${step.event}.${step.stage === "constructor" ? step.stage : String(variant)}`;
   const pair = Object.hasOwn(messages, variantKey)
     ? messages[variantKey]
     : Object.hasOwn(messages, step.event)
@@ -288,6 +311,17 @@ export function eventExplanation(locale: Locale, step: Step): string {
         : `new HashMap(${String(d.initialCapacity ?? "?")})`;
     return `${text}: ${constructor}`;
   }
+  if (step.event === "LINKED_START" && typeof d.endpoint === "string")
+    return `${text} · ${d.endpoint} → ${d.nodeId == null ? "null" : `#${d.nodeId}`}`;
+  if (step.event === "LINKED_HOP" && typeof d.fromNodeId === "number")
+    return `${text} · #${d.fromNodeId}.${d.direction} → ${d.nodeId == null ? "null" : `#${d.nodeId}`}`;
+  if (step.event === "LINKED_REFERENCE_WRITTEN") {
+    const owner = d.nodeId === null ? "" : `#${d.nodeId}.`;
+    const target = (id: unknown) => (id === null ? "null" : `#${id}`);
+    return `${text} · ${owner}${d.field}: ${target(d.previousTargetId)} → ${target(d.targetId)}`;
+  }
+  if (step.event === "LINKED_SIZE_WRITTEN")
+    return `${text} · size: ${d.previousSize} → ${d.size}`;
   if (step.event === "LIST_RESET") {
     const capacity = Object.hasOwn(d, "constructor")
       ? d["constructor"]

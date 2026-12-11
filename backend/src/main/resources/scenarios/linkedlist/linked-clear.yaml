@@ -1,0 +1,15 @@
+collection: LINKED_LIST
+id: linked-clear
+order: 8
+ru:
+  title: "Очистка"
+  description: "Сохранение next, очистка узлов и сброс указателей списка."
+en:
+  title: "Clear"
+  description: "Save each next link, clear the nodes and reset the list endpoints."
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: STRING, value: "A"}}
+  - {type: ADD, element: {type: "NULL"}}
+  - {type: ADD, element: {type: STRING, value: "C"}}
+  - {type: CLEAR}

@@ -8,6 +8,9 @@ import dev.collectionsviz.core.collections.hashmap.Bucket;
 import dev.collectionsviz.core.collections.hashmap.HashMapSnapshot;
 import dev.collectionsviz.core.collections.hashmap.NodeView;
 
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
+
 import java.util.List;
 
 public final class CompactTraceDecoders {
@@ -35,5 +38,11 @@ public final class CompactTraceDecoders {
         return new ArrayListSnapshot(f.collection(), f.phase(), f.size(), f.capacity(), f.emptyMode(),
                 f.initialCapacity(), decodeBuffer(f.bufferRef(), t),
                 f.pendingBufferRef() == null ? null : decodeBuffer(f.pendingBufferRef(), t));
+    }
+
+    public static LinkedListSnapshot decode(CompactLinkedTrace.Frame frame, CompactLinkedTrace trace) {
+        var topology = trace.topologyPool().get(frame.topologyRef());
+        return new LinkedListSnapshot(frame.collection(), frame.phase(), topology.size(), topology.first(),
+                topology.last(), topology.nodeRefs().stream().map(trace.nodePool()::get).toList());
     }
 }

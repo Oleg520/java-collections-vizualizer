@@ -1498,4 +1498,833 @@
   "details" : {
     "constructor" : 0
   }
+}, {
+  "event" : "LINKED_NODE_CREATED",
+  "stage" : "constructor",
+  "operation" : {
+    "type" : "ADD",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1,
+    "successorId" : null
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "ADD",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : null,
+    "field" : "last",
+    "previousTargetId" : null,
+    "targetId" : 1
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "ADD",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : null,
+    "field" : "first",
+    "previousTargetId" : null,
+    "targetId" : 1
+  }
+}, {
+  "event" : "LINKED_SIZE_WRITTEN",
+  "operation" : {
+    "type" : "ADD",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "previousSize" : 0,
+    "size" : 1
+  }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "ADD_LAST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_NODE_CREATED",
+  "stage" : "constructor",
+  "operation" : {
+    "type" : "ADD_LAST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 2,
+    "successorId" : null
+  }
+}, {
+  "event" : "LINKED_ITEM_WRITTEN",
+  "stage" : "constructor",
+  "operation" : {
+    "type" : "ADD_LAST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 2
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "stage" : "constructor",
+  "operation" : {
+    "type" : "ADD_LAST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 2,
+    "field" : "prev",
+    "previousTargetId" : null,
+    "targetId" : 1
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "ADD_LAST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : null,
+    "field" : "last",
+    "previousTargetId" : 1,
+    "targetId" : 2
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "ADD_LAST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1,
+    "field" : "next",
+    "previousTargetId" : null,
+    "targetId" : 2
+  }
+}, {
+  "event" : "LINKED_SIZE_WRITTEN",
+  "operation" : {
+    "type" : "ADD_LAST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "previousSize" : 1,
+    "size" : 2
+  }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "ADD_LAST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "ADD_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "last",
+    "nodeId" : 2
+  }
+}, {
+  "event" : "LINKED_NODE_CREATED",
+  "stage" : "constructor",
+  "operation" : {
+    "type" : "ADD_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 3,
+    "successorId" : 2
+  }
+}, {
+  "event" : "LINKED_ITEM_WRITTEN",
+  "stage" : "constructor",
+  "operation" : {
+    "type" : "ADD_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 3
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "stage" : "constructor",
+  "operation" : {
+    "type" : "ADD_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 3,
+    "field" : "next",
+    "previousTargetId" : null,
+    "targetId" : 2
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "stage" : "constructor",
+  "operation" : {
+    "type" : "ADD_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 3,
+    "field" : "prev",
+    "previousTargetId" : null,
+    "targetId" : 1
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "ADD_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 2,
+    "field" : "prev",
+    "previousTargetId" : 1,
+    "targetId" : 3
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "ADD_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1,
+    "field" : "next",
+    "previousTargetId" : 2,
+    "targetId" : 3
+  }
+}, {
+  "event" : "LINKED_SIZE_WRITTEN",
+  "operation" : {
+    "type" : "ADD_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "previousSize" : 2,
+    "size" : 3
+  }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "first",
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_COMPARED",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : false,
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_HOP",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "direction" : "next",
+    "fromNodeId" : 1,
+    "nodeId" : 3
+  }
+}, {
+  "event" : "LINKED_COMPARED",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : false,
+    "nodeId" : 3
+  }
+}, {
+  "event" : "LINKED_HOP",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "direction" : "next",
+    "fromNodeId" : 3,
+    "nodeId" : 2
+  }
+}, {
+  "event" : "LINKED_COMPARED",
+  "operation" : {
+    "type" : "INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : true,
+    "nodeId" : 2
+  }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "last",
+    "nodeId" : 2
+  }
+}, {
+  "event" : "LINKED_COMPARED",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : false,
+    "nodeId" : 2
+  }
+}, {
+  "event" : "LINKED_HOP",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "direction" : "prev",
+    "fromNodeId" : 2,
+    "nodeId" : 3
+  }
+}, {
+  "event" : "LINKED_COMPARED",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : false,
+    "nodeId" : 3
+  }
+}, {
+  "event" : "LINKED_HOP",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "direction" : "prev",
+    "fromNodeId" : 3,
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_COMPARED",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "equal" : true,
+    "nodeId" : 1
+  }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "LAST_INDEX_OF",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "GET_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "first",
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_READ",
+  "operation" : {
+    "type" : "GET_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "SET_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "first",
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_READ",
+  "operation" : {
+    "type" : "SET_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_ITEM_WRITTEN",
+  "operation" : {
+    "type" : "SET_AT",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1
+  }
+}, {
+  "event" : "OPERATION_STARTED",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "first",
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_ITEM_WRITTEN",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 1,
+    "field" : "next",
+    "previousTargetId" : 3,
+    "targetId" : null
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : null,
+    "field" : "first",
+    "previousTargetId" : 1,
+    "targetId" : 3
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 3,
+    "field" : "prev",
+    "previousTargetId" : 1,
+    "targetId" : null
+  }
+}, {
+  "event" : "LINKED_SIZE_WRITTEN",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "previousSize" : 3,
+    "size" : 2
+  }
+}, {
+  "event" : "OPERATION_COMPLETED",
+  "operation" : {
+    "type" : "REMOVE_FIRST",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
+}, {
+  "event" : "LINKED_START",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "endpoint" : "first",
+    "nodeId" : 3
+  }
+}, {
+  "event" : "LINKED_HOP",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "direction" : "next",
+    "fromNodeId" : 3,
+    "nodeId" : 2
+  }
+}, {
+  "event" : "LINKED_ITEM_WRITTEN",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 3
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 3,
+    "field" : "next",
+    "previousTargetId" : 2,
+    "targetId" : null
+  }
+}, {
+  "event" : "LINKED_HOP",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "direction" : "next",
+    "fromNodeId" : 2,
+    "nodeId" : null
+  }
+}, {
+  "event" : "LINKED_ITEM_WRITTEN",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 2
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : 2,
+    "field" : "prev",
+    "previousTargetId" : 3,
+    "targetId" : null
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : null,
+    "field" : "last",
+    "previousTargetId" : 2,
+    "targetId" : null
+  }
+}, {
+  "event" : "LINKED_REFERENCE_WRITTEN",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "nodeId" : null,
+    "field" : "first",
+    "previousTargetId" : 3,
+    "targetId" : null
+  }
+}, {
+  "event" : "LINKED_SIZE_WRITTEN",
+  "operation" : {
+    "type" : "CLEAR",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : {
+    "previousSize" : 2,
+    "size" : 0
+  }
+}, {
+  "event" : "LINKED_RESET",
+  "operation" : {
+    "type" : "RESET",
+    "key" : null,
+    "value" : null,
+    "index" : null,
+    "element" : null,
+    "minCapacity" : null
+  },
+  "details" : { }
 } ]

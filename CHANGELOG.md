@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.5.0
+
+- Add LinkedList with indexed and deque operations and eight RU/EN scenarios.
+  Show individual OpenJDK field writes, traversal and comparison steps, and
+  physical links in intermediate frames. Show nodes in a single row with
+  direct neighbor links, curved bypass links, and explicit null markers.
+  Animate the insertion slot at allocation and trace each observable
+  constructor field write.
+- Recover the actual collection and revision after a lost collection-switch
+  response. Advertise the LinkedList snapshot capability before writes.
+
 ## 0.4.0
 
 - Remove operation history from the workbench. The player and inspector retain

@@ -1,0 +1,17 @@
+collection: LINKED_LIST
+id: null-elements
+order: 7
+ru:
+  title: "Элементы null"
+  description: "Поиск null отдельно от строки «null»."
+en:
+  title: "Null Elements"
+  description: "Search for null separately from the string \"null\"."
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: "NULL"}}
+  - {type: ADD, element: {type: STRING, value: "null"}}
+  - {type: ADD, element: {type: "NULL"}}
+  - {type: LAST_INDEX_OF, element: {type: "NULL"}}
+  - {type: REMOVE_OBJECT, element: {type: "NULL"}}
+  - {type: GET_FIRST}

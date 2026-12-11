@@ -1,8 +1,8 @@
 # Каталог сценариев
 
 Чтобы добавить сценарий из поддерживаемых операций, создайте один файл
-`backend/src/main/resources/scenarios/hashmap/<id>.yaml` или
-`backend/src/main/resources/scenarios/arraylist/<id>.yaml` и пересоберите backend.
+`backend/src/main/resources/scenarios/<group>/<id>.yaml`, где группа —
+`hashmap`, `arraylist` или `linkedlist`, и пересоберите backend.
 Spring находит ресурсы при запуске. Каталог проверяет их до обслуживания запросов
 и определяет порядок в интерфейсе. Изменения Java и React для нового сценария не нужны.
 
@@ -29,6 +29,7 @@ operations:
   Для обоих языков обязательны `title` и `description`.
 - `constructor` обязателен. `DEFAULT` без `capacity` выбирает обычный конструктор.
   `EXPLICIT` требует ёмкость 16, 32 или 64 для HashMap и целую ёмкость от 0 до 256 для ArrayList.
+  Для LinkedList доступен только `DEFAULT`.
   Сценарий начинает с RESET на выбранном конструкторе. RESET в списке операций
   использует тот же выбор. Последующий пользовательский RESET использует настройки сессии.
 - Значения `INTEGER`, `index`, `minCapacity` и `hashCodeOverride` задаются числами
@@ -44,9 +45,10 @@ operations:
 
 | Коллекция | Операции и обязательные поля, кроме `type` |
 | --- | --- |
-| Обе | `CLEAR`, `RESET` |
+| Все | `CLEAR`, `RESET` |
 | HashMap | `PUT` — `key`, `value`<br>`GET`, `REMOVE` — `key` |
 | ArrayList | `ADD`, `INDEX_OF` — `element`<br>`ADD_AT`, `SET_AT` — `index`, `element`<br>`GET_AT`, `REMOVE_AT` — `index`<br>`ENSURE_CAPACITY` — `minCapacity`<br>`TRIM_TO_SIZE` |
+| LinkedList | `ADD`, `INDEX_OF`, `LAST_INDEX_OF`, `REMOVE_OBJECT`, `ADD_FIRST`, `ADD_LAST` — `element`<br>`ADD_AT`, `SET_AT` — `index`, `element`<br>`GET_AT`, `REMOVE_AT` — `index`<br>`GET_FIRST`, `GET_LAST`, `REMOVE_FIRST`, `REMOVE_LAST` |
 
 Трасса начинается с исходного снимка сессии и включает RESET и все операции
 из определения. Запуск для локальной проверки описан в [README](../README.md#быстрый-запуск).

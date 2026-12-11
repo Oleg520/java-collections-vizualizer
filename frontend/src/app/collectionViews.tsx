@@ -4,6 +4,8 @@ import { objectId, type NodeSelection } from "../features/hashmap/identity";
 import type { ComponentType, ReactNode } from "react";
 import {
   isArray,
+  isHashMap,
+  isLinked,
   type CollectionType,
   type CollectionSnapshot,
   type Operation,
@@ -18,6 +20,9 @@ import * as hashmap from "../features/hashmap/presentation";
 import { ArrayCommandPanel } from "../features/arraylist/ArrayCommandPanel";
 import { ArrayDiagram } from "../features/arraylist/ArrayDiagram";
 import * as arraylist from "../features/arraylist/presentation";
+
+import { LinkedDiagram } from "../features/linkedlist/LinkedDiagram";
+import * as linkedlist from "../features/linkedlist/presentation";
 
 import type { PlaybackNavigation } from "../playback/useTracePlayback";
 
@@ -99,7 +104,7 @@ export const collectionViews: Record<CollectionType, CollectionView> = {
       navigation,
       playing,
     }) =>
-      isArray(snapshot) ? null : (
+      !isHashMap(snapshot) ? null : (
         <Diagram
           state={snapshot}
           trace={trace}
@@ -143,6 +148,33 @@ export const collectionViews: Record<CollectionType, CollectionView> = {
         <ArrayDiagram state={snapshot} step={step} playing={playing} />
       ) : null,
     selectedDetails: () => undefined,
+  },
+  LINKED_LIST: {
+    name: "LinkedList",
+    family: "List",
+    description: (t = russian) => t("linked.description"),
+    sourceUrl:
+      "https://github.com/openjdk/jdk21u/blob/jdk-21.0.5%2B11/src/java.base/share/classes/java/util/LinkedList.java",
+    algorithm: linkedlist.algorithm,
+    metrics: (snapshot, t = russian) =>
+      snapshot && isLinked(snapshot)
+        ? [
+            {
+              label: "size",
+              value: snapshot.size,
+              caption: t("linked.nodeCount"),
+            },
+          ]
+        : undefined,
+    resultText: arraylist.resultText,
+    resultCaption: (_trace, t = russian) =>
+      t("collectionViews.operation_executed_by_the_java_engine"),
+    idleCaption: (t = russian) =>
+      t("collectionViews.start_with_add_or_a_scenario"),
+    Commands: (props) => <ArrayCommandPanel {...props} linked />,
+    Diagram: ({ snapshot, ...props }) =>
+      isLinked(snapshot) ? <LinkedDiagram state={snapshot} {...props} /> : null,
+    selectedDetails: linkedlist.selectedDetails,
   },
 };
 

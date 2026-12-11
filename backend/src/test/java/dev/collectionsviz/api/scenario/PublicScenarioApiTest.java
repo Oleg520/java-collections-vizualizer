@@ -7,6 +7,8 @@ import dev.collectionsviz.api.trace.hashmap.CompactTrace;
 import dev.collectionsviz.core.collections.arraylist.ArrayListSnapshot;
 import dev.collectionsviz.core.collections.hashmap.HashMapSnapshot;
 import dev.collectionsviz.core.protocol.CollectionType;
+import dev.collectionsviz.api.trace.linkedlist.CompactLinkedTrace;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.core.protocol.Snapshot;
 import dev.collectionsviz.core.protocol.Trace;
 import dev.collectionsviz.core.protocol.command.Operation;
@@ -84,8 +86,16 @@ class PublicScenarioApiTest {
     void runsOneRevisionAndDecodesToTheSessionState(PublicCase test) throws Exception {
         var definition = test.entry().definition();
         boolean map = definition.collection() == CollectionType.HASH_MAP;
-        int sessionCapacity = map ? (Objects.equals(definition.initialCapacity(), 32) ? 64 : 32)
-                : (Objects.equals(definition.initialCapacity(), 5) ? 7 : 5);
+        Integer sessionCapacity = switch (definition.collection()) {
+            case HASH_MAP -> Objects.equals(definition.initialCapacity(), 32) ? 64 : 32;
+            case ARRAY_LIST -> Objects.equals(definition.initialCapacity(), 5) ? 7 : 5;
+            case LINKED_LIST -> null;
+        };
+        String encoding = switch (definition.collection()) {
+            case HASH_MAP -> "node-table-v2";
+            case ARRAY_LIST -> "array-frames-v1";
+            case LINKED_LIST -> "linked-frames-v1";
+        };
         var created = mvc.perform(post(API + "/sessions").param("snapshotVersion", "2").contentType("application/json")
                         .content(json.createObjectNode().put("collection", definition.collection().name())
                                 .put("initialCapacity", sessionCapacity).toString()))
@@ -103,7 +113,7 @@ class PublicScenarioApiTest {
                         .contentType("application/json").content("{\"expectedRevision\":1}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.sessionId").value(id))
                 .andExpect(jsonPath("$.revision").value(2))
-                .andExpect(jsonPath("$.encoding").value(map ? "node-table-v2" : "array-frames-v1"))
+                .andExpect(jsonPath("$.encoding").value(encoding))
                 .andReturn().getResponse().getContentAsByteArray();
         var committed = state(path);
         assertEquals(2, committed.path("revision").asInt());
@@ -118,6 +128,12 @@ class PublicScenarioApiTest {
             var mapReset = assertInstanceOf(HashMapSnapshot.class, reset);
             assertEquals(0, mapReset.capacity());
             assertEquals(Objects.requireNonNullElse(definition.initialCapacity(), 0), mapReset.threshold());
+        } else if (definition.collection() == CollectionType.LINKED_LIST) {
+            var wire = json.readValue(body, CompactLinkedTrace.class);
+            reset = checkTrace(wire.trace(), frame -> decode(frame, wire), operations, before, committed, test);
+            var linkedReset = assertInstanceOf(LinkedListSnapshot.class, reset);
+            assertNull(linkedReset.first());
+            assertNull(linkedReset.last());
         } else {
             var wire = json.readValue(body, CompactArrayTrace.class);
             reset = checkTrace(wire.trace(), frame -> decode(frame, wire), operations, before, committed, test);
@@ -134,7 +150,10 @@ class PublicScenarioApiTest {
         command(path, 2, "{\"type\":\"RESET\"}", 3);
         var userReset = state(path).path("state");
         assertEquals(0, userReset.path("size").asInt());
-        assertEquals(sessionCapacity, userReset.path(map ? "threshold" : "capacity").asInt());
+        if (sessionCapacity != null)
+            assertEquals(sessionCapacity, userReset.path(map ? "threshold" : "capacity").asInt());
+        else
+            assertTrue(userReset.path("first").isNull() && userReset.path("last").isNull());
     }
 
     private <F> Snapshot checkTrace(Trace<F> trace, Function<F, Snapshot> decodeFrame, List<Operation> operations,
@@ -163,7 +182,7 @@ class PublicScenarioApiTest {
         var last = trace.steps().getLast();
         assertEquals(finalFrame, decodeFrame.apply(last.snapshot()));
         assertNotNull(trace.result());
-        if (finalFrame instanceof ArrayListSnapshot) {
+        if (!(finalFrame instanceof HashMapSnapshot)) {
             assertEquals(trace.result(), json.convertValue(last.details().get("result"), Result.class));
         } else {
             assertHashMapResult(trace, last.operation());

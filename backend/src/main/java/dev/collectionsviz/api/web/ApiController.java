@@ -2,6 +2,7 @@ package dev.collectionsviz.api.web;
 
 import dev.collectionsviz.api.dto.CreateRequest;
 import dev.collectionsviz.core.collections.hashmap.HashMapSnapshot;
+import dev.collectionsviz.core.collections.linkedlist.LinkedListSnapshot;
 import dev.collectionsviz.api.dto.SnapshotProtocol;
 import dev.collectionsviz.api.dto.ResetRequest;
 import dev.collectionsviz.api.dto.CommandRequest;
@@ -48,7 +49,8 @@ public class ApiController {
     @GetMapping("/health")
     public Map<String, String> health() {
         return Map.of("status", "UP", "version", build.getVersion(), "java", Runtime.version().feature() + "",
-                "hashMapSnapshotVersion", Integer.toString(HashMapSnapshot.SCHEMA_VERSION));
+                "hashMapSnapshotVersion", Integer.toString(HashMapSnapshot.SCHEMA_VERSION),
+                "linkedListSnapshotVersion", Integer.toString(LinkedListSnapshot.SCHEMA_VERSION));
     }
 
     @GetMapping("/scenarios")

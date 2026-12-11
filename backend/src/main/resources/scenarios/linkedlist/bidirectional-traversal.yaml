@@ -1,0 +1,19 @@
+collection: LINKED_LIST
+id: bidirectional-traversal
+order: 2
+ru:
+  title: "Двунаправленный обход"
+  description: "Обход от first и last по обе стороны от границы половин."
+en:
+  title: "Bidirectional Traversal"
+  description: "Follow first and last on opposite sides of the midpoint."
+constructor: {mode: DEFAULT}
+operations:
+  - {type: ADD, element: {type: INTEGER, value: 0}}
+  - {type: ADD, element: {type: INTEGER, value: 1}}
+  - {type: ADD, element: {type: INTEGER, value: 2}}
+  - {type: ADD, element: {type: INTEGER, value: 3}}
+  - {type: ADD, element: {type: INTEGER, value: 4}}
+  - {type: ADD, element: {type: INTEGER, value: 5}}
+  - {type: GET_AT, index: 2}
+  - {type: GET_AT, index: 3}
