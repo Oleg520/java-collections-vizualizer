@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Run Verify, Verify image and Build release on GitHub-hosted Ubuntu 24.04 with
+  Temurin 21, including Verify for documentation-only pull requests
+  ([#104](https://github.com/Oleg520/java-collections-vizualizer/issues/104)).
+
 ## 0.5.0
 
 - Add LinkedList with indexed and deque operations and eight RU/EN scenarios.

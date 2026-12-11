@@ -98,10 +98,11 @@ compact-ответа при большом split. Проверка `bucket-lifec
 
 ## CI для pull request
 
-[CI/CD](CI_CD.md) описывает доверенный маршрут, ограничения и release gate.
-Обычный Verify не выполняет Docker image smoke и не обращается к production.
-Обязательные проверки должны быть green на итоговом effective merge SHA.
-Verify image и Build release повторно проверяют JAR перед реальным container smoke.
+[CI/CD](CI_CD.md) описывает GitHub-hosted CI, область проверок и правила выпуска.
+Verify запускается для всех PR в main, включая изменения только документации.
+Сверяйте результат проверки с итоговым effective merge SHA.
+Контейнерный smoke выполняют Verify image и Build release на JAR из их
+собственной проверенной сборки.
 
 ## Backend observability
 

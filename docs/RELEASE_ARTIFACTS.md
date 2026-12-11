@@ -1,21 +1,21 @@
 # Verified release artifacts
 
-The private application repository owns application source, local development, tests and
-credential-free builds. Delivery, environment policy, credentials and recovery
-belong to the operator. No private checkout or production access is needed to
-develop, build or test this project.
+The public application repository owns product source, tests and credential-free
+builds on GitHub-hosted Ubuntu 24.04. Delivery, environment policy, credentials
+and recovery belong to the operator.
 
 ## Build from a release tag
 
 After review, successful PR CI and owner-approved merge, select a reviewed
 commit in main history with a supported source build contract. Create the approved
-plain `X.Y.Z` tag and keep it fixed to that commit. Dispatch **Build release**
-from literal main with optional `version` (blank = numerically greatest plain X.Y.Z tag). The release job fixes the public HTTPS
+plain `X.Y.Z` tag and keep it fixed to that commit. The repository owner
+dispatches **Build release** from literal main with optional `version`
+(blank = numerically greatest plain X.Y.Z tag). The release job fixes the public HTTPS
 origin to `https://visualizer.devport.ru`; no manual input is needed.
 The build pins the selected tag's source SHA and checks main ancestry of both source and dispatch SHA independently. Other tags on the same commit and earlier successful builds are
 allowed. [Version rules](VERSIONING.md) · [Release procedure](CI_CD.md#выпуск)
 
-The job runs Python fixtures, Maven clean verify, TypeScript/Vite and frontend
+The job runs Python fixtures, Maven clean verify with Temurin 21, TypeScript/Vite and frontend
 unit tests, builds assets for the configured origin and smokes the image made
 from the tested JAR. It rechecks the remote tag before publishing both
 artifacts.

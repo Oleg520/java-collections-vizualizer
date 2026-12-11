@@ -18,11 +18,11 @@ concurrency:
 
 jobs:
   release:
-    runs-on: >-
+    if: >-
       ${{ github.repository == 'Oleg520/java-collections-vizualizer' && github.actor == 'Oleg520' &&
           github.triggering_actor == 'Oleg520' && github.event_name == 'workflow_dispatch' &&
-          fromJSON('["self-hosted","linux","x64","devport-local"]') ||
-          fromJSON('["self-hosted","jcv-ci-release-blocked"]') }}
+          github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     defaults:
       run:
@@ -82,6 +82,10 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: release-source/frontend/package-lock.json
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Select and validate JDK 21
         env:
           JCV_RUNNER_ENVIRONMENT: ${{ runner.environment }}
