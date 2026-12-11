@@ -1,68 +1,40 @@
 # CI/CD Java Collections Visualizer
 
-JCV — приватный репозиторий. Продуктовые проверки и сборка выполняются в общей
-Hyper-V VM DevPort (Ubuntu Server x64), deployment остаётся в отдельном
-[infra](https://github.com/Oleg520/infra). Изменение CD отслеживается в
-[infra #45](https://github.com/Oleg520/infra/issues/45); CI не меняет VDS.
+Публичный JCV выполняет продуктовые проверки и сборку на GitHub-hosted
+`ubuntu-24.04`. Операции доставки с credentials выполняются оператором
+в отдельном приватном репозитории. Формат передачи описан в
+[контракте релизных артефактов](RELEASE_ARTIFACTS.md).
 
 | Workflow | Файл / job | Запуск | Лимит |
 | --- | --- | --- | --- |
-| Verify | verify.yml / verify | PR в main и manual branch | 35 мин |
+| Verify | verify.yml / verify | PR в main, включая docs-only, или manual branch | 35 мин |
 | Verify image | production-image.yml / image | manual branch | 35 мин |
 | Build release | build-release.yml / release | owner manual main, optional `version` | 35 мин |
 
-Verify исключает только README.md и docs/**/*.md. Для остальных PR сверить
-effective merge SHA, actual checkout, результат Verify; если main изменился,
-повторить проверку. Для docs-only сверить diff, ссылки и отсутствие code changes.
-Не обходить required checks. Verify image требуется для изменений Docker,
-runtime, image packager, JDK/base image и при квалификации инфраструктуры;
-обычный PR не запускает его. В release реальный smoke обязателен.
+Для любого PR в main сверяйте effective merge SHA, actual checkout и результат
+Verify. PR с изменениями только документации проходит тот же check `verify`.
+Проверка Prettier применяется к изменённым файлам frontend. При изменении main
+проверьте результат на новом effective merge SHA.
 
-## Runner
+Verify image запускается отдельно при изменениях Docker, runtime, image
+packager, JDK/base image и при квалификации runner. Dispatch указывает на
+ветку кандидата. Сверяйте checkout SHA с кандидатом и фиксируйте версию Docker,
+Buildx, свободное место и результат AppArmor smoke. Workflow использует
+платформенный export Linux/amd64 и временные контейнер и сеть.
 
-`devport-jcv`, repository-level, labels `self-hosted, linux, x64, devport-local`,
-каталог `/home/runner/jcv`, systemd unit
-`actions.runner.Oleg520-java-collections-vizualizer.devport-jcv.service`
-под пользователем runner. Один экземпляр — одна job. VM и Docker общие с
-Lesson Tracker/infra. Java 21, Node 22, Python 3.12+, Docker Engine с AppArmor,
-Buildx и platform-specific image save. На self-hosted используется системный
-Ubuntu OpenJDK 21 (`openjdk-21-jdk-headless`), доступный через `/usr/bin/javac`;
-GitHub-hosted использует Temurin из `actions/setup-java`. Общая проверка
-валидирует java/javac major 21 и явно задаёт `JAVA_HOME`/`PATH` до Maven.
-Проверки маршрутизируются на runner
-только для owner actor и triggering_actor, same-repo PR в main или ручной
-branch, main и feat/, fix/, refactor/, chore/, docs/, ci/, test/.
-Остальные Verify/Verify image используют hosted Ubuntu 24.04; это не автоматический
-failover при offline runner. Build release доступен владельцу из main на self-hosted runner. Первый шаг
-проверяет repository, event, actor, triggering actor и полный ref до checkout.
-Не назначать `jcv-ci-release-blocked` ни одному runner.
+## Среда сборки
 
-Постоянный runner не является изолированной VM на job. Общий Docker и доступ
-к Docker group дают практически root в госте; labels и workflow guards не
-изолируют пользователя с write-доступом. Только доверенные private repositories,
-код и зависимости. Не размещать постоянные production credentials, host Docker
-socket, личные данные или реальные БД в госте. Сетевые ACL Hyper-V сохранять.
-При подозрении на компрометацию остановить runner и пересоздать доверенный guest.
+Все три workflow используют закреплённые SHA действий, `contents: read` и
+checkout с `persist-credentials: false`. Для Maven устанавливается Temurin 21
+через `actions/setup-java`, затем проверяются major версий java/javac и значения
+`JAVA_HOME` и `PATH` для следующих шагов. Frontend использует Node 22 через
+`actions/setup-node`. Python 3.12+ и Linux Docker предоставляет hosted image.
+Build release ставит toolchain для скриптов из checkout выбранного тега.
 
-```bash
-sudo apt install -y openjdk-21-jdk-headless
-sudo -u runner java -version
-sudo -u runner javac -version
-sudo systemctl status actions.runner.Oleg520-java-collections-vizualizer.devport-jcv.service
-sudo journalctl -u actions.runner.Oleg520-java-collections-vizualizer.devport-jcv.service -n 100 --no-pager
-df -h
-docker system df
-```
-
-Проверить [GitHub Runners](https://github.com/Oleg520/java-collections-vizualizer/settings/actions/runners)
-перед запуском; не выключать VM/службу во время job. Checkout очищает workspace,
-Maven выполняет clean verify, npm ci переустанавливает зависимости. Tool cache,
-Maven/npm и Docker base/cache могут сохраняться. Java Formatter и IDE не нужны;
-Verify проверяет Prettier для изменённых frontend-файлов (см. [README](../README.md#форматирование-исходников)).
-Не увеличивать timeout без замеров и разрешения. Smoke использует
-уникальные disposable container/network с job ownership label. Cleanup удаляет
-только их, точный SHA-тег JCV и локальные bundles. После аварийной остановки
-проверить остатки по run ID/attempt; не делать глобальный prune.
+Build release допускает только dispatch владельца из main в основном
+репозитории. Первый шаг дополнительно проверяет точные значения repository,
+event, actor, triggering actor и ref перед checkout. Для доступа к metadata
+тега используется токен текущего job с правом чтения содержимого.
 
 ## Выпуск
 
@@ -85,7 +57,7 @@ Verify проверяет Prettier для изменённых frontend-файл
    ```
 
 4. Проверить successful run, dispatch SHA и source SHA, точный title, имена `release-v2-VERSION-SHA-ATTEMPT`
-   и `backend-image-v2-VERSION-SHA-ATTEMPT`, хеши и привязку обоих ZIP. Ручные Verify и
+   и `backend-image-v2-VERSION-SHA-ATTEMPT`, хеши, срок хранения и привязку обоих ZIP. Ручные Verify и
    Verify image доступны независимо. Build release сам выполняет нужные тесты.
    Тег можно собрать повторно после продвижения main. Несколько версий могут
    указывать на один SHA. Сохраняйте доступный предыдущий запуск новым
@@ -106,13 +78,16 @@ ancestry. Перемещение или удаление выбранного т
 Контракты [versioning](VERSIONING.md),
 [artifacts](RELEASE_ARTIFACTS.md) и [image](../docker/README.md) описывают содержимое сборки.
 
-### Первая квалификация сборки из UI
+### Квалификация hosted CI
 
-После merge infra #80 и продуктового PR и отдельного разрешения владельца запустить согласованную
-версию (пустой и явный version), когда завершена её продуктовая приёмка. Через REST сверить
-`display_title`, dispatch SHA, source SHA, run/attempt и привязку обоих архивов. Записать
-длительность job и стадий, результаты регрессий и smoke. Локальным валидатором
-infra проверить размеры и дайджесты, build-info JAR, frontend marker и origin,
-OCI labels, связь точного JAR и обоих манифестов. Квалификация заканчивается на
-проверке артефактов. Согласование этого workflow отдельно от продуктовой
-приёмки 0.4.0. [Контракт infra](https://github.com/Oleg520/infra/issues/80)
+До merge сверить успешные hosted Verify и Verify image на точном кандидате.
+Закрепление Verify как required check согласуется отдельно. Для docs-only PR
+сверить тот же check после появления workflow на main.
+
+Квалификация Build release выполняется с отдельного разрешения после
+согласованного merge. Владелец запускает сборку из main на существующем теге
+0.5.0. Сверить workflow identity, `display_title`, dispatch SHA, source SHA,
+run/attempt, retention и два ZIP. Локальным валидатором потребителя проверить
+размеры и дайджесты, build-info JAR, frontend marker и origin, OCI metadata
+и связь того же JAR с обоими манифестами. Приёмка hosted CI заканчивается
+проверкой артефактов. Доставка и recovery имеют отдельную авторизацию.

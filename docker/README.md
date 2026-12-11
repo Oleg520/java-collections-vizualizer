@@ -34,11 +34,12 @@ These tests create sessions only in their own disposable backend.
 
 ## Artifact contract
 
-An owner runs **Build release** on the full `refs/tags/X.Y.Z` ref. The selected
-tag supplies the version for the tested JAR, frontend marker and image metadata.
-Each successful attempt publishes two ZIPs retained for 90 days.
-`release-SHA-ATTEMPT` contains exactly `backend.jar`, `frontend.tar` and
-`release.json` with schema 1. `backend-image-SHA-ATTEMPT` contains exactly:
+The repository owner dispatches **Build release** from main on GitHub-hosted
+Ubuntu 24.04. The selected tag supplies the version for the tested JAR, frontend
+marker and image metadata. Each successful attempt publishes two ZIPs retained
+for 7 days. `release-v2-VERSION-SHA-ATTEMPT` contains `backend.jar`,
+`frontend.tar` and `release.json` with schema 1.
+`backend-image-v2-VERSION-SHA-ATTEMPT` contains the following files.
 
 - `image.tar.gz`: docker-save bytes compressed with deterministic gzip timestamp.
 - `image.json`: schema 1, repository, full `sha`, JAR build `version`,
@@ -54,14 +55,15 @@ Base defaults (including its maintainer labels) are not application provenance.
 
 Consumers verify both GitHub ZIP digests and bind the pair to the same
 successful trusted repository, workflow, owner dispatch, run, attempt and SHA.
-For tag builds, the direct run response must have the exact `display_title`
-`Build release refs/tags/X.Y.Z`. Consumers also resolve the exact tag, verify
-main ancestry, match the image metadata to the original bundle manifest and
-JAR, and recheck provenance before privileged activation.
+Current UI builds use the exact `display_title`
+`Build release refs/heads/main (tag source v2)`. Consumers also resolve the
+exact tag, verify main ancestry, match the image metadata to the original
+bundle manifest and JAR, and recheck provenance before privileged activation.
 
-Retained main-dispatched builds remain eligible with the SHA-only names
-`release-SHA` and `backend-image-SHA`. The tag-title check applies only to tag
-builds. For legacy reruns, both ZIPs must have been created after the selected
+Legacy exact-tag builds use the `Build release refs/tags/X.Y.Z` title and
+attempt-qualified names. Legacy SHA-only main-dispatched builds use
+`release-SHA` and `backend-image-SHA`. For legacy reruns, both ZIPs must
+have been created after the selected
 attempt started and the image metadata must bind that attempt to the bundle.
 
 Repeat builds are allowed. Automatic selection ranks eligible successful runs
@@ -73,9 +75,10 @@ without fallback. Use a new dispatch when an earlier build must stay
 independently selectable. Rollback follows retained deployment receipts.
 [Release and recovery contract](https://github.com/Oleg520/infra/blob/ec51401b627c364a4d970b7f0c8952f9514b121f/docs/tag-release-migration.md#minimal-consumer-contract)
 
-Verify image exercises the same platform-specific Docker save and config identity
-without publishing a release artifact; routine PR Verify does not build images. Keep original current/previous bundles, images and metadata
-beyond Actions' 90-day retention; never rebuild on the target or deploy `latest`.
+Verify image checks the same platform-specific Docker save and config identity
+and requires enforced AppArmor on the GitHub-hosted runner. Routine PR Verify
+covers application tests. Keep original current and previous bundles, images
+and metadata beyond the artifact retention period for recovery.
 Future image rebuilds/base updates are separately reviewed immutable artifacts.
 
 Runtime policy and delivery/recovery belong to the operator. A single-instance
