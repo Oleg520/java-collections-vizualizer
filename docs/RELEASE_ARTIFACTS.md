@@ -26,7 +26,7 @@ artifacts.
 | frontend.tar | Static dist files; no symlinks/functions/workers or SPA-breaking 404 |
 | release.json | Schema 1, repository, full SHA, version, API origin, file sizes and SHA-256 |
 
-The bundle name is `release-v2-VERSION-SHA-ATTEMPT`, retained for 90 days. Frontend includes a
+The bundle name is `release-v2-VERSION-SHA-ATTEMPT`, retained for 7 days. Frontend includes a
 small /release.json marker containing SHA/version for delivery verification.
 The packager normalizes tar timestamps/ownership and the Maven workflow fixes
 outputTimestamp to the source commit timestamp. Do not assume independently
@@ -36,7 +36,7 @@ The same release run also packages that exact tested JAR into a separately
 verifiable `backend-image-v2-VERSION-SHA-ATTEMPT` artifact. The three-entry release ZIP and
 schema above remain unchanged. Image format, digest/run binding, runtime checks
 and release-identity constraints are specified in [the Java image contract](../docker/README.md).
-No image is published to a registry and neither artifact deploys on build/merge.
+Both artifacts are retained in Actions for 7 days. No image is published to a registry and neither artifact deploys on build/merge.
 
 ## Consumer trust boundary
 
@@ -56,7 +56,9 @@ scripts. Build and delivery run with separate privileges.
 Consumers must keep the preceding frontend and already-open tabs compatible
 with a backend update. Version equality alone does not prove API compatibility.
 Restarts discard in-memory sessions. Preserve known-good bundle bytes beyond
-Actions retention; prepare a new reviewed release when a bundle has expired.
+Actions retention. For an expired build not yet deployed, dispatch a new build
+of the same approved immutable tag; do not substitute rebuilt bytes for accepted
+rollback material.
 When publishing a GitHub Release for an existing tag, attach the same verified
 `backend.jar`, `frontend.tar` and `release.json`. Production delivery is outside
 this repository.

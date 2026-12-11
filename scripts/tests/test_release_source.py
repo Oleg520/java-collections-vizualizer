@@ -175,5 +175,5 @@ class ReleaseWorkflowTest(unittest.TestCase):
         for name in ('release', 'backend-image'):
             self.assertIn(f'name: {name}-v2-${{{{ steps.release_ref.outputs.version }}}}-'
                           '${{ steps.release_ref.outputs.sha }}-${{ github.run_attempt }}', publication)
-        self.assertEqual(2, publication.count('retention-days: 90'))
+        self.assertEqual(2, publication.count('retention-days: 7'))
 
