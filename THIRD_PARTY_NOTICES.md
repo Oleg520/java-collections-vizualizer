@@ -1,6 +1,6 @@
 # OpenJDK provenance
 
-`core/src/main/java/dev/collectionsviz/core/InstrumentedHashMap.java` contains
+`core/src/main/java/dev/collectionsviz/core/collections/hashmap/InstrumentedHashMap.java` contains
 adapted portions of OpenJDK 21 `java.util.HashMap`, copyright Oracle and/or its
 affiliates and the contributors identified in its preserved source header.
 
@@ -30,7 +30,7 @@ in Maven POM files and `frontend/package-lock.json`.
 
 ## ArrayList and growth sizing
 
-`core/src/main/java/dev/collectionsviz/core/ArrayListEngine.java` adapts the
+`core/src/main/java/dev/collectionsviz/core/collections/arraylist/ArrayListEngine.java` adapts the
 constructor markers, grow, add, indexed insertion/removal, get/set, clear,
 indexOf, ensureCapacity and trimToSize algorithms from OpenJDK 21 ArrayList.
 The upstream Oracle copyright and GPL-2.0 with Classpath exception header is

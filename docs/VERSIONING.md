@@ -54,7 +54,7 @@ java -jar "$(sh scripts/backend-jar.sh)"
 
 Это проверка собранного JAR; для разработки через `spring-boot:run` используйте
 `clean install -DskipTests` и `./mvnw -pl backend spring-boot:run`, как в
-[README](../README.md#быстрый-запуск). После смены коммита или тегов повторите
+[README](../README.ru.md#быстрый-запуск). После смены коммита или тегов повторите
 `clean verify` (JAR) или `clean install` (запуск через Maven). Общий селектор
 `scripts/backend-jar.sh` требует ровно один `backend-*.jar` и отклоняет отсутствующие,
 несколько устаревших JAR или симлинки. `.jar.original` не выбирается.

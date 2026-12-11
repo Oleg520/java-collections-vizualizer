@@ -23,8 +23,9 @@
  * questions.
  */
 
-// Modified for Java Collections Visualizer: selected OpenJDK 21 algorithms,
-// semantic trace hooks, stable node IDs, no Map views/serialization/LinkedHashMap.
+// Modified for Java Collections Visualizer, 2026-11-06 through 2026-11-12:
+// Selected algorithms adapted with semantic trace hooks and stable node IDs;
+// Map views, serialization and LinkedHashMap hooks omitted.
 package dev.collectionsviz.core.collections.hashmap;
 
 import java.util.*;

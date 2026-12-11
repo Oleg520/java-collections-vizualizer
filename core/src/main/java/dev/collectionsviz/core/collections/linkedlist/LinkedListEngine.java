@@ -23,6 +23,9 @@
  * questions.
  */
 
+// Modified for Java Collections Visualizer, 2026-12-10 through 2026-12-11:
+// Selected algorithms adapted with validation, node IDs, snapshots
+// and semantic trace events.
 package dev.collectionsviz.core.collections.linkedlist;
 
 import dev.collectionsviz.core.engine.CollectionEngine;

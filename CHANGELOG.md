@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refresh the public English and Russian documentation and collection screenshots.
+
 - Include gzip and Zstandard copies of released JavaScript and CSS assets in
   the verified frontend archive
   ([#107](https://github.com/Oleg520/java-collections-vizualizer/issues/107)).
