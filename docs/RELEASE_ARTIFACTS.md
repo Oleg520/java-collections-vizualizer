@@ -50,7 +50,7 @@ A delivery consumer must validate the GitHub repository and workflow identity,
 trusted owner manual dispatch, successful completed run, exact tag SHA and
 main ancestry. UI builds use the exact title `Build release refs/heads/main (tag source v2)` and bind both source-qualified artifact names and manifest source identity to the actual dispatch run and attempt. Historical exact-tag builds retain the `Build release refs/tags/X.Y.Z` title and old attempt-qualified names. Retained main-dispatched builds use `release-SHA` and
 `backend-image-SHA` with the existing legacy provenance checks. Reject
-PR/fork/failed/expired/ambiguous artifacts. [Consumer contract](https://github.com/Oleg520/infra/issues/80)
+PR/fork/failed/expired/ambiguous artifacts.
 
 Verify the download against GitHub's artifact archive digest and then each file
 against release.json. Enforce bounded expansion, regular files, safe paths and
@@ -94,5 +94,5 @@ CORS is not supported. Never expose the separate management listener.
 
 For local development, empty `VITE_API_URL` uses Vite's existing `/api` proxy.
 That proxy is not included in production `dist`. Local builds need no hosting
-account, credentials or environment file. See [local startup](../README.md#быстрый-запуск),
+account, credentials or environment file. See [local startup](../README.md#quick-start),
 [API security](API_SECURITY.md) and [diagnostics](OBSERVABILITY.md).

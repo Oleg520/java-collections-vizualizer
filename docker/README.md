@@ -73,7 +73,7 @@ selection may skip a clearly missing or expired pair. Mixed or ambiguous
 attempt evidence, corrupt bytes or drift during verification stop selection
 without fallback. Use a new dispatch when an earlier build must stay
 independently selectable. Rollback follows retained deployment receipts.
-[Release and recovery contract](https://github.com/Oleg520/infra/blob/ec51401b627c364a4d970b7f0c8952f9514b121f/docs/tag-release-migration.md#minimal-consumer-contract)
+[Release artifact contract](../docs/RELEASE_ARTIFACTS.md)
 
 Verify image checks the same platform-specific Docker save and config identity
 and requires enforced AppArmor on the GitHub-hosted runner. Routine PR Verify

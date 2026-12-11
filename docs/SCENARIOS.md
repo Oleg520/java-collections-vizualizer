@@ -51,4 +51,4 @@ operations:
 | LinkedList | `ADD`, `INDEX_OF`, `LAST_INDEX_OF`, `REMOVE_OBJECT`, `ADD_FIRST`, `ADD_LAST` — `element`<br>`ADD_AT`, `SET_AT` — `index`, `element`<br>`GET_AT`, `REMOVE_AT` — `index`<br>`GET_FIRST`, `GET_LAST`, `REMOVE_FIRST`, `REMOVE_LAST` |
 
 Трасса начинается с исходного снимка сессии и включает RESET и все операции
-из определения. Запуск для локальной проверки описан в [README](../README.md#быстрый-запуск).
+из определения. Запуск для локальной проверки описан в [README](../README.ru.md#быстрый-запуск).
