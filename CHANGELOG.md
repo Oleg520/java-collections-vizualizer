@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.5.0
+
 - Add LinkedList with indexed and deque operations and eight RU/EN scenarios.
   Show individual OpenJDK field writes, traversal and comparison steps, and
   physical links in intermediate frames. Show nodes in a single row with
