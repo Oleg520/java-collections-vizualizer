@@ -170,9 +170,10 @@ it("keeps existing coordinates during insertion and renders removed and new link
   const original = positionsFor(before).positions;
   const during = positionsFor(working, operations[2]).positions;
   const after = positionsFor(end, operations[4]).positions;
-  expect(during.get(4)).toEqual(original.get(4));
-  expect(during.get(10)!.y).toBeGreaterThan(original.get(4)!.y);
-  expect(after.get(10)).toEqual(original.get(4));
+  expect(during.get(8)).toEqual(original.get(8));
+  expect(during.get(10)).toEqual(original.get(4));
+  expect(during.get(4)!.x).toBeGreaterThan(original.get(4)!.x);
+  expect(after).toEqual(during);
   expect(
     linksFor(working, decoded.steps[2]).filter(
       (link) => link.tone !== "normal",

@@ -19,8 +19,9 @@ import {
   pointerPosition,
   positionsFor,
   referenceRoute,
+  rowY,
   traceOperations,
-  type Position,
+  type NodePosition,
 } from "./layout";
 
 const toneNames = ["normal", "followed", "added", "removed"] as const;
@@ -54,16 +55,17 @@ export function LinkedDiagram({
     trace?: Trace;
     cursor: number;
     view: string;
-    positions: Map<number, Position>;
+    positions: Map<number, NodePosition>;
   }>(undefined);
   const interrupted = useRef(false);
   const [zoom, setZoom] = useState(100);
   const operations = useMemo(() => traceOperations(trace), [trace]);
   const operation = operations?.[cursor];
-  const { positions, width } = useMemo(
-    () => positionsFor(state, operation),
-    [state, operation],
-  );
+  const {
+    positions,
+    width,
+    nodes: orderedNodes,
+  } = useMemo(() => positionsFor(state, operation), [state, operation]);
   const placements = useMemo(
     () => nodePlacements(state, operation),
     [state, operation],
@@ -108,10 +110,12 @@ export function LinkedDiagram({
       )
     )
       return;
-    const moving = new Map<number, Position>();
+    const moving = new Map<number, NodePosition>();
     for (const [id, point] of positions) {
       const old = from.positions.get(id);
-      if (old && (old.x !== point.x || old.y !== point.y)) moving.set(id, old);
+      // Open the slot and show the new node in the same frame, with no overlapping cards.
+      if (!old) return;
+      if (old.x !== point.x) moving.set(id, old);
     }
     if (!moving.size) return;
     const nodes = [...moving.keys()].map((id) => ({
@@ -149,45 +153,19 @@ export function LinkedDiagram({
         `[data-pointer-label="${field}"]`,
       ),
     }));
-    const shifts = nodes.some(
-      ({ id }) => moving.get(id)?.x !== positions.get(id)?.x,
-    );
-    const lifting =
-      shifts &&
-      nodes.some(({ id }) => moving.get(id)!.y > positions.get(id)!.y);
-    const lowering =
-      shifts &&
-      nodes.some(({ id }) => moving.get(id)!.y < positions.get(id)!.y);
     let animation = 0;
     let running = true;
-    const ease = (fraction: number) => 1 - (1 - fraction) ** 2;
     const draw = (fraction: number) => {
-      // Open the target slot before lifting the new node. When stepping back,
-      // lower it before closing the slot, so edges can use the side gaps.
-      const firstPart = ease(Math.min(1, fraction * 2));
-      const secondPart = ease(Math.max(0, fraction * 2 - 1));
-      const horizontal = lifting
-        ? firstPart
-        : lowering
-          ? secondPart
-          : ease(fraction);
-      const vertical = lifting
-        ? secondPart
-        : lowering
-          ? firstPart
-          : ease(fraction);
+      const eased = 1 - (1 - fraction) ** 2;
       const coordinates = new Map(positions);
       for (const { id, element } of nodes) {
         const old = moving.get(id)!;
         const end = positions.get(id)!;
-        const point = {
-          x: old.x + (end.x - old.x) * horizontal,
-          y: old.y + (end.y - old.y) * vertical,
-        };
+        const point = { slot: end.slot, x: old.x + (end.x - old.x) * eased };
         coordinates.set(id, point);
         element?.style.setProperty(
           "--linked-animated-position",
-          `translate(${point.x}px, ${point.y}px)`,
+          `translate(${point.x}px, ${rowY}px)`,
         );
       }
       for (const { link, path, terminal } of paths) {
@@ -389,9 +367,11 @@ export function LinkedDiagram({
                 .join(", ")}
             </span>
             {state.nodes.length === 0 && (
-              <p className="linked-empty">{t("linked.empty")}</p>
+              <p className="linked-empty" style={{ top: rowY }}>
+                {t("linked.empty")}
+              </p>
             )}
-            {state.nodes.map((node, index) => {
+            {orderedNodes.map((node, index) => {
               const point = positions.get(node.id)!;
               const label = elementLabel(node.element);
               const committed = state.phase === "COMMITTED";
@@ -424,7 +404,7 @@ export function LinkedDiagram({
                   data-linked-id={node.id}
                   style={
                     {
-                      "--linked-position": `translate(${point.x}px, ${point.y}px)`,
+                      "--linked-position": `translate(${point.x}px, ${rowY}px)`,
                     } as React.CSSProperties
                   }
                   onClick={() =>

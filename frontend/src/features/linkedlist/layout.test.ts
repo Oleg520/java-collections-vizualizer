@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { LinkedNode, LinkedSnapshot, Step, Trace } from "../../api/types";
 import {
+  card,
   endpointTargets,
   linksFor,
   nodePlacements,
   pointerPosition,
   positionsFor,
   referenceRoute,
+  rowY,
   traceOperations,
   type Link,
 } from "./layout";
@@ -49,53 +51,80 @@ function step(
   };
 }
 
-function routePositions(d: string) {
-  return [
-    ...d.matchAll(/([MLQ]) (-?[\d.]+) (-?[\d.]+)(?: (-?[\d.]+) (-?[\d.]+))?/g),
-  ].map(([, command, x1, y1, x2, y2]) => ({
-    command,
-    x: Number(x2 ?? x1),
-    y: Number(y2 ?? y1),
-  }));
+const coordinates = (d: string) => d.match(/-?\d+(?:\.\d+)?/g)!.map(Number);
+
+function drawnLinks(
+  frame: Step<LinkedSnapshot>,
+  positions: ReturnType<typeof positionsFor>["positions"],
+) {
+  const links = linksFor(frame.snapshot, frame);
+  const pointers = endpointTargets(links);
+  return (field: Link["field"], owner: number, target: number) => {
+    const link = links.find(
+      (link) =>
+        link.field === field && link.owner === owner && link.target === target,
+    );
+    return (
+      link && {
+        tone: link.tone,
+        d: referenceRoute(link, positions, pointers)!.d,
+      }
+    );
+  };
 }
 
-function straightSegments(d: string) {
-  const commands = routePositions(d);
-  return commands.flatMap(({ command, x, y }, i) =>
-    command === "L"
-      ? [
-          {
-            x0: commands[i - 1].x,
-            y0: commands[i - 1].y,
-            x1: x,
-            y1: y,
-          },
-        ]
-      : [],
-  );
-}
-
-function routesOverlap(first: string, second: string) {
-  const overlap = (a: number, b: number, c: number, d: number) =>
-    Math.min(Math.max(a, b), Math.max(c, d)) >
-    Math.max(Math.min(a, b), Math.min(c, d));
-  return straightSegments(first).some((a) =>
-    straightSegments(second).some(
-      (b) =>
-        (a.y0 === a.y1 &&
-          a.y0 === b.y0 &&
-          b.y0 === b.y1 &&
-          overlap(a.x0, a.x1, b.x0, b.x1)) ||
-        (a.x0 === a.x1 &&
-          a.x0 === b.x0 &&
-          b.x0 === b.x1 &&
-          overlap(a.y0, a.y1, b.y0, b.y1)),
-    ),
-  );
+function expectBypass(link: { d: string }, field: "next" | "prev") {
+  expect(link.d.match(/[A-Z]/g)).toEqual(["M", "C"]);
+  const [, startY, , cp1Y, , cp2Y, , endY] = coordinates(link.d);
+  const edge = field === "next" ? rowY : rowY + card.height;
+  expect(startY).toBe(edge);
+  for (const point of [cp1Y, cp2Y, endY]) {
+    expect(field === "next" ? point < edge : point > edge).toBe(true);
+  }
 }
 
 describe("LinkedList physical layout", () => {
-  it("uses separate rounded lanes at allocation, each rewrite, and rewind", () => {
+  it.each([
+    { successor: 1, order: [3, 1, 2] },
+    { successor: 2, order: [1, 3, 2] },
+    { successor: null, order: [1, 2, 3] },
+  ])(
+    "opens a slot before $successor from allocation until commit and on rewind",
+    ({ successor, order }) => {
+      const before = snapshot([a, b], "COMMITTED");
+      const allocated = snapshot(
+        [a, b, { ...x, next: successor }],
+        "WORKING",
+        1,
+        2,
+      );
+      const settled = snapshot(
+        order.map((id) => allocated.nodes.find((n) => n.id === id)!),
+        "COMMITTED",
+      );
+      const frames = [
+        step({ ...before, phase: "WORKING" }, "OPERATION_STARTED"),
+        step(allocated, "LINKED_NODE_CREATED", { nodeId: 3, next: successor }),
+        step(allocated, "LINKED_REFERENCE_WRITTEN"),
+        step(settled, "OPERATION_COMPLETED"),
+      ];
+      const operations = traceOperations({ before, steps: frames } as Trace)!;
+      const at = (index: number) =>
+        positionsFor(frames[index].snapshot, operations[index]);
+      expect(at(0).nodes.map((n) => n.id)).toEqual([1, 2]);
+      for (const index of [1, 2, 3, 2, 1]) {
+        const layout = at(index);
+        expect(layout.nodes.map((n) => n.id)).toEqual(order);
+        expect(layout.positions).toEqual(at(1).positions);
+        expect([
+          ...layout.nodes.map((n) => layout.positions.get(n.id)!.slot),
+        ]).toEqual([0, 1, 2]);
+      }
+      expect(at(0).positions).toEqual(positionsFor(before).positions);
+    },
+  );
+
+  it("makes both physical bypasses visible before, during and after a middle insert", () => {
     const before = snapshot([a, b], "COMMITTED");
     const allocated = snapshot([a, b, x], "WORKING", 1, 2);
     const rewrotePrev = { ...allocated, nodes: [a, { ...b, prev: 3 }, x] };
@@ -124,74 +153,78 @@ describe("LinkedList physical layout", () => {
       }),
       step(committed, "OPERATION_COMPLETED"),
     ];
-    const trace: Trace<LinkedSnapshot> = {
-      collection: "LINKED_LIST",
-      schemaVersion: 1,
-      operation,
-      before,
-      committed,
-      steps,
-      result: { found: false, value: null, previousValue: null },
-    };
-    const operations = traceOperations(trace)!;
-    const get = (index: number) => {
-      const current = steps[index];
-      const { positions } = positionsFor(current.snapshot, operations[index]);
-      const links = linksFor(current.snapshot, current);
-      const targets = endpointTargets(links);
-      const d = (field: Link["field"], owner: number, target: number) => {
-        const link = links.find(
-          (link) =>
-            link.field === field &&
-            link.owner === owner &&
-            link.target === target,
-        );
-        return link && referenceRoute(link, positions, targets)?.d;
-      };
-      return { positions, d };
-    };
-    const created = get(1);
-    expect(created.d("next", 3, 2)).toContain("Q");
-    expect(created.d("prev", 3, 1)).toContain("Q");
-    expect(created.d("next", 1, 2)).not.toContain("Q");
-    for (const index of [2, 3]) {
-      const current = get(index);
-      expect(current.positions).toEqual(created.positions);
-      const next = current.d("next", 3, 2)!;
-      const prev = current.d("prev", 2, 3)!;
-      expect(next).toContain("Q");
-      expect(prev).toContain("Q");
-      expect(routesOverlap(next, prev)).toBe(false);
-    }
-    const lastWorking = get(3);
-    const settled = get(4);
-    expect(settled.positions.get(3)).toEqual(created.positions.get(2));
-    expect(get(3).d("prev", 2, 3)).toBe(lastWorking.d("prev", 2, 3));
-    expect(get(1).positions).toEqual(created.positions);
-    expect(get(1).d("prev", 2, 3)).toBeUndefined();
-
-    const links = linksFor(rewroteNext, steps[3]);
-    const targets = endpointTargets(links);
-    const pair = links.filter(
-      ({ owner, target }) =>
-        (owner === 2 && target === 3) || (owner === 3 && target === 2),
-    );
-    // Intermediate positions while opening the slot and then lifting the staged node.
-    for (const fraction of [0, 0.1, 0.28, 0.4, 0.5, 0.65, 0.85, 1]) {
-      const positions = new Map(lastWorking.positions);
-      for (const id of [2, 3]) {
-        const old = lastWorking.positions.get(id)!;
-        const end = settled.positions.get(id)!;
-        positions.set(id, {
-          x: old.x + (end.x - old.x) * Math.min(fraction * 2, 1),
-          y: old.y + (end.y - old.y) * Math.max(fraction * 2 - 1, 0),
-        });
-      }
-      const [next, prev] = pair.map(
-        (link) => referenceRoute(link, positions, targets)!.d,
+    const operations = traceOperations({ before, steps } as Trace)!;
+    const at = (i: number) =>
+      drawnLinks(
+        steps[i],
+        positionsFor(steps[i].snapshot, operations[i]).positions,
       );
-      expect(routesOverlap(next, prev), `fraction ${fraction}`).toBe(false);
-    }
+    expect(at(0)("next", 1, 2)?.d).toContain("H");
+    expectBypass(at(1)("next", 1, 2)!, "next");
+    expectBypass(at(1)("prev", 2, 1)!, "prev");
+    expect(at(1)("next", 3, 2)).toMatchObject({
+      tone: "added",
+      d: expect.stringContaining("H"),
+    });
+    expect(at(1)("prev", 3, 1)).toMatchObject({
+      tone: "added",
+      d: expect.stringContaining("H"),
+    });
+    expect(at(2)("prev", 2, 1)?.tone).toBe("removed");
+    expectBypass(at(2)("prev", 2, 1)!, "prev");
+    expect(at(2)("prev", 2, 3)).toMatchObject({
+      tone: "added",
+      d: expect.stringContaining("H"),
+    });
+    expect(at(3)("next", 1, 2)?.tone).toBe("removed");
+    expectBypass(at(3)("next", 1, 2)!, "next");
+    expect(at(3)("next", 1, 3)).toMatchObject({
+      tone: "added",
+      d: expect.stringContaining("H"),
+    });
+    expect(at(4)("next", 1, 2)).toBeUndefined();
+    expect(at(4)("prev", 2, 3)?.d).toContain("H");
+    expect(at(1)("next", 1, 2)?.d).toBe(at(3)("next", 1, 2)?.d);
+  });
+
+  it("keeps a removed node in its slot until commit and then closes the gap", () => {
+    const before = snapshot(
+      [a, { ...b, next: 3 }, { ...x, prev: 2, next: null }],
+      "COMMITTED",
+    );
+    const working = snapshot(
+      [
+        { ...a, next: 3 },
+        { ...b, prev: null, next: null },
+        { ...x, prev: 1, next: null },
+      ],
+      "WORKING",
+      1,
+      3,
+    );
+    const settled = snapshot([working.nodes[0], working.nodes[2]], "COMMITTED");
+    const start = step({ ...before, phase: "WORKING" }, "OPERATION_STARTED");
+    const rewrite = step(working, "LINKED_REFERENCE_WRITTEN", {
+      nodeId: 3,
+      field: "prev",
+      previousTargetId: 2,
+      targetId: 1,
+    });
+    const frames = [start, rewrite, step(settled, "OPERATION_COMPLETED")];
+    const operations = traceOperations({ before, steps: frames } as Trace)!;
+    const at = (i: number) => positionsFor(frames[i].snapshot, operations[i]);
+    expect(at(1).positions).toEqual(at(0).positions);
+    expect(nodePlacements(working, operations[1]).get(2)).toBe("detached");
+    const links = drawnLinks(rewrite, at(1).positions);
+    expectBypass(links("next", 1, 3)!, "next");
+    expectBypass(links("prev", 3, 1)!, "prev");
+    expect(links("prev", 3, 2)).toMatchObject({
+      tone: "removed",
+      d: expect.stringContaining("H"),
+    });
+    expect(at(2).positions.get(3)).toEqual(at(0).positions.get(2));
+    expect(at(2).positions.has(2)).toBe(false);
+    expect(at(1).positions.get(2)).toEqual(at(0).positions.get(2));
   });
 
   it("shows a colored null terminal and one position per endpoint during a write", () => {
@@ -219,10 +252,10 @@ describe("LinkedList physical layout", () => {
       pointerPosition("first", positions, targets).x - terminal!.x,
     ).toBeGreaterThan(14);
     expect(targets).toEqual({ first: 1, last: 1 });
-    expect(
-      pointerPosition("last", positions, targets).y -
-        pointerPosition("first", positions, targets).y,
-    ).toBeGreaterThan(18);
+    const first = pointerPosition("first", positions, targets);
+    const last = pointerPosition("last", positions, targets);
+    expect(last.y).toBe(first.y);
+    expect(last.x - first.x).toBeGreaterThan(40);
     for (const link of links.filter((link) => link.target === null))
       expect(referenceRoute(link, positions, targets)?.terminal).toBeDefined();
     const withDetached = snapshot([only, b], "WORKING", 1, 1);
@@ -265,24 +298,25 @@ describe("LinkedList physical layout", () => {
       nodeId: 3,
       next: 2,
     });
-    const operations = traceOperations({
-      before,
-      steps: [allocation],
-    } as Trace)!;
-    expect([...nodePlacements(working, operations[0])]).toEqual([
+    const frames = [
+      step({ ...before, phase: "WORKING" }, "OPERATION_STARTED"),
+      allocation,
+    ];
+    const operations = traceOperations({ before, steps: frames } as Trace)!;
+    expect([...nodePlacements(working, operations[1])]).toEqual([
       [1, "connected"],
       [2, "connected"],
       [3, "staged"],
     ]);
     const cut = { ...working, first: 2 };
-    expect([...nodePlacements(cut, operations[0])]).toEqual([
+    expect([...nodePlacements(cut, operations[1])]).toEqual([
       [1, "detached"],
       [2, "connected"],
       [3, "staged"],
     ]);
-    expect(nodePlacements({ ...cut, last: null, first: null }).get(2)).toBe(
-      "detached",
-    );
+    expect(
+      nodePlacements({ ...cut, last: null, first: null }, operations[1]).get(2),
+    ).toBe("detached");
     expect(nodePlacements(before).get(1)).toBe("connected");
   });
 });

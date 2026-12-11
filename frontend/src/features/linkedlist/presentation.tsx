@@ -2,7 +2,7 @@ import { X } from "lucide-react";
 import { isLinked, type CollectionSnapshot, type Step } from "../../api/types";
 import { fieldLabel } from "../../i18n/fields";
 import { russian, type Translator } from "../../i18n/locale";
-import type { Position } from "./layout";
+import type { NodePosition } from "./layout";
 import type { NodeSelection } from "../hashmap/identity";
 import { elementLabel } from "../arraylist/presentation";
 
@@ -14,7 +14,7 @@ export const selection = (id: number): NodeSelection => ({
 
 export function focusedNode(
   step: Step | undefined,
-  positions: Map<number, Position>,
+  positions: Map<number, NodePosition>,
 ) {
   if (!step) return;
   const { nodeId, targetId, fromNodeId, previousTargetId } = step.details;
