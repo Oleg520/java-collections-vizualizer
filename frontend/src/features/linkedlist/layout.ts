@@ -6,6 +6,7 @@ import {
 } from "../../api/types";
 
 export const card = { width: 116, height: 72 };
+export const nullMarker = { width: 28, height: 14, offset: 24 };
 const stride = 174;
 const left = 48;
 export const rowY = 104;
@@ -185,10 +186,23 @@ export function pointerPosition(
 
 type Route = { d: string; terminal?: Point };
 
+const interpolate = (from: number, to: number, fraction: number) =>
+  from + (to - from) * fraction;
+
+export function allocationOpacity(opening: number, slotWidth?: number) {
+  if (slotWidth === undefined) return opening;
+  const clearance = card.width + nullMarker.offset + nullMarker.width / 2;
+  return Math.max(
+    0,
+    (opening * slotWidth - clearance) / (slotWidth - clearance),
+  );
+}
+
 export function referenceRoute(
   link: Link,
   positions: Map<number, NodePosition>,
   targets: EndpointTargets,
+  bend = 1,
 ): Route | undefined {
   const target = positions.get(link.target ?? -1);
   if (link.field === "first" || link.field === "last") {
@@ -201,7 +215,7 @@ export function referenceRoute(
         link.tone === "added" || link.tone === "removed" ? side * 24 : 0;
       const terminal = { x: label.x + offset, y: y + 22 };
       return {
-        d: `M ${label.x + offset / 3} ${y} L ${terminal.x} ${terminal.y - 7}`,
+        d: `M ${label.x + offset / 3} ${y} L ${terminal.x} ${terminal.y - nullMarker.height / 2}`,
         terminal,
       };
     }
@@ -222,21 +236,43 @@ export function referenceRoute(
 
   if (!target) {
     const side = right ? 1 : -1;
-    const terminal = { x: x + side * 24, y };
-    return { d: `M ${x} ${y} H ${terminal.x - side * 14}`, terminal };
-  }
-  if (Math.abs(owner.slot - target.slot) === 1) {
-    const end = target.x + (right ? -4 : card.width + 4);
-    return { d: `M ${x} ${y} H ${end}` };
+    const terminal = { x: x + side * nullMarker.offset, y };
+    return {
+      d: `M ${x} ${y} H ${terminal.x - (side * nullMarker.width) / 2}`,
+      terminal,
+    };
   }
 
-  // Bypass the cards in the gap on the side dedicated to this field.
+  const endX = target.x + (right ? -4 : card.width + 4);
+  if (Math.abs(owner.slot - target.slot) === 1 || bend === 0)
+    return { d: `M ${x} ${y} H ${endX}` };
+
+  // During insertion, move the bypass ports around the card corners so the
+  // old straight link can open into an arc without crossing either card.
   const edge = next ? rowY : rowY + card.height;
   const side = next ? -1 : 1;
-  const start = owner.x + (right ? card.width - 22 : 22);
-  const end = target.x + (right ? 22 : card.width - 22);
-  const control = edge + side * curveHeight;
+  const aroundCorner = Math.min(1, bend * 2);
+  const alongEdge = Math.max(0, bend * 2 - 1);
+  const start = {
+    x: interpolate(x, owner.x + (right ? card.width - 22 : 22), alongEdge),
+    y: interpolate(y, edge, aroundCorner),
+  };
+  const end = {
+    x: interpolate(endX, target.x + (right ? 22 : card.width - 22), alongEdge),
+    y: interpolate(y, edge + side * 4, aroundCorner),
+  };
+  const controlY = interpolate(y, edge + side * curveHeight, bend);
+  const controlStartX = interpolate(
+    interpolate(start.x, end.x, 1 / 3),
+    start.x,
+    bend,
+  );
+  const controlEndX = interpolate(
+    interpolate(start.x, end.x, 2 / 3),
+    end.x,
+    bend,
+  );
   return {
-    d: `M ${start} ${edge} C ${start} ${control} ${end} ${control} ${end} ${edge + side * 4}`,
+    d: `M ${start.x} ${start.y} C ${controlStartX} ${controlY} ${controlEndX} ${controlY} ${end.x} ${end.y}`,
   };
 }

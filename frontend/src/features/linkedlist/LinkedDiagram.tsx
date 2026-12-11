@@ -10,12 +10,14 @@ import {
 } from "../hashmap/transitions";
 import { focusedNode, selection, type NodeSelection } from "./presentation";
 import {
+  allocationOpacity,
   canvasHeight,
   card,
   endpoints,
   endpointTargets,
   linksFor,
   nodePlacements,
+  nullMarker,
   pointerPosition,
   positionsFor,
   referenceRoute,
@@ -113,14 +115,45 @@ export function LinkedDiagram({
       )
     )
       return;
+    const candidate = step?.details.nodeId;
+    const openingId =
+      step?.event === "LINKED_NODE_CREATED" &&
+      cursor > from.cursor &&
+      typeof candidate === "number" &&
+      positions.has(candidate) &&
+      !from.positions.has(candidate)
+        ? candidate
+        : undefined;
     const moving = new Map<number, NodePosition>();
     for (const [id, point] of positions) {
       const old = from.positions.get(id);
-      // Open the slot and show the new node in the same frame, with no overlapping cards.
-      if (!old) return;
-      if (old.x !== point.x) moving.set(id, old);
+      if (!old) {
+        if (id !== openingId) return;
+      } else if (old.x !== point.x) {
+        moving.set(id, old);
+      }
     }
-    if (!moving.size) return;
+    if (!moving.size && openingId === undefined) return;
+
+    const openingNode =
+      openingId === undefined
+        ? undefined
+        : canvas.current.querySelector<HTMLElement>(
+            `[data-linked-id="${openingId}"]`,
+          );
+    const openingPosition =
+      openingId === undefined ? undefined : positions.get(openingId);
+    const openingSlot = openingPosition?.slot;
+    const successor =
+      openingPosition &&
+      [...positions.values()].find(
+        (point) => point.slot === openingPosition.slot + 1,
+      );
+    const slotWidth =
+      successor && openingPosition
+        ? successor.x - openingPosition.x
+        : undefined;
+    openingNode?.style.setProperty("pointer-events", "none");
     const nodes = [...moving.keys()].map((id) => ({
       id,
       element: canvas.current?.querySelector<HTMLElement>(
@@ -132,18 +165,34 @@ export function LinkedDiagram({
       isMoving(pointers[field]);
     const paths = links.flatMap((link, index) => {
       const field = link.field;
+      const owner = link.owner === null ? undefined : positions.get(link.owner);
+      const target =
+        link.target === null ? undefined : positions.get(link.target);
+      const openingLink =
+        openingId !== undefined &&
+        (link.owner === openingId || link.target === openingId);
+      const opensBypass =
+        openingSlot !== undefined &&
+        owner &&
+        target &&
+        Math.abs(owner.slot - target.slot) === 2 &&
+        (owner.slot + target.slot) / 2 === openingSlot;
       if (
+        !openingLink &&
         !isMoving(link.owner) &&
         !isMoving(link.target) &&
         !((field === "first" || field === "last") && isEndpointMoving(field))
       )
         return [];
+      const path = canvas.current?.querySelector<SVGPathElement>(
+        `[data-link-path="${index}"]`,
+      );
       return [
         {
           link,
-          path: canvas.current?.querySelector<SVGPathElement>(
-            `[data-link-path="${index}"]`,
-          ),
+          path,
+          reveal: openingLink ? path?.parentElement : undefined,
+          opensBypass,
           terminal: canvas.current?.querySelector<SVGGElement>(
             `[data-link-null="${index}"]`,
           ),
@@ -159,7 +208,10 @@ export function LinkedDiagram({
     let animation = 0;
     let running = true;
     const draw = (fraction: number) => {
-      const eased = 1 - (1 - fraction) ** 2;
+      const eased = 1 - (1 - fraction) ** (openingNode ? 3 : 2);
+      const opacity = allocationOpacity(eased, slotWidth);
+      openingNode?.style.setProperty("opacity", String(opacity));
+      if (opacity > 0) openingNode?.style.removeProperty("pointer-events");
       const coordinates = new Map(positions);
       for (const { id, element } of nodes) {
         const old = moving.get(id)!;
@@ -171,8 +223,14 @@ export function LinkedDiagram({
           `translate(${point.x}px, ${rowY}px)`,
         );
       }
-      for (const { link, path, terminal } of paths) {
-        const route = referenceRoute(link, coordinates, pointers);
+      for (const { link, path, terminal, reveal, opensBypass } of paths) {
+        reveal?.style.setProperty("opacity", String(opacity));
+        const route = referenceRoute(
+          link,
+          coordinates,
+          pointers,
+          opensBypass ? eased : 1,
+        );
         if (!route) continue;
         path?.style.setProperty("d", `path("${route.d}")`);
         if (route.terminal) {
@@ -190,18 +248,21 @@ export function LinkedDiagram({
       running = false;
       for (const { element } of nodes)
         element?.style.removeProperty("--linked-animated-position");
-      for (const { path, terminal } of paths) {
+      openingNode?.style.removeProperty("opacity");
+      openingNode?.style.removeProperty("pointer-events");
+      for (const { path, terminal, reveal } of paths) {
+        reveal?.style.removeProperty("opacity");
         path?.style.removeProperty("d");
         terminal?.style.removeProperty("transform");
       }
       for (const { label } of labels) label?.style.removeProperty("transform");
     };
+    const duration = openingNode
+      ? Math.min(0.42, 0.7 / speed)
+      : transitionDuration(speed);
     const start = performance.now();
     const tick = (now: number) => {
-      const fraction = Math.min(
-        1,
-        (now - start) / (1000 * transitionDuration(speed)),
-      );
+      const fraction = Math.min(1, (now - start) / (1000 * duration));
       if (fraction === 1) {
         settle();
         return;
@@ -217,7 +278,17 @@ export function LinkedDiagram({
       settle();
       motion.removeEventListener("change", settle);
     };
-  }, [positions, links, pointers, trace, cursor, navigation, speed, playing]);
+  }, [
+    positions,
+    links,
+    pointers,
+    step,
+    trace,
+    cursor,
+    navigation,
+    speed,
+    playing,
+  ]);
 
   return (
     <section
@@ -332,7 +403,13 @@ export function LinkedDiagram({
                         data-link-null={index}
                         transform={`translate(${route.terminal.x} ${route.terminal.y})`}
                       >
-                        <rect x="-14" y="-7" width="28" height="14" rx="4" />
+                        <rect
+                          x={-nullMarker.width / 2}
+                          y={-nullMarker.height / 2}
+                          width={nullMarker.width}
+                          height={nullMarker.height}
+                          rx="4"
+                        />
                         <text textAnchor="middle" dominantBaseline="central">
                           null
                         </text>

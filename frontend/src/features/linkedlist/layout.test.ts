@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { LinkedNode, LinkedSnapshot, Step, Trace } from "../../api/types";
 import {
+  allocationOpacity,
   card,
   endpointTargets,
   linksFor,
   nodePlacements,
+  nullMarker,
   pointerPosition,
   positionsFor,
   referenceRoute,
@@ -127,6 +129,45 @@ describe("LinkedList physical layout", () => {
       expect(at(0).positions).toEqual(positionsFor(before).positions);
     },
   );
+
+  it("reveals the allocated node only when its marker fits, or immediately starts fading at the tail", () => {
+    const { positions } = positionsFor(snapshot([a, b]));
+    const spacing = positions.get(b.id)!.x - positions.get(a.id)!.x;
+    const clearance = card.width + nullMarker.offset + nullMarker.width / 2;
+    expect(allocationOpacity(0, spacing)).toBe(0);
+    expect(allocationOpacity(clearance / spacing - 0.01, spacing)).toBe(0);
+    expect(
+      allocationOpacity((clearance + spacing) / (2 * spacing), spacing),
+    ).toBeCloseTo(0.5);
+    expect(allocationOpacity(1, spacing)).toBe(1);
+    expect(allocationOpacity(0.35)).toBe(0.35);
+  });
+
+  it("opens a bypass continuously from the previous straight link", () => {
+    const previous = positionsFor(snapshot([a, b])).positions;
+    const next = positionsFor(snapshot([a, x, b])).positions;
+    const atStart = new Map(
+      [...next].map(([id, point]) => [
+        id,
+        { ...point, x: previous.get(id)?.x ?? point.x },
+      ]),
+    );
+    const pointers = { first: 1, last: 2 };
+    for (const [field, owner, target] of [
+      ["next", 1, 2],
+      ["prev", 2, 1],
+    ] as const) {
+      const link = { field, owner, target, tone: "normal" } as const;
+      expect(referenceRoute(link, atStart, pointers, 0)).toEqual(
+        referenceRoute(link, previous, pointers),
+      );
+      const opening = referenceRoute(link, next, pointers, 0.5)!;
+      const settled = referenceRoute(link, next, pointers, 1)!;
+      expect(opening.d).toContain("C");
+      expect(opening.d).not.toBe(settled.d);
+      expectBypass(settled, field);
+    }
+  });
 
   it("makes both physical bypasses visible before, during and after a middle insert", () => {
     const before = snapshot([a, b], "COMMITTED");

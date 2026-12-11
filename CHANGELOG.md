@@ -6,7 +6,8 @@
   Show individual OpenJDK field writes, traversal and comparison steps, and
   physical links in intermediate frames. Show nodes in a single row with
   direct neighbor links, curved bypass links, and explicit null markers.
-  Trace node allocation and each observable constructor field write.
+  Animate the insertion slot at allocation and trace each observable
+  constructor field write.
 - Recover the actual collection and revision after a lost collection-switch
   response. Advertise the LinkedList snapshot capability before writes.
 
