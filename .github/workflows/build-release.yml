@@ -127,14 +127,14 @@ jobs:
           name: release-v2-${{ steps.release_ref.outputs.version }}-${{ steps.release_ref.outputs.sha }}-${{ github.run_attempt }}
           path: release-source/release-bundle/*
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7
           compression-level: 0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: backend-image-v2-${{ steps.release_ref.outputs.version }}-${{ steps.release_ref.outputs.sha }}-${{ github.run_attempt }}
           path: release-source/image-bundle/*
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7
           compression-level: 0
       - name: Clean job-owned image and bundles
         if: ${{ always() && steps.checkout.outcome == 'success' }}
