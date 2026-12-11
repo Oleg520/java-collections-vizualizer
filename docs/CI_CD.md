@@ -22,6 +22,10 @@ packager, JDK/base image и при квалификации runner. Dispatch у�
 Buildx, свободное место и результат AppArmor smoke. Workflow использует
 платформенный export Linux/amd64 и временные контейнер и сеть.
 
+```bash
+gh workflow run production-image.yml --ref "$BRANCH"
+```
+
 ## Среда сборки
 
 Все три workflow используют закреплённые SHA действий, `contents: read` и
