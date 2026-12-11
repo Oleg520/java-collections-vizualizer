@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Include gzip and Zstandard copies of released JavaScript and CSS assets in
+  the verified frontend archive
+  ([#107](https://github.com/Oleg520/java-collections-vizualizer/issues/107)).
+
 - Run Verify, Verify image and Build release on GitHub-hosted Ubuntu 24.04 with
   Temurin 21, including Verify for documentation-only pull requests
   ([#104](https://github.com/Oleg520/java-collections-vizualizer/issues/104)).

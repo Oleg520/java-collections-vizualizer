@@ -28,6 +28,12 @@ artifacts.
 
 The bundle name is `release-v2-VERSION-SHA-ATTEMPT`, retained for 7 days. Frontend includes a
 small /release.json marker containing SHA/version for delivery verification.
+JavaScript and CSS under `assets/` are packaged alongside `.gz` and `.zst`
+representations of the same bytes. The packager uses timestamp-free gzip and
+single-threaded `zstd` with fixed settings. All variants share the provenance
+and digest of `frontend.tar`. Preserve the original tar for delivery and
+recovery. When updating compression tools, check byte compatibility for
+retained content-hashed assets.
 The packager normalizes tar timestamps/ownership and the Maven workflow fixes
 outputTimestamp to the source commit timestamp. Do not assume independently
 rebuilt bytes are interchangeable: preserve the original verified bundle.
