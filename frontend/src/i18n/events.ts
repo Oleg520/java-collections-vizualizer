@@ -246,13 +246,10 @@ export const eventMessages = {
     "Сравнение значения: null или equals",
     "Compare the value using null or equals",
   ],
-  LINKED_REPLACED: ["Значение узла заменено", "Node value replaced"],
-  LINKED_INSERTED: ["Узел связан с соседями", "Node linked to its neighbors"],
-  LINKED_REMOVED: [
-    "Узел отсоединён, соседние ссылки обновлены",
-    "Node unlinked and neighboring links updated",
-  ],
-  LINKED_CLEARED: ["Все узлы отсоединены", "All nodes detached"],
+  LINKED_NODE_CREATED: ["Создан узел", "Allocate a node"],
+  LINKED_REFERENCE_WRITTEN: ["Изменена ссылка", "Write a reference"],
+  LINKED_ITEM_WRITTEN: ["Изменено значение узла", "Write the node value"],
+  LINKED_SIZE_WRITTEN: ["Изменён размер списка", "Write the list size"],
   LINKED_RESET: ["Создан пустой LinkedList", "Empty LinkedList created"],
 } satisfies Record<string, Pair>;
 export function eventExplanation(locale: Locale, step: Step): string {
@@ -307,6 +304,13 @@ export function eventExplanation(locale: Locale, step: Step): string {
     return `${text} · ${d.endpoint} → ${d.nodeId == null ? "null" : `#${d.nodeId}`}`;
   if (step.event === "LINKED_HOP" && typeof d.fromNodeId === "number")
     return `${text} · #${d.fromNodeId}.${d.direction} → ${d.nodeId == null ? "null" : `#${d.nodeId}`}`;
+  if (step.event === "LINKED_REFERENCE_WRITTEN") {
+    const owner = d.nodeId === null ? "" : `#${d.nodeId}.`;
+    const target = (id: unknown) => (id === null ? "null" : `#${id}`);
+    return `${text} · ${owner}${d.field}: ${target(d.previousTargetId)} → ${target(d.targetId)}`;
+  }
+  if (step.event === "LINKED_SIZE_WRITTEN")
+    return `${text} · size: ${d.previousSize} → ${d.size}`;
   if (step.event === "LIST_RESET") {
     const capacity = Object.hasOwn(d, "constructor")
       ? d["constructor"]

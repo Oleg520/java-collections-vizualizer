@@ -276,9 +276,11 @@ export function TraceInspector({
                       <DetailValue
                         value={v}
                         model={
-                          k === "result" || k === "element" || k === "key"
-                            ? k
-                            : undefined
+                          k === "previousElement"
+                            ? "element"
+                            : k === "result" || k === "element" || k === "key"
+                              ? k
+                              : undefined
                         }
                         label={(key) => fieldLabel(t, key)}
                       />

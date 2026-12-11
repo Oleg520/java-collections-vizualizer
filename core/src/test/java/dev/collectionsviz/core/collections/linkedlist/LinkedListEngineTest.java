@@ -7,6 +7,8 @@ import dev.collectionsviz.core.protocol.command.Operation;
 import dev.collectionsviz.core.protocol.command.OperationType;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.LinkedList;
 import java.util.stream.IntStream;
@@ -70,7 +72,7 @@ class LinkedListEngineTest {
     }
 
     @Test
-    void fullSizeMissAndClearTraceAllHopsWithConsistentFrames() {
+    void fullSizeMissAndClearRetainEveryPhysicalStep() {
         for (int i = 0; i < 128; i++) run(ADD, null, i);
         var full = engine.snapshot();
         assertEquals("SIZE_LIMIT", assertThrows(InputException.class, () -> run(ADD_FIRST, null, 0)).reason());
@@ -81,8 +83,84 @@ class LinkedListEngineTest {
         var targets = new java.util.ArrayList<>(IntStream.rangeClosed(2, 128).mapToObj(i -> (long) i).toList());
         targets.add(null);
         assertWalk(miss, "first", "next", targets);
-        assertWalk(run(CLEAR, null, null), "first", "next", targets);
+        assertEquals(259, miss.steps().size());
+        var clear = run(CLEAR, null, null);
+        assertWalk(clear, "first", "next", targets);
+        assertEquals(516, clear.steps().size());
+        var lastWorking = clear.steps().get(514).snapshot();
+        assertEquals(0, lastWorking.size());
+        assertEquals(128, lastWorking.nodes().size());
+        assertNull(lastWorking.first());
+        assertNull(lastWorking.last());
+        assertTrue(lastWorking.nodes().stream().allMatch(node ->
+                node.prev() == null && node.next() == null && node.element().equals(Element.of(null))));
+        assertEquals(full, clear.before());
         assertEquals(List.of(), ids(engine.snapshot()));
+    }
+
+    @Test
+    void middleInsertionShowsAllocationAndAsymmetricReferencesBeforeSizeChanges() {
+        for (String item : List.of("A", "B", "C")) run(ADD, null, item);
+        var trace = run(ADD_AT, 1, "X");
+        assertEquals(List.of("new#4", "prev#2", "next#1", "size"), writes(trace));
+        var physical = trace.steps().stream().filter(step -> step.stage().equals("mutation")).toList();
+        var allocated = physical.get(0).snapshot();
+        assertEquals(List.of(1L, 2L, 3L, 4L), ids(allocated));
+        assertEquals(3, allocated.size());
+        assertEquals(1L, allocated.nodes().getLast().prev());
+        assertEquals(2L, allocated.nodes().getLast().next());
+        assertEquals(4L, physical.get(1).snapshot().nodes().get(1).prev());
+        assertEquals(2L, physical.get(1).snapshot().nodes().getFirst().next());
+        assertEquals(4L, physical.get(2).snapshot().nodes().getFirst().next());
+        assertEquals(3, physical.get(2).snapshot().size());
+        assertSame(physical.get(2).snapshot().nodes(), physical.get(3).snapshot().nodes());
+        assertEquals(List.of(1L, 4L, 2L, 3L), ids(trace.committed()));
+    }
+
+    @Test
+    void dequeAndIndexedRemovalFollowTheirOwnOpenJdkWriteOrder() {
+        for (String item : List.of("A", "B", "C", "D", "E")) run(ADD, null, item);
+        assertEquals(List.of("item#1", "next#1", "first", "prev#2", "size"),
+                writes(run(REMOVE_FIRST, null, null)));
+        assertEquals(List.of("item#5", "prev#5", "last", "next#4", "size"),
+                writes(run(REMOVE_LAST, null, null)));
+        assertEquals(List.of("next#2", "prev#3", "prev#4", "next#3", "item#3", "size"),
+                writes(run(REMOVE_AT, 1, null)));
+        assertEquals(List.of("first", "prev#4", "next#2", "item#2", "size"),
+                writes(run(REMOVE_OBJECT, null, "B")));
+        assertEquals(List.of("item#4", "last", "first", "size"), writes(run(REMOVE_LAST, null, null)));
+        assertEquals(List.of("new#6", "first", "last", "size"), writes(run(ADD_FIRST, null, null)));
+        assertEquals(List.of("first", "last", "size"), writes(run(REMOVE_FIRST, null, null)));
+    }
+
+    @Test
+    void clearReadsLiveLinksAndKeepsClearedNodesInWorkingFrames() {
+        run(ADD, null, "A");
+        run(ADD, null, null);
+        var trace = run(CLEAR, null, null);
+        assertEquals(List.of("item#1", "next#1", "prev#2", "last", "first", "size"), writes(trace));
+        var hop = trace.steps().stream().filter(step -> step.event().equals("LINKED_HOP")).findFirst().orElseThrow();
+        assertEquals(2L, hop.snapshot().nodes().getFirst().next());
+        var afterWrites = trace.steps().getLast().index() - 1;
+        assertEquals(List.of(1L, 2L), ids(trace.steps().get(afterWrites).snapshot()));
+        assertEquals(List.of(), ids(trace.committed()));
+        assertEquals(List.of(), writes(run(CLEAR, null, null)));
+    }
+
+    private static List<String> writes(Trace<LinkedListSnapshot> trace) {
+        var writes = new ArrayList<String>();
+        for (var step : trace.steps()) {
+            var id = step.details().get("nodeId");
+            switch (step.event()) {
+                case "LINKED_NODE_CREATED" -> writes.add("new#" + id);
+                case "LINKED_ITEM_WRITTEN" -> writes.add("item#" + id);
+                case "LINKED_REFERENCE_WRITTEN" ->
+                        writes.add(step.details().get("field") + (id == null ? "" : "#" + id));
+                case "LINKED_SIZE_WRITTEN" -> writes.add("size");
+                default -> { }
+            }
+        }
+        return writes;
     }
 
     private Trace<LinkedListSnapshot> run(OperationType type, Integer index, Object value) {
@@ -99,9 +177,19 @@ class LinkedListEngineTest {
 
     private static void check(LinkedListSnapshot snapshot) {
         var nodes = snapshot.nodes();
-        assertEquals(nodes.size(), snapshot.size());
         var ids = ids(snapshot);
-        assertEquals(ids.stream().distinct().toList(), ids);
+        var unique = new HashSet<>(ids);
+        assertEquals(ids.size(), unique.size());
+        assertTrue(snapshot.size() >= 0 && snapshot.size() <= 128);
+        assertTrue(snapshot.first() == null || unique.contains(snapshot.first()));
+        assertTrue(snapshot.last() == null || unique.contains(snapshot.last()));
+        for (var node : nodes) {
+            assertTrue(node.prev() == null || unique.contains(node.prev()));
+            assertTrue(node.next() == null || unique.contains(node.next()));
+        }
+        if (snapshot.phase().equals("WORKING")) return;
+        assertEquals("COMMITTED", snapshot.phase());
+        assertEquals(nodes.size(), snapshot.size());
         assertEquals(nodes.isEmpty() ? null : ids.getFirst(), snapshot.first());
         assertEquals(nodes.isEmpty() ? null : ids.getLast(), snapshot.last());
         for (int i = 0; i < nodes.size(); i++) {

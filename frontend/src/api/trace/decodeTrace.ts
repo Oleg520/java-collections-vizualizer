@@ -1,5 +1,5 @@
 import { ClientError } from "../../i18n/errors";
-import type { SessionTrace, Snapshot } from "../types";
+import type { SessionTrace, Snapshot, Trace } from "../types";
 import {
   decodeHashMapTrace,
   validatePhysicalSnapshot,
@@ -8,7 +8,7 @@ import {
 import { decodeArrayTrace, type CompactArrayTrace } from "./arraylist";
 import {
   decodeLinkedTrace,
-  validateLinkedSnapshot,
+  validateFullLinkedTrace,
   type CompactLinkedTrace,
 } from "./linkedlist";
 import type { LinkedSnapshot } from "../types";
@@ -39,12 +39,7 @@ export function decodeTrace(
     if (response.trace.collection === "LINKED_LIST") {
       if (response.schemaVersion !== 1 || response.trace.schemaVersion !== 1)
         throw new ClientError("errors.traceVersion");
-      for (const snapshot of [
-        response.trace.before,
-        ...response.trace.steps.map((s) => s.snapshot),
-        response.trace.committed,
-      ])
-        validateLinkedSnapshot(snapshot as LinkedSnapshot);
+      validateFullLinkedTrace(response.trace as Trace<LinkedSnapshot>);
     }
     return response;
   }

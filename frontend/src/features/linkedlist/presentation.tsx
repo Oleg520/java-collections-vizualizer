@@ -1,7 +1,8 @@
 import { X } from "lucide-react";
-import { isLinked, type CollectionSnapshot, type Trace } from "../../api/types";
+import { isLinked, type CollectionSnapshot, type Step } from "../../api/types";
 import { fieldLabel } from "../../i18n/fields";
 import { russian, type Translator } from "../../i18n/locale";
+import type { Position } from "./layout";
 import type { NodeSelection } from "../hashmap/identity";
 import { elementLabel } from "../arraylist/presentation";
 
@@ -11,35 +12,15 @@ export const selection = (id: number): NodeSelection => ({
   preferredObjectId: id,
 });
 
-export function routeAt(trace?: Trace, cursor = -1) {
-  const visited = new Set<number>();
-  const hops = new Set<string>();
-  let active: number | undefined;
-  for (let i = cursor; trace && i >= 0; i--) {
-    const step = trace.steps[i];
-    if (!step || step.event === "OPERATION_STARTED") break;
-    const { nodeId, fromNodeId, direction, next, prev } = step.details;
-    if (typeof nodeId === "number") visited.add(nodeId);
-    if (step.event === "LINKED_HOP" && typeof fromNodeId === "number") {
-      visited.add(fromNodeId);
-      hops.add(`${fromNodeId}:${direction}:${nodeId}`);
-    }
-    if (active === undefined) {
-      const current =
-        step.event === "LINKED_REMOVED"
-          ? (next ?? prev)
-          : (nodeId ?? fromNodeId);
-      if (typeof current === "number") active = current;
-    }
-  }
-  const state = trace?.steps[cursor]?.snapshot;
-  if (
-    !state ||
-    !isLinked(state) ||
-    !state.nodes.some((node) => node.id === active)
-  )
-    active = undefined;
-  return { active, visited, hops };
+export function focusedNode(
+  step: Step | undefined,
+  positions: Map<number, Position>,
+) {
+  if (!step) return;
+  const { nodeId, targetId, fromNodeId, previousTargetId } = step.details;
+  return [nodeId, targetId, fromNodeId, previousTargetId].find(
+    (id): id is number => typeof id === "number" && positions.has(id),
+  );
 }
 
 export const algorithm = (t: Translator = russian) => [
@@ -53,7 +34,7 @@ export const algorithm = (t: Translator = russian) => [
   ["search", "indexOf / lastIndexOf / remove(Object)", t("linked.searchNote")],
   [
     "mutation",
-    "linkFirst / linkLast / linkBefore / unlink / clear",
+    "linkFirst / linkLast / linkBefore / unlinkFirst / unlinkLast / unlink / clear",
     t("linked.mutationNote"),
   ],
 ];
@@ -82,10 +63,12 @@ export function selectedDetails(
           <X size={16} />
         </button>
         <dl>
-          <div>
-            <dt>{fieldLabel(t, "index")}</dt>
-            <dd>{index}</dd>
-          </div>
+          {snapshot.phase === "COMMITTED" && (
+            <div>
+              <dt>{fieldLabel(t, "index")}</dt>
+              <dd>{index}</dd>
+            </div>
+          )}
           <div>
             <dt>{fieldLabel(t, "type")}</dt>
             <dd>{node.element.type}</dd>

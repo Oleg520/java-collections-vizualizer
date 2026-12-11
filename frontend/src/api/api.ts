@@ -1,6 +1,6 @@
 import { validatePhysicalSnapshot } from "./trace/hashmap";
 import { validateLinkedSnapshot } from "./trace/linkedlist";
-import { isArray, isLinked } from "./types";
+import { isArray, isHashMap, isLinked } from "./types";
 import {
   decodeTrace,
   type CompactArrayTrace,
@@ -57,17 +57,6 @@ function apiMessage(status: number, code: string, message: unknown): string {
 
 async function request<T>(path: string, data?: unknown): Promise<T> {
   try {
-    if (data !== undefined && path.includes("snapshotVersion=2")) {
-      const health = await request<{ hashMapSnapshotVersion?: string }>(
-        "/health",
-      );
-      if (health.hashMapSnapshotVersion !== "2")
-        throw new ApiError(
-          "Несовместимый backend. Обновите backend и страницу; команда не отправлена.",
-          426,
-          "API_VERSION_MISMATCH",
-        );
-    }
     const response = await fetch(`${base}/api/v1${path}`, {
       method: data === undefined ? "GET" : "POST",
       headers:
@@ -131,83 +120,149 @@ async function request<T>(path: string, data?: unknown): Promise<T> {
 }
 const versionQuery = (collection: string) =>
   collection === "HASH_MAP" ? "snapshotVersion=2" : "snapshotVersion=1";
-function checkedSession(session: Session): Session {
-  if (session.collection === "HASH_MAP" && session.schemaVersion !== 2)
-    throw new ApiError(
-      "Несовместимая версия HashMap API; обновите backend. Операция не повторяется.",
-      0,
-      "INCOMPATIBLE_RESPONSE",
+// Protocol 2 is accepted by all three collections for reset and recovery reads.
+const switchVersionQuery = "snapshotVersion=2";
+
+export class ApiPreflightError extends ApiError {
+  constructor(error: ApiError) {
+    super(
+      error.message,
+      error.status,
+      error.code,
+      error.retryAt,
+      error.reason,
+      error.params,
     );
-  if (session.collection === "LINKED_LIST") {
-    if (session.schemaVersion !== 1 || !isLinked(session.state))
+  }
+}
+
+async function requireCapabilities(...collections: string[]) {
+  const hashMap = collections.includes("HASH_MAP");
+  const linkedList = collections.includes("LINKED_LIST");
+  if (!hashMap && !linkedList) return;
+  try {
+    const health = await request<{
+      hashMapSnapshotVersion?: string;
+      linkedListSnapshotVersion?: string;
+    }>("/health");
+    if (
+      (hashMap && health.hashMapSnapshotVersion !== "2") ||
+      (linkedList && health.linkedListSnapshotVersion !== "1")
+    )
       throw new ApiError(
-        "Incompatible LinkedList API",
-        0,
-        "INCOMPATIBLE_RESPONSE",
+        "Несовместимый backend. Обновите backend и страницу; команда не отправлена.",
+        426,
+        "API_VERSION_MISMATCH",
       );
-    validateLinkedSnapshot(session.state);
-  } else if (!isArray(session.state) && !isLinked(session.state)) {
-    validatePhysicalSnapshot(session.state);
+  } catch (error) {
+    if (error instanceof ApiError) throw new ApiPreflightError(error);
+    throw error;
+  }
+}
+
+const incompatible = () =>
+  new ApiError(
+    "Несовместимый ответ API. Обновите состояние.",
+    0,
+    "INCOMPATIBLE_RESPONSE",
+  );
+
+function checkedSession(session: Session, expected?: CollectionType): Session {
+  if (expected !== undefined && session.collection !== expected)
+    throw incompatible();
+  const { state, schemaVersion } = session;
+  if (state?.phase !== "COMMITTED") throw incompatible();
+  switch (session.collection) {
+    case "HASH_MAP":
+      if (schemaVersion !== 2 || !isHashMap(state)) throw incompatible();
+      validatePhysicalSnapshot(state);
+      break;
+    case "LINKED_LIST":
+      if (schemaVersion !== 1 || !isLinked(state)) throw incompatible();
+      validateLinkedSnapshot(state);
+      break;
+    case "ARRAY_LIST":
+      if (schemaVersion !== 1 || !isArray(state)) throw incompatible();
+      break;
+    default:
+      throw incompatible();
   }
   return session;
 }
+
+async function mutateTrace(session: Session, path: string, data: object) {
+  await requireCapabilities(session.collection);
+  const response = await request<
+    CompactSessionTrace | CompactArrayTrace | CompactLinkedTrace
+  >(
+    `/sessions/${session.id}/${path}?encoding=compact&${versionQuery(session.collection)}`,
+    { expectedRevision: session.revision, ...data },
+  );
+  const encoding =
+    session.collection === "HASH_MAP"
+      ? "node-table-v2"
+      : session.collection === "LINKED_LIST"
+        ? "linked-frames-v1"
+        : "array-frames-v1";
+  if (
+    response.encoding !== encoding ||
+    response.trace?.collection !== session.collection ||
+    response.sessionId !== session.id ||
+    response.revision !== session.revision + 1
+  )
+    throw incompatible();
+  return decodeTrace(response);
+}
+
 export const api = {
-  create: (collection: CollectionType = "HASH_MAP", initialCapacity?: number) =>
-    request<Session>(`/sessions?${versionQuery(collection)}`, {
+  create: async (
+    collection: CollectionType = "HASH_MAP",
+    initialCapacity?: number,
+  ) => {
+    await requireCapabilities(collection);
+    return checkedSession(
+      await request<Session>(`/sessions?${versionQuery(collection)}`, {
+        collection,
+        initialCapacity,
+      }),
       collection,
-      initialCapacity,
-    }).then(checkedSession),
-  reset: (
+    );
+  },
+  reset: async (
     session: Session,
     collection: CollectionType,
     initialCapacity?: number,
-  ) =>
-    request<Session>(`/sessions/${session.id}/reset?snapshotVersion=2`, {
-      expectedRevision: session.revision,
+  ) => {
+    await requireCapabilities(session.collection, collection);
+    const response = checkedSession(
+      await request<Session>(
+        `/sessions/${session.id}/reset?${switchVersionQuery}`,
+        {
+          expectedRevision: session.revision,
+          collection,
+          initialCapacity,
+        },
+      ),
       collection,
-      initialCapacity,
-    }).then(checkedSession),
-  get: (id: string, collection: string = "HASH_MAP") =>
-    request<Session>(`/sessions/${id}?${versionQuery(collection)}`).then(
-      checkedSession,
-    ),
+    );
+    if (
+      response.id !== session.id ||
+      response.revision !== session.revision + 1
+    )
+      throw incompatible();
+    return response;
+  },
+  get: async (id: string) => {
+    const response = checkedSession(
+      await request<Session>(`/sessions/${id}?${switchVersionQuery}`),
+    );
+    if (response.id !== id) throw incompatible();
+    return response;
+  },
   scenarios: (collection: CollectionType = "HASH_MAP") =>
     request<Scenario[]>(`/scenarios?collection=${collection}`),
   command: (session: Session, operation: Operation) =>
-    request<CompactSessionTrace | CompactArrayTrace | CompactLinkedTrace>(
-      `/sessions/${session.id}/commands?encoding=compact&${versionQuery(session.collection)}`,
-      {
-        expectedRevision: session.revision,
-        operation,
-      },
-    ).then((response) => {
-      if (
-        session.collection === "HASH_MAP" &&
-        response.encoding !== "node-table-v2"
-      )
-        throw new ApiError(
-          "Несовместимая версия HashMap trace; обновите состояние. Команда не повторяется.",
-          0,
-          "INCOMPATIBLE_RESPONSE",
-        );
-      return decodeTrace(response);
-    }),
+    mutateTrace(session, "commands", { operation }),
   scenario: (session: Session, name: string) =>
-    request<CompactSessionTrace | CompactArrayTrace | CompactLinkedTrace>(
-      `/sessions/${session.id}/scenarios/${name}?encoding=compact&${versionQuery(session.collection)}`,
-      {
-        expectedRevision: session.revision,
-      },
-    ).then((response) => {
-      if (
-        session.collection === "HASH_MAP" &&
-        response.encoding !== "node-table-v2"
-      )
-        throw new ApiError(
-          "Несовместимая версия HashMap trace; обновите состояние. Команда не повторяется.",
-          0,
-          "INCOMPATIBLE_RESPONSE",
-        );
-      return decodeTrace(response);
-    }),
+    mutateTrace(session, `scenarios/${name}`, {}),
 };

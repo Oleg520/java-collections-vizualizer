@@ -375,8 +375,11 @@ limit или закреплённый hashCode). Пример:
 
 Создайте сессию с `collection: "LINKED_LIST"` и `snapshotVersion=1`. Начальная
 ёмкость отсутствует или равна JSON null. Для перехода между коллекциями
-через HTTP reset используется `snapshotVersion=2`. В обоих случаях ответ
-LinkedList содержит `schemaVersion: 1`.
+через HTTP reset используется `snapshotVersion=2`. Этот же параметр
+подходит для GET по известному UUID при восстановлении, когда коллекция могла
+смениться. Ответ LinkedList содержит `schemaVersion: 1`. Перед изменяющими
+запросами с участием LinkedList frontend проверяет, что `GET /api/v1/health`
+объявляет `linkedListSnapshotVersion="1"`.
 
 | Методы Java | Operation.type | Аргументы |
 | --- | --- | --- |
@@ -396,10 +399,13 @@ LinkedList содержит `schemaVersion: 1`.
 изменения revision.
 
 В полном снимке есть `collection`, `phase`, `size`, `first`, `last` и
-массив `nodes` в порядке от first к last. Узел имеет `id`, `element`, `prev`
-и `next`. Все ссылки обозначают ID узлов либо JSON null, включая обе ссылки
-в пустом списке. ID сохраняется при SET_AT и не переиспользуется внутри
-движка после CLEAR или RESET. HTTP reset создаёт новый движок.
+массив `nodes`. Узел имеет `id`, `element`, `prev` и `next`. Все указатели
+обозначают ID узлов текущего кадра либо JSON null. В COMMITTED массив содержит
+одну взаимную цепочку в порядке от first к last, длина равна size. В WORKING
+массив также содержит создаваемые или отсоединённые узлы. Допустимы
+односторонние ссылки и расхождение size с длиной массива. ID сохраняется при
+SET_AT и не переиспользуется внутри движка после CLEAR или RESET.
+HTTP reset создаёт новый движок.
 
 Компактный ответ `linked-frames-v1` хранит неизменяемые версии узлов в
 `nodePool` и топологии в `topologyPool`. Каждый кадр содержит `collection`,
@@ -408,3 +414,9 @@ LinkedList содержит `schemaVersion: 1`.
 восстанавливаются без изменений. `LINKED_START` сообщает конец обхода,
 `LINKED_HOP` — исходный узел, направление и цель (включая null),
 `LINKED_COMPARED` — узел, индекс, элемент и результат сравнения.
+
+`LINKED_NODE_CREATED` передаёт поля нового узла после конструктора.
+`LINKED_REFERENCE_WRITTEN` передаёт `field`, `nodeId` (null для first и last),
+`previousTargetId` и `targetId`. `LINKED_ITEM_WRITTEN` сообщает ID узла,
+прежнее и новое значения, а `LINKED_SIZE_WRITTEN` — `previousSize` и `size`.
+Кадры записей содержат состояние после записи.

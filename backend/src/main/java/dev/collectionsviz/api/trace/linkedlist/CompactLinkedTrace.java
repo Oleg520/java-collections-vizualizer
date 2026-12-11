@@ -8,6 +8,7 @@ import dev.collectionsviz.core.protocol.Step;
 import dev.collectionsviz.core.protocol.Trace;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -39,13 +40,19 @@ public record CompactLinkedTrace(int schemaVersion, UUID sessionId, long revisio
 
     private static final class Encoder {
         final Map<Node, Integer> nodes = new LinkedHashMap<>();
-        final Map<List<Node>, Integer> refs = new IdentityHashMap<>();
+        private record Header(int size, Long first, Long last) { }
+
+        final Map<List<Node>, List<Integer>> nodeRefs = new IdentityHashMap<>();
+        final Map<List<Node>, Map<Header, Integer>> topologyRefs = new IdentityHashMap<>();
         final List<Topology> topologies = new ArrayList<>();
 
         Frame frame(LinkedListSnapshot snapshot) {
-            int ref = refs.computeIfAbsent(snapshot.nodes(), chain -> {
-                var nodeRefs = chain.stream().map(node -> nodes.computeIfAbsent(node, n -> nodes.size())).toList();
-                topologies.add(new Topology(snapshot.size(), snapshot.first(), snapshot.last(), nodeRefs));
+            var header = new Header(snapshot.size(), snapshot.first(), snapshot.last());
+            var byHeader = topologyRefs.computeIfAbsent(snapshot.nodes(), ignored -> new HashMap<>());
+            int ref = byHeader.computeIfAbsent(header, key -> {
+                var refs = nodeRefs.computeIfAbsent(snapshot.nodes(), chain -> chain.stream()
+                        .map(node -> nodes.computeIfAbsent(node, n -> nodes.size())).toList());
+                topologies.add(new Topology(key.size(), key.first(), key.last(), refs));
                 return topologies.size() - 1;
             });
             return new Frame(snapshot.collection(), snapshot.phase(), ref);

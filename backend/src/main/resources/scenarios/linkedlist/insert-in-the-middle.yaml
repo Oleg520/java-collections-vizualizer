@@ -3,10 +3,10 @@ id: insert-in-the-middle
 order: 3
 ru:
   title: "Вставка в середину"
-  description: "Вставка узла перед найденным соседом."
+  description: "Создание узла и последовательное изменение ссылок соседей."
 en:
   title: "Insert in the Middle"
-  description: "Insert a node before the indexed successor."
+  description: "Allocate a node and update its neighbors one link at a time."
 constructor: {mode: DEFAULT}
 operations:
   - {type: ADD, element: {type: STRING, value: "A"}}

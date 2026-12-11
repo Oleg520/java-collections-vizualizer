@@ -35,7 +35,8 @@ class LocalizationEventContractTest {
                 if (step.details().containsKey(field)) details.put(field, step.details().get(field));
             }
             if (step.event().startsWith("LINKED_"))
-                for (String field : List.of("endpoint", "fromNodeId", "nodeId"))
+                for (String field : List.of("endpoint", "fromNodeId", "nodeId", "field",
+                        "previousTargetId", "targetId", "previousSize", "size"))
                     if (step.details().containsKey(field)) details.put(field, step.details().get(field));
             var row = new LinkedHashMap<String, Object>();
             row.put("event", step.event());

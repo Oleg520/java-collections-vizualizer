@@ -51,6 +51,18 @@ export function useJavaSession(playback: PlaybackActions) {
     });
   };
 
+  const publish = (current: Session, capacity?: number) => {
+    const actual = current.collection as CollectionType;
+    config.current = { collection: actual, capacity };
+    setCollection(actual);
+    setSession(current);
+  };
+
+  const loadScenarios = async (actual: CollectionType, generation: number) => {
+    const demos = await api.scenarios(actual);
+    if (generation === epoch.current) setScenarios(demos);
+  };
+
   const startSession = async (
     next = config.current.collection,
     capacity: number | null | undefined = next === config.current.collection
@@ -58,9 +70,9 @@ export function useJavaSession(playback: PlaybackActions) {
       : undefined,
   ) => {
     if (Date.now() < connection.current.retryAt) return;
-    // Capture the user intent before the catalog request can delay queue entry.
-    const creationFailure = connection.current.creationFailure;
-    const changedCollection = next !== config.current.collection;
+    const previousConfig = config.current;
+    const previous = connection.current.session;
+    const changedCollection = next !== previousConfig.collection;
     const generation = ++epoch.current;
     config.current = { collection: next, capacity: capacity ?? undefined };
     setCollection(next);
@@ -73,26 +85,36 @@ export function useJavaSession(playback: PlaybackActions) {
     setError(null);
     playback.reset();
     try {
-      const demos = await api.scenarios(next);
-      if (generation === epoch.current) setScenarios(demos);
-      const newSession = await connection.current.change(
+      const current = await connection.current.change(
         next,
         capacity ?? undefined,
         () => generation === epoch.current,
-        creationFailure,
       );
-      if (generation !== epoch.current) return;
-      if (!newSession) return;
-      setSession(newSession);
-      setScenarios(demos);
+      if (generation !== epoch.current || !current) return;
+      publish(current, capacity ?? undefined);
+      await loadScenarios(next, generation);
     } catch (e) {
       if (generation !== epoch.current) return;
       reportError(e);
-      setSession(
-        connection.current.session?.collection === next
-          ? connection.current.session
-          : null,
-      );
+      const current = connection.current.session;
+      if (current && !connection.current.needsRefresh) {
+        const actual = current.collection as CollectionType;
+        const keptCapacity =
+          current.id === previous?.id &&
+          current.revision === previous.revision &&
+          actual === previousConfig.collection
+            ? previousConfig.capacity
+            : actual === next
+              ? (capacity ?? undefined)
+              : undefined;
+        publish(current, keptCapacity);
+        if (changedCollection) {
+          // A catalog failure must not discard a reconciled UUID or revision.
+          await loadScenarios(actual, generation).catch(() => undefined);
+        }
+      } else {
+        setSession(current?.collection === next ? current : null);
+      }
     } finally {
       if (generation === epoch.current) {
         setRetryAt(connection.current.retryAt);
@@ -153,8 +175,10 @@ export function useJavaSession(playback: PlaybackActions) {
       const current = connection.current.session;
       setSession(current);
       if (current && current.collection !== config.current.collection) {
-        config.current = { collection: current.collection as CollectionType };
-        setCollection(current.collection as CollectionType);
+        const actual = current.collection as CollectionType;
+        publish(current);
+        setScenarios([]);
+        await loadScenarios(actual, generation).catch(() => undefined);
       }
       // A definite rejection keeps the same session object. Reconciliation replaces it.
       if (current !== session || connection.current.needsRefresh)
@@ -182,11 +206,8 @@ export function useJavaSession(playback: PlaybackActions) {
 
   const recoverSession = async () => {
     if (busyRef.current || Date.now() < connection.current.retryAt) return;
-    // A failed initial connection or a requested collection switch is explicit.
-    if (
-      !connection.current.session ||
-      connection.current.session.collection !== collection
-    ) {
+    // A known UUID can be reconciled with a read even if reset changed its collection.
+    if (!connection.current.session) {
       await startSession();
       return;
     }
@@ -198,15 +219,15 @@ export function useJavaSession(playback: PlaybackActions) {
     try {
       const current = await connection.current.refresh();
       if (generation !== epoch.current) return;
-      setSession(current);
-      if (current && current.collection !== collection) {
-        config.current = { collection: current.collection as CollectionType };
-        setCollection(current.collection as CollectionType);
+      if (!current) {
+        setSession(null);
+        return;
       }
-      const demos = await api.scenarios(
-        (current?.collection ?? collection) as CollectionType,
-      );
-      if (generation === epoch.current) setScenarios(demos);
+      const actual = current.collection as CollectionType;
+      const sameCollection = actual === config.current.collection;
+      publish(current, sameCollection ? config.current.capacity : undefined);
+      if (!sameCollection) setScenarios([]);
+      await loadScenarios(actual, generation);
     } catch (e) {
       if (generation !== epoch.current) return;
       setSession(
@@ -230,7 +251,7 @@ export function useJavaSession(playback: PlaybackActions) {
     recoverSession,
     recoveryLabel: (!connection.current.session
       ? "recovery.create"
-      : connection.current.session.collection !== collection
+      : connection.current.needsRefresh
         ? "recovery.reconnect"
         : "recovery.refresh") as MessageKey,
     retrySeconds: Math.max(0, Math.ceil((retryAt - now) / 1000)),

@@ -1,11 +1,12 @@
 import { ClientError } from "../i18n/errors";
-import { api, ApiError } from "../api/api";
+import { api, ApiError, ApiPreflightError } from "../api/api";
 import type { CollectionType, Session, SessionTrace } from "../api/types/index";
 
 /** Route/proxy 404s do not establish that a known session has expired. */
 function sessionNotFound(error: unknown): error is ApiError {
   return (
     error instanceof ApiError &&
+    !(error instanceof ApiPreflightError) &&
     error.status === 404 &&
     error.code === "SESSION_NOT_FOUND"
   );
@@ -56,7 +57,11 @@ export class SessionConnection {
         } catch (e) {
           if (!sessionNotFound(e)) {
             await this.recover(e);
-            if (e instanceof ApiError && e.status === 404)
+            if (
+              e instanceof ApiError &&
+              !(e instanceof ApiPreflightError) &&
+              e.status === 404
+            )
               throw new ApiError(
                 "API смены структуры недоступен. Проверьте совместимость версий frontend/backend и маршрут API. Существующая сессия сохранена.",
                 e.status,
@@ -122,10 +127,7 @@ export class SessionConnection {
   private async read() {
     if (!this.session) return;
     try {
-      this.session = await this.transport.get(
-        this.session.id,
-        this.session.collection,
-      );
+      this.session = await this.transport.get(this.session.id);
       this.needsRefresh = false;
     } catch (e) {
       this.recordLimit(e);
@@ -145,6 +147,7 @@ export class SessionConnection {
     }
     if (
       !this.session ||
+      error instanceof ApiPreflightError ||
       (error instanceof ApiError &&
         error.status !== 0 &&
         error.status !== 409 &&

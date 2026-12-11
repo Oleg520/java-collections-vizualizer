@@ -2,8 +2,11 @@
 
 ## Unreleased
 
-- Add LinkedList with indexed and deque operations, per-link traversal and comparison
-  steps, an inspectable doubly linked diagram, and eight RU/EN scenarios.
+- Add LinkedList with indexed and deque operations and eight RU/EN scenarios.
+  Show individual OpenJDK field writes, traversal and comparison steps, and
+  the physical links in intermediate frames.
+- Recover the actual collection and revision after a lost collection-switch
+  response. Advertise the LinkedList snapshot capability before writes.
 
 ## 0.4.0
 

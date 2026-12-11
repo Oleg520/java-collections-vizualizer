@@ -145,3 +145,75 @@ it("retains additive validation metadata without requiring it from older servers
   expect(legacy.reason).toBeUndefined();
   expect(legacy.params).toBeUndefined();
 });
+
+it("checks LinkedList capability before creating a session and before switching away", async () => {
+  const fetch = vi.fn(
+    async () =>
+      new Response(
+        JSON.stringify({
+          status: "UP",
+          hashMapSnapshotVersion: "2",
+        }),
+      ),
+  );
+  vi.stubGlobal("fetch", fetch);
+  await expect(api.create("LINKED_LIST")).rejects.toMatchObject({
+    code: "API_VERSION_MISMATCH",
+  });
+  const linked = {
+    id: "tab",
+    revision: 3,
+    collection: "LINKED_LIST",
+    schemaVersion: 1,
+    expiresInSeconds: 100,
+    state: {
+      collection: "LINKED_LIST",
+      phase: "COMMITTED",
+      size: 0,
+      first: null,
+      last: null,
+      nodes: [],
+    },
+  } as const;
+  await expect(
+    api.reset(
+      { ...linked, state: { ...linked.state, nodes: [] } },
+      "ARRAY_LIST",
+    ),
+  ).rejects.toMatchObject({
+    code: "API_VERSION_MISMATCH",
+  });
+  expect(fetch.mock.calls).toHaveLength(2);
+});
+
+it("reads the actual collection from the agreed common GET protocol", async () => {
+  const fetch = vi.fn(
+    async () =>
+      new Response(
+        JSON.stringify({
+          id: "tab",
+          revision: 4,
+          collection: "LINKED_LIST",
+          schemaVersion: 1,
+          expiresInSeconds: 100,
+          state: {
+            collection: "LINKED_LIST",
+            phase: "COMMITTED",
+            size: 0,
+            first: null,
+            last: null,
+            nodes: [],
+          },
+        }),
+      ),
+  );
+  vi.stubGlobal("fetch", fetch);
+  await expect(api.get("tab")).resolves.toMatchObject({
+    collection: "LINKED_LIST",
+    revision: 4,
+  });
+  expect(fetch).toHaveBeenCalledWith(
+    expect.stringContaining("/sessions/tab?snapshotVersion=2"),
+    expect.objectContaining({ method: "GET" }),
+  );
+});

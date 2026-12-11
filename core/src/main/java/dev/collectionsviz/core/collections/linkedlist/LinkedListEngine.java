@@ -37,7 +37,9 @@ import dev.collectionsviz.core.protocol.command.Result;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.Objects;
 import java.util.List;
 
 import static dev.collectionsviz.core.protocol.command.OperationType.*;
@@ -66,8 +68,12 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
     private int size;
     private long nextId = 1;
 
-    // Traversal frames share an immutable topology. Structural frames replace it atomically.
+    private enum Reference { FIRST, LAST, PREV, NEXT }
+
+    // Traversal and header-only frames share the same immutable node versions.
     private List<LinkedListSnapshot.Node> topology = List.of();
+    private LinkedHashMap<Long, LinkedListSnapshot.Node> workingNodes;
+    private boolean changed;
     private Operation current;
     private List<Step<LinkedListSnapshot>> recording;
 
@@ -132,12 +138,15 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
             emit("OPERATION_STARTED", "operation", "Начало " + op.type());
             if (indexed) emit("INDEX_CHECKED", "index", "Индекс допустим", "index", op.index(), "size", size);
             var result = apply(op.type(), op.index(), input);
+            if (changed) commitTopology();
             emit("OPERATION_COMPLETED", "operation", "Операция завершена", "result", result);
             return new Trace<>(LinkedListSnapshot.SCHEMA_VERSION, COLLECTION, op, result, before,
                     List.copyOf(recording), recording.getLast().snapshot());
         } finally {
             recording = null;
             current = null;
+            workingNodes = null;
+            changed = false;
         }
     }
 
@@ -158,21 +167,18 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
             case SET_AT -> {
                 var node = node(index);
                 var result = read(node);
-                node.item = item;
-                refreshTopology();
-                emit("LINKED_REPLACED", "mutation", "Заменено значение узла", "nodeId", node.id,
-                        "previousElement", result.element(), "element", Element.of(item));
+                writeItem(node, item);
                 return result;
             }
             case REMOVE_AT -> { return unlink(node(index)); }
-            case REMOVE_FIRST -> { return unlink(start(false)); }
-            case REMOVE_LAST -> { return unlink(start(true)); }
+            case REMOVE_FIRST -> { return unlinkFirst(start(false)); }
+            case REMOVE_LAST -> { return unlinkLast(start(true)); }
             case INDEX_OF, LAST_INDEX_OF, REMOVE_OBJECT -> { return search(type, item); }
             case CLEAR -> clear();
             case RESET -> {
                 first = last = null;
                 size = 0;
-                refreshTopology();
+                topology = List.of();
                 emit("LINKED_RESET", "mutation", "Создан пустой LinkedList");
                 return Result.array("RESET", null, null, null);
             }
@@ -183,75 +189,132 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
 
     private void linkFirst(Object item) {
         var old = first;
-        var added = new Node(nextId++, null, item, old);
-        first = added;
-        if (old == null) last = added;
-        else old.prev = added;
-        linked(added);
+        var added = allocate(null, item, old);
+        writeReference(null, Reference.FIRST, added);
+        if (old == null) writeReference(null, Reference.LAST, added);
+        else writeReference(old, Reference.PREV, added);
+        writeSize(size + 1);
     }
 
     private void linkLast(Object item) {
         var old = last;
-        var added = new Node(nextId++, old, item, null);
-        last = added;
-        if (old == null) first = added;
-        else old.next = added;
-        linked(added);
+        var added = allocate(old, item, null);
+        writeReference(null, Reference.LAST, added);
+        if (old == null) writeReference(null, Reference.FIRST, added);
+        else writeReference(old, Reference.NEXT, added);
+        writeSize(size + 1);
     }
 
     private void linkBefore(Object item, Node successor) {
         var predecessor = successor.prev;
-        var added = new Node(nextId++, predecessor, item, successor);
-        successor.prev = added;
-        if (predecessor == null) first = added;
-        else predecessor.next = added;
-        linked(added);
+        var added = allocate(predecessor, item, successor);
+        writeReference(successor, Reference.PREV, added);
+        if (predecessor == null) writeReference(null, Reference.FIRST, added);
+        else writeReference(predecessor, Reference.NEXT, added);
+        writeSize(size + 1);
     }
 
-    private void linked(Node node) {
-        size++;
-        refreshTopology();
-        emit("LINKED_INSERTED", "mutation", "Узел связан с соседями", "nodeId", node.id,
-                "prev", id(node.prev), "next", id(node.next));
+    private Node allocate(Node prev, Object item, Node next) {
+        var node = new Node(nextId++, prev, item, next);
+        recordNode(node);
+        emit("LINKED_NODE_CREATED", "mutation", "Создан узел", "nodeId", node.id,
+                "prev", id(prev), "next", id(next), "element", Element.of(item));
+        return node;
+    }
+
+    private Result unlinkFirst(Node node) {
+        var element = Element.of(node.item);
+        var next = node.next;
+        writeItem(node, null);
+        writeReference(node, Reference.NEXT, null);
+        writeReference(null, Reference.FIRST, next);
+        if (next == null) writeReference(null, Reference.LAST, null);
+        else writeReference(next, Reference.PREV, null);
+        writeSize(size - 1);
+        return Result.array("ELEMENT", element, null, null);
+    }
+
+    private Result unlinkLast(Node node) {
+        var element = Element.of(node.item);
+        var prev = node.prev;
+        writeItem(node, null);
+        writeReference(node, Reference.PREV, null);
+        writeReference(null, Reference.LAST, prev);
+        if (prev == null) writeReference(null, Reference.FIRST, null);
+        else writeReference(prev, Reference.NEXT, null);
+        writeSize(size - 1);
+        return Result.array("ELEMENT", element, null, null);
     }
 
     private Result unlink(Node node) {
         var element = Element.of(node.item);
         var prev = node.prev;
         var next = node.next;
-        if (prev == null) first = next;
+        if (prev == null) writeReference(null, Reference.FIRST, next);
         else {
-            prev.next = next;
-            node.prev = null;
+            writeReference(prev, Reference.NEXT, next);
+            writeReference(node, Reference.PREV, null);
         }
-        if (next == null) last = prev;
+        if (next == null) writeReference(null, Reference.LAST, prev);
         else {
-            next.prev = prev;
-            node.next = null;
+            writeReference(next, Reference.PREV, prev);
+            writeReference(node, Reference.NEXT, null);
         }
-        node.item = null;
-        size--;
-        refreshTopology();
-        emit("LINKED_REMOVED", "mutation", "Узел отсоединён, соседние ссылки обновлены",
-                "nodeId", node.id, "prev", id(prev), "next", id(next), "element", element);
+        writeItem(node, null);
+        writeSize(size - 1);
         return Result.array("ELEMENT", element, null, null);
     }
 
     private void clear() {
-        // The loop briefly breaks reciprocity. Show its actual walk over the last
-        // consistent topology, then publish the coherent empty topology.
         for (Node node = start(false); node != null;) {
             var next = node.next;
-            node.item = null;
-            node.next = null;
-            node.prev = null;
             followed(node, next, false);
+            writeItem(node, null);
+            writeReference(node, Reference.NEXT, null);
+            writeReference(node, Reference.PREV, null);
             node = next;
         }
-        first = last = null;
-        size = 0;
-        refreshTopology();
-        emit("LINKED_CLEARED", "mutation", "Все узлы отсоединены");
+        writeReference(null, Reference.LAST, null);
+        writeReference(null, Reference.FIRST, null);
+        writeSize(0);
+    }
+
+    private void writeReference(Node owner, Reference field, Node target) {
+        var previous = switch (field) {
+            case FIRST -> first;
+            case LAST -> last;
+            case PREV -> owner.prev;
+            case NEXT -> owner.next;
+        };
+        if (previous == target) return;
+        switch (field) {
+            case FIRST -> first = target;
+            case LAST -> last = target;
+            case PREV -> owner.prev = target;
+            case NEXT -> owner.next = target;
+        }
+        changed = true;
+        if (owner != null) recordNode(owner);
+        emit("LINKED_REFERENCE_WRITTEN", "mutation", "Изменена ссылка",
+                "nodeId", id(owner), "field", field.name().toLowerCase(java.util.Locale.ROOT),
+                "previousTargetId", id(previous), "targetId", id(target));
+    }
+
+    private void writeItem(Node node, Object item) {
+        var old = node.item;
+        node.item = item;
+        if (Objects.equals(old, item)) return;
+        recordNode(node);
+        emit("LINKED_ITEM_WRITTEN", "mutation", "Изменено значение узла", "nodeId", node.id,
+                "previousElement", Element.of(old), "element", Element.of(item));
+    }
+
+    private void writeSize(int value) {
+        int old = size;
+        if (old == value) return;
+        size = value;
+        changed = true;
+        emit("LINKED_SIZE_WRITTEN", "mutation", "Изменён размер списка", "previousSize", old, "size", size);
     }
 
     private Node node(int index) {
@@ -306,11 +369,38 @@ public final class LinkedListEngine implements CollectionEngine<LinkedListSnapsh
                 "direction", backwards ? "prev" : "next");
     }
 
-    private void refreshTopology() {
+    private void recordNode(Node node) {
+        nodeVersions().put(node.id, new LinkedListSnapshot.Node(node.id, Element.of(node.item), id(node.prev),
+                id(node.next)));
+        topology = List.copyOf(workingNodes.values());
+        changed = true;
+    }
+
+    private LinkedHashMap<Long, LinkedListSnapshot.Node> nodeVersions() {
+        if (workingNodes == null) {
+            workingNodes = new LinkedHashMap<>();
+            for (var entry : topology) workingNodes.put(entry.id(), entry);
+        }
+        return workingNodes;
+    }
+
+    private void commitTopology() {
+        if (size < 0 || size > MAX_SIZE) throw new IllegalStateException("Invalid LinkedList size");
+        var versions = nodeVersions();
         var nodes = new ArrayList<LinkedListSnapshot.Node>(size);
-        for (Node x = first; x != null; x = x.next)
-            nodes.add(new LinkedListSnapshot.Node(x.id, Element.of(x.item), id(x.prev), id(x.next)));
-        topology = List.copyOf(nodes);
+        var seen = new HashSet<Long>();
+        Node previous = null;
+        for (Node node = first; node != null; node = node.next) {
+            if (node.prev != previous || !seen.add(node.id))
+                throw new IllegalStateException("Invalid LinkedList chain");
+            var version = versions.get(node.id);
+            nodes.add(version);
+            previous = node;
+        }
+        if (previous != last || nodes.size() != size)
+            throw new IllegalStateException("Invalid LinkedList endpoints or size");
+        // Nodes outside the final chain were recorded for the working trace only.
+        if (!topology.equals(nodes)) topology = List.copyOf(nodes);
     }
 
     private void emit(String event, String stage, String message, Object... pairs) {

@@ -3,10 +3,10 @@ id: remove-from-the-middle
 order: 4
 ru:
   title: "Удаление из середины"
-  description: "Отсоединение узла и соединение его соседей."
+  description: "Перенаправление ссылок соседей и очистка полей удалённого узла."
 en:
   title: "Remove from the Middle"
-  description: "Unlink a middle node and reconnect its neighbors."
+  description: "Redirect neighboring links and clear the unlinked node fields."
 constructor: {mode: DEFAULT}
 operations:
   - {type: ADD, element: {type: STRING, value: "A"}}

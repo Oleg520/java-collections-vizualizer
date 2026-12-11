@@ -3,7 +3,8 @@ info:
   title: Java Collections Visualizer
   version: 2.0.0
   description: HashMap snapshots V2, ArrayList and LinkedList snapshots V1. Java owns state and
-    immutable traces. Health advertises hashMapSnapshotVersion before writes. Routes retain /api/v1.
+    immutable traces. Health advertises hashMapSnapshotVersion and linkedListSnapshotVersion
+    before writes. Routes retain /api/v1.
 servers:
 - url: http://localhost:8080/api/v1
   description: Local development
@@ -153,8 +154,8 @@ paths:
           format: uuid
       - in: query
         name: snapshotVersion
-        description: Required value 2 for HashMap, including reset FROM HashMap. No HashMap V1 support. Validate
-          before mutation. ArrayList accepts 0/1/2. LinkedList accepts 1/2.
+        description: HashMap requires 2. ArrayList accepts 0/1/2. LinkedList accepts 1/2.
+          Use 2 for recovery when the actual collection is unknown.
         schema:
           type: integer
           enum:
@@ -897,11 +898,16 @@ components:
           type: string
           enum:
           - '2'
+        linkedListSnapshotVersion:
+          type: string
+          enum:
+          - '1'
       required:
       - status
       - version
       - java
       - hashMapSnapshotVersion
+      - linkedListSnapshotVersion
     BucketRefs:
       type: object
       additionalProperties: false
@@ -1490,7 +1496,10 @@ components:
         last: {type: integer, format: int64, nullable: true}
         nodes:
           type: array
-          description: Nodes in first-to-last order. All structural pointers are stable node IDs.
+          maxItems: 128
+          description: Stable node IDs resolve within this snapshot. COMMITTED nodes form a reciprocal chain
+            in first-to-last order with size equal to the node count. WORKING can contain
+            detached nodes, asymmetric references and a node count different from size.
           items:
             $ref: '#/components/schemas/LinkedNode'
     LinkedFrame:

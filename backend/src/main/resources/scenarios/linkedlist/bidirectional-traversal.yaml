@@ -3,10 +3,10 @@ id: bidirectional-traversal
 order: 2
 ru:
   title: "Двунаправленный обход"
-  description: "Доступ по индексам с разных концов."
+  description: "Обход от first и last по обе стороны от границы половин."
 en:
   title: "Bidirectional Traversal"
-  description: "Read indices near opposite ends."
+  description: "Follow first and last on opposite sides of the midpoint."
 constructor: {mode: DEFAULT}
 operations:
   - {type: ADD, element: {type: INTEGER, value: 0}}
@@ -15,5 +15,5 @@ operations:
   - {type: ADD, element: {type: INTEGER, value: 3}}
   - {type: ADD, element: {type: INTEGER, value: 4}}
   - {type: ADD, element: {type: INTEGER, value: 5}}
-  - {type: GET_AT, index: 1}
-  - {type: GET_AT, index: 4}
+  - {type: GET_AT, index: 2}
+  - {type: GET_AT, index: 3}

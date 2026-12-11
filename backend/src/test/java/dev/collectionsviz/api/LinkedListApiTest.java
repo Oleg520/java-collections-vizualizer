@@ -41,6 +41,17 @@ class LinkedListApiTest {
             assertEquals(expected.path("details"), json.valueToTree(step.details()));
         }
         assertTrue(wire.topologyPool().size() < wire.trace().steps().size());
+        var writes = wire.trace().steps().stream().filter(step -> step.event().equals("LINKED_SIZE_WRITTEN"))
+                .toList();
+        assertFalse(writes.isEmpty());
+        for (var write : writes) {
+            var previous = wire.trace().steps().get(write.index() - 1).snapshot();
+            assertNotEquals(previous.topologyRef(), write.snapshot().topologyRef());
+            assertEquals(wire.topologyPool().get(previous.topologyRef()).nodeRefs(),
+                    wire.topologyPool().get(write.snapshot().topologyRef()).nodeRefs());
+        }
+        var end = wire.trace().committed();
+        assertEquals(0, wire.topologyPool().get(end.topologyRef()).size());
     }
 
     @Test
@@ -66,6 +77,35 @@ class LinkedListApiTest {
                 .andExpect(jsonPath("$.revision").value(3)).andExpect(jsonPath("$.state.capacity").value(5));
     }
 
+    @Test
+    void healthNegotiatesLinkedListAndRecoveryReadsTheActualCollection() throws Exception {
+        mvc.perform(get("/api/v1/health"))
+                .andExpect(jsonPath("$.hashMapSnapshotVersion").value("2"))
+                .andExpect(jsonPath("$.linkedListSnapshotVersion").value("1"));
+        String id = create("ARRAY_LIST");
+        String path = API + "/" + id;
+        String[] switches = {"HASH_MAP", "LINKED_LIST", "ARRAY_LIST", "LINKED_LIST", "HASH_MAP", "ARRAY_LIST"};
+        for (int revision = 0; revision < switches.length; revision++) {
+            String collection = switches[revision];
+            String reset = json.createObjectNode().put("expectedRevision", revision)
+                    .put("collection", collection).toString();
+            mvc.perform(post(path + "/reset?snapshotVersion=2").contentType("application/json").content(reset))
+                    .andExpect(status().isOk());
+            mvc.perform(get(path + "?snapshotVersion=2"))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.id").value(id))
+                    .andExpect(jsonPath("$.revision").value(revision + 1))
+                    .andExpect(jsonPath("$.collection").value(collection))
+                    .andExpect(jsonPath("$.schemaVersion").value(collection.equals("HASH_MAP") ? 2 : 1))
+                    .andExpect(jsonPath("$.state.phase").value("COMMITTED"));
+        }
+        mvc.perform(post(path + "/reset?snapshotVersion=0").contentType("application/json")
+                .content(json.createObjectNode().put("expectedRevision", 6).put("collection", "LINKED_LIST").toString()))
+                .andExpect(status().is(426));
+        mvc.perform(get(path + "?snapshotVersion=2"))
+                .andExpect(jsonPath("$.collection").value("ARRAY_LIST"))
+                .andExpect(jsonPath("$.revision").value(6));
+    }
+
     private JsonNode tree(Object value) throws Exception {
         return json.readTree(json.writeValueAsBytes(value));
     }
@@ -73,7 +113,7 @@ class LinkedListApiTest {
     private JsonNode play(String encoding) throws Exception {
         String id = create("LINKED_LIST");
         return json.readTree(mvc.perform(post(API + "/" + id
-                        + "/scenarios/search-and-duplicates?snapshotVersion=1&encoding=" + encoding)
+                        + "/scenarios/linked-clear?snapshotVersion=1&encoding=" + encoding)
                         .contentType("application/json").content("{\"expectedRevision\":0}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.revision").value(1))
                 .andReturn().getResponse().getContentAsByteArray());
