@@ -94,3 +94,27 @@ or documentation merely to change their language or naming.
   reported bounds; leave routes, local JSON keys, ordinary arithmetic and concrete
   scenario data inline. Preserve independent literal expectations and fixed wire
   fixtures in contract tests so changing a constant cannot silently update the test.
+
+## Dependency licensing
+
+The owner grants the linking permission in licenses/JCV_LINKING_EXCEPTION.txt
+for original JCV Java code. The OpenJDK-derived files retain their original
+copyright headers, GPL-2.0-only terms and Classpath Exception. Frontend and
+other project materials remain GPL-2.0-only. Third-party components retain
+their own terms.
+
+When adding or changing a runtime dependency, review its exact license,
+copyright, bundled code and NOTICE, corresponding source availability and
+compatibility with the linking permission. Record approved coordinates,
+version, original binary SHA-256, license choice and source evidence in
+licenses/. Update frontend notices and the reviewed lockfile inventory when
+changing npm dependencies. Review the pinned image and its Ubuntu and Temurin
+source inventories whenever the Dockerfile changes. Check whether license
+terms apply to browser delivery, binaries or images. Never remove upstream
+notices or add third-party code to an OpenJDK-derived file under an incompatible
+license.
+
+The license generator fails when runtime archives, npm versions or integrity,
+or the reviewed Dockerfile differ from these inventories. A dependency update
+must update the inventory and license materials in the same reviewed change.
+An SBOM or a license name alone does not provide corresponding source.

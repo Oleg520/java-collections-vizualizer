@@ -1,0 +1,2152 @@
+[
+  {
+    "Package": "adduser",
+    "Version": "3.137ubuntu1",
+    "Architecture": "all",
+    "Source": null,
+    "copyright_file": "usr/share/doc/adduser/copyright",
+    "sha256": "92e5c09d4194cf3474b617d493613717c82c7f067c017bc6f1b6469124c5c731",
+    "declared_license_labels": [
+      "GPL-2+"
+    ]
+  },
+  {
+    "Package": "apt",
+    "Version": "2.8.4ubuntu0.1",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/apt/copyright",
+    "sha256": "b4701305243d8d746f4acaafe15d94f946251b05691bd6917fef41dd15e9ee12",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "Expat",
+      "GPL-2",
+      "GPL-2+"
+    ]
+  },
+  {
+    "Package": "base-files",
+    "Version": "13ubuntu10.5",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/base-files/copyright",
+    "sha256": "fd7e4aae7e7b05f217bcf2d02322825c360e66c52c4c2f1b28d784d6297a1c23",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "base-passwd",
+    "Version": "3.6.3build1",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/base-passwd/copyright",
+    "sha256": "0f1cde79bd80a75f9029ae9a8c252b642223027ef36f6989c63a8230aae576a7",
+    "declared_license_labels": [
+      "GPL-2",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "bash",
+    "Version": "5.2.21-2ubuntu4",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/bash/copyright",
+    "sha256": "06319d84c3e5ed096036f6a9310a030c7e84e50dff2b8a6792285c83ec0ada73",
+    "declared_license_labels": [
+      "BSD-4-clause-UC",
+      "BSD-4-clause-UC and MIT-like",
+      "GFDL-NIV-1.3",
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ with Bison exception",
+      "Latex2e",
+      "MIT-like",
+      "permissive"
+    ]
+  },
+  {
+    "Package": "bsdutils",
+    "Version": "1:2.39.3-9ubuntu6.6",
+    "Architecture": "amd64",
+    "Source": "util-linux (2.39.3-9ubuntu6.6)",
+    "copyright_file": "usr/share/doc/bsdutils/copyright",
+    "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "BSD-4-clause",
+      "BSLA",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3+",
+      "LGPL",
+      "LGPL-2+",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "MIT",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "ca-certificates",
+    "Version": "20260816ubuntu0.24.04.2",
+    "Architecture": "all",
+    "Source": null,
+    "copyright_file": "usr/share/doc/ca-certificates/copyright",
+    "sha256": "e85e1bcad3a915dc7e6f41412bc5bdeba275cadd817896ea0451f2140a93967c",
+    "declared_license_labels": [
+      "GPL-2+",
+      "MPL-2.0"
+    ]
+  },
+  {
+    "Package": "coreutils",
+    "Version": "9.4-3ubuntu6.3",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/coreutils/copyright",
+    "sha256": "d23a4fb17c4a2e5bc46dafe9d22192ecf3905473317e17139d210339dcf50fa9",
+    "declared_license_labels": [
+      "BSD-4-clause-UC",
+      "FSFULLR",
+      "GFDL-NIV-1.3",
+      "GPL-3+",
+      "GPL-3+ and BSD-4-clause-UC",
+      "GPL-3+ and ISC",
+      "ISC"
+    ]
+  },
+  {
+    "Package": "curl",
+    "Version": "8.5.0-2ubuntu10.16",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/curl/copyright",
+    "sha256": "a7c131b21e6e73b3b085a7d9f1637b68f5f92b832cc6f462e0c978fbe7841ccb",
+    "declared_license_labels": [
+      "BSD-3-Clause",
+      "BSD-3-clause",
+      "BSD-4-Clause-UC",
+      "FSFULLR",
+      "GPL-2+ with Autoconf-data exception",
+      "GPL-2+ with Libtool exception",
+      "GPL-3+ with Autoconf-data exception",
+      "ISC",
+      "OLDAP-2.8",
+      "X11",
+      "curl"
+    ]
+  },
+  {
+    "Package": "dash",
+    "Version": "0.5.12-6ubuntu5",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/dash/copyright",
+    "sha256": "d98c53f281321baad38164aa9ae6e368a9253be6ec51bd26a759b5e72b326f4a",
+    "declared_license_labels": [
+      "BSD-3-Clause",
+      "BSD-3-clause",
+      "GPL-2+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "debconf",
+    "Version": "1.5.86ubuntu1",
+    "Architecture": "all",
+    "Source": null,
+    "copyright_file": "usr/share/doc/debconf/copyright",
+    "sha256": "57163c71bd8a5289660892827dd0dfaa7fef47f89deedc9dc6711ced7d0a28d7",
+    "declared_license_labels": [
+      "BSD-2-clause"
+    ]
+  },
+  {
+    "Package": "debianutils",
+    "Version": "5.17build1",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/debianutils/copyright",
+    "sha256": "aeb68ea374f488431b8963df24f05482692edfa70d7556d7e528dd06d255461c",
+    "declared_license_labels": [
+      "GPL-2+",
+      "SMAIL-GPL",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "diffutils",
+    "Version": "1:3.10-1ubuntu0.1",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/diffutils/copyright",
+    "sha256": "ac6fcf18142bab7569188ae75b204a9e1c73c050c0f9467adaf080759e516123",
+    "declared_license_labels": [
+      "FSFAP",
+      "FSFULLR",
+      "GFDL-NIV-1.3",
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ and FSFULLR",
+      "GPL-3+ with autoconf exception",
+      "GPL-3+ with texinfo exception",
+      "LGPL-2.0+",
+      "LGPL-2.1+",
+      "LGPL-3.0+",
+      "LGPL-3.0+ or GPL-2+",
+      "X11",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "dirmngr",
+    "Version": "2.4.4-2ubuntu17.6",
+    "Architecture": "amd64",
+    "Source": "gnupg2",
+    "copyright_file": "usr/share/doc/dirmngr/copyright",
+    "sha256": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "CC0-1.0",
+      "Expat",
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ or BSD-3-clause",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "RFC-Reference",
+      "TinySCHEME",
+      "permissive"
+    ]
+  },
+  {
+    "Package": "dpkg",
+    "Version": "1.22.6ubuntu6.6",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/dpkg/copyright",
+    "sha256": "6511e06b27f2297fde6ee8fb2e59807b7712dda61837ca00a0980da1e5df07ac",
+    "declared_license_labels": [
+      "GPL-2+",
+      "public-domain-s-s-d"
+    ]
+  },
+  {
+    "Package": "e2fsprogs",
+    "Version": "1.47.0-2.4~exp1ubuntu4.1",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/e2fsprogs/copyright",
+    "sha256": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db",
+    "declared_license_labels": [
+      "Apache-2",
+      "BSD-3-Clause",
+      "GPL or MIT-US-export",
+      "GPL-2",
+      "GPL-2+ with Texinfo exception",
+      "ISC",
+      "Kazlib",
+      "LGPL-2",
+      "Latex2e"
+    ]
+  },
+  {
+    "Package": "findutils",
+    "Version": "4.9.0-5build1",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/findutils/copyright",
+    "sha256": "601cc227b3e22ad219beeed7c86b9e146ddf9c88c25620f78169fd5451d4f966",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "BSD-3-clause and/or GPL-3+",
+      "FSFAP",
+      "FSFULLR",
+      "GFDL-NIV-1.3+",
+      "GPL with automake exception",
+      "GPL-2+",
+      "GPL-2+ with Autoconf-data exception",
+      "GPL-3+",
+      "GPL-3+ with Autoconf-data exception",
+      "GPL-3+ with Bison-2.2 exception",
+      "ISC",
+      "ISC and/or LGPL-2.1+",
+      "LGPL-2+",
+      "LGPL-2.1+",
+      "LGPL-3",
+      "LGPL-3+",
+      "X11",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "fontconfig",
+    "Version": "2.15.0-1.1ubuntu2",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/fontconfig/copyright",
+    "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "fontconfig-config",
+    "Version": "2.15.0-1.1ubuntu2",
+    "Architecture": "amd64",
+    "Source": "fontconfig",
+    "copyright_file": "usr/share/doc/fontconfig-config/copyright",
+    "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "fonts-dejavu-core",
+    "Version": "2.37-8",
+    "Architecture": "all",
+    "Source": "fonts-dejavu",
+    "copyright_file": "usr/share/doc/fonts-dejavu-core/copyright",
+    "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+    "declared_license_labels": [
+      "GPL-2+",
+      "bitstream-vera"
+    ]
+  },
+  {
+    "Package": "fonts-dejavu-mono",
+    "Version": "2.37-8",
+    "Architecture": "all",
+    "Source": "fonts-dejavu",
+    "copyright_file": "usr/share/doc/fonts-dejavu-mono/copyright",
+    "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+    "declared_license_labels": [
+      "GPL-2+",
+      "bitstream-vera"
+    ]
+  },
+  {
+    "Package": "gcc-14-base",
+    "Version": "14.2.0-4ubuntu2~24.04.1",
+    "Architecture": "amd64",
+    "Source": "gcc-14",
+    "copyright_file": "usr/share/doc/gcc-14-base/copyright",
+    "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "gnupg",
+    "Version": "2.4.4-2ubuntu17.6",
+    "Architecture": "all",
+    "Source": "gnupg2",
+    "copyright_file": "usr/share/doc/gnupg/copyright",
+    "sha256": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "CC0-1.0",
+      "Expat",
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ or BSD-3-clause",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "RFC-Reference",
+      "TinySCHEME",
+      "permissive"
+    ]
+  },
+  {
+    "Package": "gnupg-utils",
+    "Version": "2.4.4-2ubuntu17.6",
+    "Architecture": "amd64",
+    "Source": "gnupg2",
+    "copyright_file": "usr/share/doc/gnupg-utils/copyright",
+    "sha256": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "CC0-1.0",
+      "Expat",
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ or BSD-3-clause",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "RFC-Reference",
+      "TinySCHEME",
+      "permissive"
+    ]
+  },
+  {
+    "Package": "gpg",
+    "Version": "2.4.4-2ubuntu17.6",
+    "Architecture": "amd64",
+    "Source": "gnupg2",
+    "copyright_file": "usr/share/doc/gpg/copyright",
+    "sha256": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "CC0-1.0",
+      "Expat",
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ or BSD-3-clause",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "RFC-Reference",
+      "TinySCHEME",
+      "permissive"
+    ]
+  },
+  {
+    "Package": "gpg-agent",
+    "Version": "2.4.4-2ubuntu17.6",
+    "Architecture": "amd64",
+    "Source": "gnupg2",
+    "copyright_file": "usr/share/doc/gpg-agent/copyright",
+    "sha256": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "CC0-1.0",
+      "Expat",
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ or BSD-3-clause",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "RFC-Reference",
+      "TinySCHEME",
+      "permissive"
+    ]
+  },
+  {
+    "Package": "gpgconf",
+    "Version": "2.4.4-2ubuntu17.6",
+    "Architecture": "amd64",
+    "Source": "gnupg2",
+    "copyright_file": "usr/share/doc/gpgconf/copyright",
+    "sha256": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "CC0-1.0",
+      "Expat",
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ or BSD-3-clause",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "RFC-Reference",
+      "TinySCHEME",
+      "permissive"
+    ]
+  },
+  {
+    "Package": "gpgsm",
+    "Version": "2.4.4-2ubuntu17.6",
+    "Architecture": "amd64",
+    "Source": "gnupg2",
+    "copyright_file": "usr/share/doc/gpgsm/copyright",
+    "sha256": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "CC0-1.0",
+      "Expat",
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ or BSD-3-clause",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "RFC-Reference",
+      "TinySCHEME",
+      "permissive"
+    ]
+  },
+  {
+    "Package": "gpgv",
+    "Version": "2.4.4-2ubuntu17.6",
+    "Architecture": "amd64",
+    "Source": "gnupg2",
+    "copyright_file": "usr/share/doc/gpgv/copyright",
+    "sha256": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "CC0-1.0",
+      "Expat",
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ or BSD-3-clause",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "RFC-Reference",
+      "TinySCHEME",
+      "permissive"
+    ]
+  },
+  {
+    "Package": "grep",
+    "Version": "3.11-4build1",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/grep/copyright",
+    "sha256": "42d9b4d610396b1e8d1303dcb9487af3f5a2d2709623cf03a04cf76acdf6c5e3",
+    "declared_license_labels": [
+      "GPL-3+"
+    ]
+  },
+  {
+    "Package": "gzip",
+    "Version": "1.12-1ubuntu3.2",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/gzip/copyright",
+    "sha256": "1ca5dd5098fe2e1c0f0d05196f5b3da8b414a807702e6ca8b536eb5fd3059130",
+    "declared_license_labels": [
+      "FSF-manpages",
+      "GFDL-1.3+-no-invariant",
+      "GPL-3+"
+    ]
+  },
+  {
+    "Package": "hostname",
+    "Version": "3.23+nmu2ubuntu2",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/hostname/copyright",
+    "sha256": "94189fc5a9a7b7224d96e1a0cfdfe9be0df2018b04bf21d591627ab96b30cad1",
+    "declared_license_labels": [
+      "GPL-2"
+    ]
+  },
+  {
+    "Package": "init-system-helpers",
+    "Version": "1.66ubuntu1",
+    "Architecture": "all",
+    "Source": null,
+    "copyright_file": "usr/share/doc/init-system-helpers/copyright",
+    "sha256": "7534601cc4fa513804d16490359f5831e7b6a1212da3bbf948bebdd4c8799783",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "GPL-2+"
+    ]
+  },
+  {
+    "Package": "keyboxd",
+    "Version": "2.4.4-2ubuntu17.6",
+    "Architecture": "amd64",
+    "Source": "gnupg2",
+    "copyright_file": "usr/share/doc/keyboxd/copyright",
+    "sha256": "2be9a9a5d7db2584cf984de83379d395bb4a33478404160d1d77d0060b5a1bd1",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "CC0-1.0",
+      "Expat",
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ or BSD-3-clause",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "RFC-Reference",
+      "TinySCHEME",
+      "permissive"
+    ]
+  },
+  {
+    "Package": "libacl1",
+    "Version": "2.3.2-1build1.1",
+    "Architecture": "amd64",
+    "Source": "acl",
+    "copyright_file": "usr/share/doc/libacl1/copyright",
+    "sha256": "9a2dfb4a5abc7e84be2cc41f1089be665519c9409549296f6c19de57ab1d37c2",
+    "declared_license_labels": [
+      "GPL-2+",
+      "LGPL-2+"
+    ]
+  },
+  {
+    "Package": "libapt-pkg6.0t64",
+    "Version": "2.8.4ubuntu0.1",
+    "Architecture": "amd64",
+    "Source": "apt",
+    "copyright_file": "usr/share/doc/libapt-pkg6.0t64/copyright",
+    "sha256": "b4701305243d8d746f4acaafe15d94f946251b05691bd6917fef41dd15e9ee12",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "Expat",
+      "GPL-2",
+      "GPL-2+"
+    ]
+  },
+  {
+    "Package": "libassuan0",
+    "Version": "2.5.6-1build1",
+    "Architecture": "amd64",
+    "Source": "libassuan",
+    "copyright_file": "usr/share/doc/libassuan0/copyright",
+    "sha256": "d704d521eb7ba7b9e3d82d85ac6caac4dfb4c784a4762f61a95fbb2733b05ff3",
+    "declared_license_labels": [
+      "GAP",
+      "GAP~FSF",
+      "GPL-2+",
+      "GPL-2+ with libtool exception",
+      "GPL-3+",
+      "LGPL-2.1+",
+      "LGPL-3+"
+    ]
+  },
+  {
+    "Package": "libattr1",
+    "Version": "1:2.5.2-1ubuntu0.1",
+    "Architecture": "amd64",
+    "Source": "attr",
+    "copyright_file": "usr/share/doc/libattr1/copyright",
+    "sha256": "0cbec745d85ea775450b2d54fac55277197f429e52d611f72852ed420450620e",
+    "declared_license_labels": [
+      "GPL-2+",
+      "LGPL-2+"
+    ]
+  },
+  {
+    "Package": "libaudit-common",
+    "Version": "1:3.1.2-2.1ubuntu0.1",
+    "Architecture": "all",
+    "Source": "audit",
+    "copyright_file": "usr/share/doc/libaudit-common/copyright",
+    "sha256": "6c7011e93f643b112c4cc3622131e28a30477afad6c4f5efe466b13aa7f603cc",
+    "declared_license_labels": [
+      "GPL-2",
+      "LGPL-2.1"
+    ]
+  },
+  {
+    "Package": "libaudit1",
+    "Version": "1:3.1.2-2.1ubuntu0.1",
+    "Architecture": "amd64",
+    "Source": "audit",
+    "copyright_file": "usr/share/doc/libaudit1/copyright",
+    "sha256": "6c7011e93f643b112c4cc3622131e28a30477afad6c4f5efe466b13aa7f603cc",
+    "declared_license_labels": [
+      "GPL-2",
+      "LGPL-2.1"
+    ]
+  },
+  {
+    "Package": "libblkid1",
+    "Version": "2.39.3-9ubuntu6.6",
+    "Architecture": "amd64",
+    "Source": "util-linux",
+    "copyright_file": "usr/share/doc/libblkid1/copyright",
+    "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "BSD-4-clause",
+      "BSLA",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3+",
+      "LGPL",
+      "LGPL-2+",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "MIT",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libbrotli1",
+    "Version": "1.1.0-2ubuntu0.1",
+    "Architecture": "amd64",
+    "Source": "brotli",
+    "copyright_file": "usr/share/doc/libbrotli1/copyright",
+    "sha256": "24a64e5bb83d0960d1835696a1e23c0896ad6055b0ca47c66ab0eb9a766324b1",
+    "declared_license_labels": [
+      "MIT"
+    ]
+  },
+  {
+    "Package": "libbz2-1.0",
+    "Version": "1.0.8-5.1ubuntu0.1",
+    "Architecture": "amd64",
+    "Source": "bzip2",
+    "copyright_file": "usr/share/doc/libbz2-1.0/copyright",
+    "sha256": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2",
+    "declared_license_labels": [
+      "BSD-variant",
+      "GPL-2"
+    ]
+  },
+  {
+    "Package": "libc-bin",
+    "Version": "2.39-0ubuntu8.9",
+    "Architecture": "amd64",
+    "Source": "glibc",
+    "copyright_file": "usr/share/doc/libc-bin/copyright",
+    "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libc6",
+    "Version": "2.39-0ubuntu8.9",
+    "Architecture": "amd64",
+    "Source": "glibc",
+    "copyright_file": "usr/share/doc/libc6/copyright",
+    "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libcap-ng0",
+    "Version": "0.8.4-2build2",
+    "Architecture": "amd64",
+    "Source": "libcap-ng",
+    "copyright_file": "usr/share/doc/libcap-ng0/copyright",
+    "sha256": "567997de097e3738564c90e6fe13343b2daae21a7926d6fb161df41322c1840b",
+    "declared_license_labels": [
+      "GPL-2+",
+      "GPL-3",
+      "LGPL-2.1+"
+    ]
+  },
+  {
+    "Package": "libcap2",
+    "Version": "1:2.66-5ubuntu2.4",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/libcap2/copyright",
+    "sha256": "e60a5642e12e340060e4e519a65b2eb0330be2917854841c644e36268f607d54",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "BSD-3-clause or GPL-2",
+      "BSD-3-clause or GPL-2+",
+      "GPL-2",
+      "GPL-2+"
+    ]
+  },
+  {
+    "Package": "libcom-err2",
+    "Version": "1.47.0-2.4~exp1ubuntu4.1",
+    "Architecture": "amd64",
+    "Source": "e2fsprogs",
+    "copyright_file": "usr/share/doc/libcom-err2/copyright",
+    "sha256": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db",
+    "declared_license_labels": [
+      "Apache-2",
+      "BSD-3-Clause",
+      "GPL or MIT-US-export",
+      "GPL-2",
+      "GPL-2+ with Texinfo exception",
+      "ISC",
+      "Kazlib",
+      "LGPL-2",
+      "Latex2e"
+    ]
+  },
+  {
+    "Package": "libcrypt1",
+    "Version": "1:4.4.36-4build1",
+    "Architecture": "amd64",
+    "Source": "libxcrypt",
+    "copyright_file": "usr/share/doc/libcrypt1/copyright",
+    "sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libcurl4t64",
+    "Version": "8.5.0-2ubuntu10.16",
+    "Architecture": "amd64",
+    "Source": "curl",
+    "copyright_file": "usr/share/doc/libcurl4t64/copyright",
+    "sha256": "a7c131b21e6e73b3b085a7d9f1637b68f5f92b832cc6f462e0c978fbe7841ccb",
+    "declared_license_labels": [
+      "BSD-3-Clause",
+      "BSD-3-clause",
+      "BSD-4-Clause-UC",
+      "FSFULLR",
+      "GPL-2+ with Autoconf-data exception",
+      "GPL-2+ with Libtool exception",
+      "GPL-3+ with Autoconf-data exception",
+      "ISC",
+      "OLDAP-2.8",
+      "X11",
+      "curl"
+    ]
+  },
+  {
+    "Package": "libdb5.3t64",
+    "Version": "5.3.28+dfsg2-7",
+    "Architecture": "amd64",
+    "Source": "db5.3",
+    "copyright_file": "usr/share/doc/libdb5.3t64/copyright",
+    "sha256": "8b53da37d73289d9df7317b3a2dbe16491f1fa9fec8b77b86d69704b40ce2c26",
+    "declared_license_labels": [
+      "Artistic or BSD-3-clause",
+      "BSD-3-clause",
+      "BSD-3-clause-fjord",
+      "GPL",
+      "GPL or Artistic",
+      "GPL-3",
+      "MIT-old",
+      "Ms-PL",
+      "Sleepycat",
+      "Sleepycat and BSD-3-clause",
+      "TCL-like",
+      "X11",
+      "zlib"
+    ]
+  },
+  {
+    "Package": "libdebconfclient0",
+    "Version": "0.271ubuntu3",
+    "Architecture": "amd64",
+    "Source": "cdebconf",
+    "copyright_file": "usr/share/doc/libdebconfclient0/copyright",
+    "sha256": "cf63099896d1c0f6529c41b8d95738e6fea342ffba609187d339c4f38ce36ecc",
+    "declared_license_labels": [
+      "BSD-2-Clause",
+      "BSD-2-clause",
+      "GPL-2+"
+    ]
+  },
+  {
+    "Package": "libexpat1",
+    "Version": "2.6.1-2ubuntu0.6",
+    "Architecture": "amd64",
+    "Source": "expat",
+    "copyright_file": "usr/share/doc/libexpat1/copyright",
+    "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292",
+    "declared_license_labels": [
+      "MIT"
+    ]
+  },
+  {
+    "Package": "libext2fs2t64",
+    "Version": "1.47.0-2.4~exp1ubuntu4.1",
+    "Architecture": "amd64",
+    "Source": "e2fsprogs",
+    "copyright_file": "usr/share/doc/libext2fs2t64/copyright",
+    "sha256": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db",
+    "declared_license_labels": [
+      "Apache-2",
+      "BSD-3-Clause",
+      "GPL or MIT-US-export",
+      "GPL-2",
+      "GPL-2+ with Texinfo exception",
+      "ISC",
+      "Kazlib",
+      "LGPL-2",
+      "Latex2e"
+    ]
+  },
+  {
+    "Package": "libffi8",
+    "Version": "3.4.6-1build1",
+    "Architecture": "amd64",
+    "Source": "libffi",
+    "copyright_file": "usr/share/doc/libffi8/copyright",
+    "sha256": "737ff68f0eb104d3b0d96b291c3a8f40a775a3ec2b53f9b2e4bcfe3188bde118",
+    "declared_license_labels": [
+      "Expat",
+      "GPL",
+      "GPL-2+",
+      "GPL-3+",
+      "MPL-1.1 or GPL-2+ or LGPL-2.1+",
+      "X11",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libfontconfig1",
+    "Version": "2.15.0-1.1ubuntu2",
+    "Architecture": "amd64",
+    "Source": "fontconfig",
+    "copyright_file": "usr/share/doc/libfontconfig1/copyright",
+    "sha256": "b215a61cdd3e62b5b17cc28b1852c78acb3dd38be0fb30706f7efc050dba91db",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libfreetype6",
+    "Version": "2.13.2+dfsg-1ubuntu0.2",
+    "Architecture": "amd64",
+    "Source": "freetype",
+    "copyright_file": "usr/share/doc/libfreetype6/copyright",
+    "sha256": "ce6d766883ea111e7f47acc09e9d49be8827daa6a03f2c2707243a425d41f0e9",
+    "declared_license_labels": [
+      "BSD-3-Clause",
+      "BSL-1.0",
+      "Expat",
+      "FSFAP",
+      "FTL",
+      "FTL and Expat",
+      "GPL-2+",
+      "GPL-3+",
+      "MIT-Modern-Variant",
+      "MIT-SMC",
+      "OpenGroup-MIT",
+      "Public-Domain",
+      "Zlib"
+    ]
+  },
+  {
+    "Package": "libgcc-s1",
+    "Version": "14.2.0-4ubuntu2~24.04.1",
+    "Architecture": "amd64",
+    "Source": "gcc-14",
+    "copyright_file": "usr/share/doc/gcc-14-base/copyright",
+    "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libgcrypt20",
+    "Version": "1.10.3-2ubuntu0.2",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/libgcrypt20/copyright",
+    "sha256": "40162167dff80843a4b24aa8d0a4ffc50be5338d004ebe38f86ae3397ba9de3e",
+    "declared_license_labels": [
+      "Most of the package is licensed under the GNU Lesser General Public"
+    ]
+  },
+  {
+    "Package": "libgmp10",
+    "Version": "2:6.3.0+dfsg-2ubuntu6.1",
+    "Architecture": "amd64",
+    "Source": "gmp",
+    "copyright_file": "usr/share/doc/libgmp10/copyright",
+    "sha256": "7d366aef5ba325150246de1d7820c4c9926cd27ca61a69948492b26cd3b61601",
+    "declared_license_labels": [
+      "GPL-2+",
+      "GPL-2+ or LGPL-3+",
+      "GPL-3+",
+      "GPL-3+ with Bison exception",
+      "LGPL-3+"
+    ]
+  },
+  {
+    "Package": "libgnutls30t64",
+    "Version": "3.8.3-1.1ubuntu3.6",
+    "Architecture": "amd64",
+    "Source": "gnutls28",
+    "copyright_file": "usr/share/doc/libgnutls30t64/copyright",
+    "sha256": "51da5214308b87d6a0a2fbcaea1f7dbd15510be733e5921d9548ff6b88d84dd8",
+    "declared_license_labels": [
+      "* Redistribution and use in source and binary forms, with or without",
+      "Apache-2.0",
+      "BSD-3-Clause",
+      "CC0 license",
+      "Expat",
+      "GPLv3+",
+      "LGPLv2.1+",
+      "LGPLv3+_or_GPLv2+",
+      "Public domain.",
+      "The main library is licensed under GNU Lesser",
+      "based on Russian standard GOST 28147-89"
+    ]
+  },
+  {
+    "Package": "libgpg-error0",
+    "Version": "1.47-3build2.1",
+    "Architecture": "amd64",
+    "Source": "libgpg-error",
+    "copyright_file": "usr/share/doc/libgpg-error0/copyright",
+    "sha256": "0250e9e7cbf6c68c2bd05b6db1ea684988f91cd95da69f2936064cf302729fe5",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "GPL-3+",
+      "LGPL-2.1+",
+      "LGPL-2.1+ or BSD-3-clause",
+      "g10-permissive"
+    ]
+  },
+  {
+    "Package": "libgssapi-krb5-2",
+    "Version": "1.20.1-6ubuntu2.10",
+    "Architecture": "amd64",
+    "Source": "krb5",
+    "copyright_file": "usr/share/doc/libgssapi-krb5-2/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libhogweed6t64",
+    "Version": "3.9.1-2.2build1.1",
+    "Architecture": "amd64",
+    "Source": "nettle",
+    "copyright_file": "usr/share/doc/libhogweed6t64/copyright",
+    "sha256": "2cecdc7ac1913beb31299a41a8092fc936d9e6a1d00872fc3bf6e2263aecf842",
+    "declared_license_labels": [
+      "Expat",
+      "GAP",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3+ with Autoconf exception",
+      "LGPL-2+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libidn2-0",
+    "Version": "2.3.7-2build1.1",
+    "Architecture": "amd64",
+    "Source": "libidn2",
+    "copyright_file": "usr/share/doc/libidn2-0/copyright",
+    "sha256": "41702469f28e8ff406345e3d1dd0c741f11bdfca319264f67036efd6aaa79e4b",
+    "declared_license_labels": [
+      "GPL-2+",
+      "GPL-3+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "Unicode"
+    ]
+  },
+  {
+    "Package": "libk5crypto3",
+    "Version": "1.20.1-6ubuntu2.10",
+    "Architecture": "amd64",
+    "Source": "krb5",
+    "copyright_file": "usr/share/doc/libk5crypto3/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libkeyutils1",
+    "Version": "1.6.3-3build1",
+    "Architecture": "amd64",
+    "Source": "keyutils",
+    "copyright_file": "usr/share/doc/libkeyutils1/copyright",
+    "sha256": "c62fe37d22203046611112bc10a9e03a39a7f73bec1b061e7c615326166d9ff5",
+    "declared_license_labels": [
+      "GPL-2+",
+      "LGPL-2+"
+    ]
+  },
+  {
+    "Package": "libkrb5-3",
+    "Version": "1.20.1-6ubuntu2.10",
+    "Architecture": "amd64",
+    "Source": "krb5",
+    "copyright_file": "usr/share/doc/libkrb5-3/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libkrb5support0",
+    "Version": "1.20.1-6ubuntu2.10",
+    "Architecture": "amd64",
+    "Source": "krb5",
+    "copyright_file": "usr/share/doc/libkrb5support0/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libksba8",
+    "Version": "1.6.6-1build1",
+    "Architecture": "amd64",
+    "Source": "libksba",
+    "copyright_file": "usr/share/doc/libksba8/copyright",
+    "sha256": "14daf4e5fc2862caf01db3321ac4a6405bde6d8d8013760dff760bee32bb9b1a",
+    "declared_license_labels": [
+      "FSFUL",
+      "LGPL-2.1-or-later"
+    ]
+  },
+  {
+    "Package": "libldap2",
+    "Version": "2.6.10+dfsg-0ubuntu0.24.04.1",
+    "Architecture": "amd64",
+    "Source": "openldap",
+    "copyright_file": "usr/share/doc/libldap2/copyright",
+    "sha256": "b4081907f0d9a4110736fa6540dc8ca9d7d60a20878b5d78f84916cc04907bdc",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "BSD-3-clause-California",
+      "BSD-3-clause-variant",
+      "BSD-4-clause-California",
+      "Beerware",
+      "Expat",
+      "Expat-ISC",
+      "Expat-UNM",
+      "F5",
+      "FSF-unlimited",
+      "FSF-unlimited and GPL-2+ with Autoconf exception",
+      "FSF-unlimited and GPL-2+ with Libtool exception",
+      "FSF-unlimited and OpenLDAP-2.8",
+      "GPL-2+",
+      "GPL-2+ with Autoconf exception",
+      "GPL-2+ with Libtool exception",
+      "GPL-2+ with Libtool exception and GPL-3+ with Libtool exception and GPL-3+",
+      "GPL-3+",
+      "GPL-3+ with Autoconf exception",
+      "GPL-3+ with Libtool exception",
+      "JCG",
+      "MIT-XC",
+      "NeoSoft-permissive",
+      "OpenLDAP-2.8",
+      "OpenLDAP-2.8 and BSD-3-clause",
+      "OpenLDAP-2.8 and BSD-3-clause-variant",
+      "OpenLDAP-2.8 and BSD-4-clause-California",
+      "OpenLDAP-2.8 and Beerware",
+      "OpenLDAP-2.8 and Expat",
+      "OpenLDAP-2.8 and Expat-ISC",
+      "OpenLDAP-2.8 and Expat-UNM",
+      "OpenLDAP-2.8 and FSF-unlimited and GPL-2+ with Libtool exception",
+      "OpenLDAP-2.8 and JCG and UMich",
+      "OpenLDAP-2.8 and UMich",
+      "OpenLDAP-2.8 and UMich and F5",
+      "UMich",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "liblz4-1",
+    "Version": "1.9.4-1build1.1",
+    "Architecture": "amd64",
+    "Source": "lz4",
+    "copyright_file": "usr/share/doc/liblz4-1/copyright",
+    "sha256": "d3be0f43fe14da244f97c451bbae789c0acf868612598a69f5f22a289abeca40",
+    "declared_license_labels": [
+      "BSD-2-clause",
+      "GPL-2+",
+      "GPL-2+ or BSD-2-clause"
+    ]
+  },
+  {
+    "Package": "liblzma5",
+    "Version": "5.6.1+really5.4.5-1ubuntu0.4",
+    "Architecture": "amd64",
+    "Source": "xz-utils",
+    "copyright_file": "usr/share/doc/liblzma5/copyright",
+    "sha256": "a2dc8fac0f496e1c58aff67018cf0c6b88336316afa5642f9335b71642e28aa8",
+    "declared_license_labels": [
+      "Autoconf",
+      "Different licenses apply to different files in this package. Here",
+      "GPL-2",
+      "GPL-2+",
+      "LGPL-2.1+",
+      "PD",
+      "PD-debian",
+      "config-h",
+      "noderivs",
+      "none",
+      "permissive-fsf",
+      "permissive-nowarranty",
+      "probably-PD"
+    ]
+  },
+  {
+    "Package": "libmd0",
+    "Version": "1.1.0-2build1.1",
+    "Architecture": "amd64",
+    "Source": "libmd",
+    "copyright_file": "usr/share/doc/libmd0/copyright",
+    "sha256": "4365ef6255ad553fce69dd4bc0e093472c5d0e41b8ea493a545cc926ce171aa6",
+    "declared_license_labels": [
+      "BSD-2-clause",
+      "BSD-2-clause-NetBSD",
+      "BSD-3-clause",
+      "BSD-3-clause-Aaron-D-Gifford",
+      "Beerware",
+      "ISC",
+      "public-domain-md4",
+      "public-domain-md5",
+      "public-domain-sha1"
+    ]
+  },
+  {
+    "Package": "libmount1",
+    "Version": "2.39.3-9ubuntu6.6",
+    "Architecture": "amd64",
+    "Source": "util-linux",
+    "copyright_file": "usr/share/doc/libmount1/copyright",
+    "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "BSD-4-clause",
+      "BSLA",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3+",
+      "LGPL",
+      "LGPL-2+",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "MIT",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libncursesw6",
+    "Version": "6.4+20240113-1ubuntu2.2",
+    "Architecture": "amd64",
+    "Source": "ncurses",
+    "copyright_file": "usr/share/doc/libtinfo6/copyright",
+    "sha256": "7c9d2c8dbee48b6f4bbbffb1f370cc5858de11cc4f5a70c5c622c274917e1c65",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "MIT/X11",
+      "X11"
+    ]
+  },
+  {
+    "Package": "libnettle8t64",
+    "Version": "3.9.1-2.2build1.1",
+    "Architecture": "amd64",
+    "Source": "nettle",
+    "copyright_file": "usr/share/doc/libnettle8t64/copyright",
+    "sha256": "2cecdc7ac1913beb31299a41a8092fc936d9e6a1d00872fc3bf6e2263aecf842",
+    "declared_license_labels": [
+      "Expat",
+      "GAP",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3+ with Autoconf exception",
+      "LGPL-2+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libnghttp2-14",
+    "Version": "1.59.0-1ubuntu0.4",
+    "Architecture": "amd64",
+    "Source": "nghttp2",
+    "copyright_file": "usr/share/doc/libnghttp2-14/copyright",
+    "sha256": "a34ae32a5eba61e535835a8de7c398f47e420247d339bc400a3b9c618ba29a3d",
+    "declared_license_labels": [
+      "BSD-2-clause",
+      "Expat",
+      "GPL-3+ with autoconf exception",
+      "MIT",
+      "all-permissive"
+    ]
+  },
+  {
+    "Package": "libnpth0t64",
+    "Version": "1.6-3.1build1",
+    "Architecture": "amd64",
+    "Source": "npth",
+    "copyright_file": "usr/share/doc/libnpth0t64/copyright",
+    "sha256": "df6909abb38f4e84d237d8617e948bdbb391b2004ecf573863011d54a88ccf22",
+    "declared_license_labels": [
+      "LGPL-2.1+"
+    ]
+  },
+  {
+    "Package": "libp11-kit0",
+    "Version": "0.25.3-4ubuntu2.2",
+    "Architecture": "amd64",
+    "Source": "p11-kit",
+    "copyright_file": "usr/share/doc/libp11-kit0/copyright",
+    "sha256": "d33af1e069981d1c1b576cb22e4bc260a134ffa2fce6ddd3cbbbb5b181113f0c",
+    "declared_license_labels": [
+      "Apache-2.0",
+      "BSD-3-clause",
+      "FSFAP",
+      "FSFULLR",
+      "GPL-2+ with Autoconf-data exception",
+      "GPL-3+ with Autoconf-data exception",
+      "ISC",
+      "LGPL-2.1+",
+      "X11",
+      "customFSFUL",
+      "customFSFULLRWD"
+    ]
+  },
+  {
+    "Package": "libpam-modules",
+    "Version": "1.5.3-5ubuntu5.7",
+    "Architecture": "amd64",
+    "Source": "pam",
+    "copyright_file": "usr/share/doc/libpam-modules/copyright",
+    "sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+    "declared_license_labels": [
+      "BSD-3-clause or GPL",
+      "BSD-tcp_wrappers",
+      "Beerware",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3",
+      "GPL-3+ with Bison exception",
+      "LGPL-2+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libpam-modules-bin",
+    "Version": "1.5.3-5ubuntu5.7",
+    "Architecture": "amd64",
+    "Source": "pam",
+    "copyright_file": "usr/share/doc/libpam-modules-bin/copyright",
+    "sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+    "declared_license_labels": [
+      "BSD-3-clause or GPL",
+      "BSD-tcp_wrappers",
+      "Beerware",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3",
+      "GPL-3+ with Bison exception",
+      "LGPL-2+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libpam-runtime",
+    "Version": "1.5.3-5ubuntu5.7",
+    "Architecture": "all",
+    "Source": "pam",
+    "copyright_file": "usr/share/doc/libpam-runtime/copyright",
+    "sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+    "declared_license_labels": [
+      "BSD-3-clause or GPL",
+      "BSD-tcp_wrappers",
+      "Beerware",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3",
+      "GPL-3+ with Bison exception",
+      "LGPL-2+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libpam0g",
+    "Version": "1.5.3-5ubuntu5.7",
+    "Architecture": "amd64",
+    "Source": "pam",
+    "copyright_file": "usr/share/doc/libpam0g/copyright",
+    "sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+    "declared_license_labels": [
+      "BSD-3-clause or GPL",
+      "BSD-tcp_wrappers",
+      "Beerware",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3",
+      "GPL-3+ with Bison exception",
+      "LGPL-2+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libpcre2-8-0",
+    "Version": "10.42-4ubuntu2.2",
+    "Architecture": "amd64",
+    "Source": "pcre2",
+    "copyright_file": "usr/share/doc/libpcre2-8-0/copyright",
+    "sha256": "030511beb4d9d620ad09914c369c36ec0528dcf301d1923cc643c948ee7c6a38",
+    "declared_license_labels": [
+      "BSD-2-clause",
+      "BSD-3-clause",
+      "BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception",
+      "X11",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libpng16-16t64",
+    "Version": "1.6.43-5ubuntu0.7",
+    "Architecture": "amd64",
+    "Source": "libpng1.6",
+    "copyright_file": "usr/share/doc/libpng16-16t64/copyright",
+    "sha256": "4620d402b97601a910946acccbbe2e15bdffac11615bf9046520990d3b00f2b9",
+    "declared_license_labels": [
+      "Apache-2.0",
+      "BSD-3-clause",
+      "BSD-like-with-advertising-clause",
+      "GPL-2+",
+      "GPL-2+ or BSD-like-with-advertising-clause",
+      "expat",
+      "libpng",
+      "libpng OR Apache-2.0 OR BSD-3-clause"
+    ]
+  },
+  {
+    "Package": "libproc2-0",
+    "Version": "2:4.0.4-4ubuntu3.3",
+    "Architecture": "amd64",
+    "Source": "procps",
+    "copyright_file": "usr/share/doc/libproc2-0/copyright",
+    "sha256": "90a66617c36d83068b52bbb77cbfef1234f526bfa287156d9d05f7df4d339539",
+    "declared_license_labels": [
+      "GPL-2.0+",
+      "LGPL-2.0+",
+      "LGPL-2.1+"
+    ]
+  },
+  {
+    "Package": "libpsl5t64",
+    "Version": "0.21.2-1.1build1",
+    "Architecture": "amd64",
+    "Source": "libpsl",
+    "copyright_file": "usr/share/doc/libpsl5t64/copyright",
+    "sha256": "bbafb0cf52d34465fc69f5ffd22d724224f6a2f28402c88b045c69d88af06aaf",
+    "declared_license_labels": [
+      "Chromium",
+      "MIT",
+      "gnulib"
+    ]
+  },
+  {
+    "Package": "libreadline8t64",
+    "Version": "8.2-4build1",
+    "Architecture": "amd64",
+    "Source": "readline",
+    "copyright_file": "usr/share/doc/libreadline8t64/copyright",
+    "sha256": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866",
+    "declared_license_labels": [
+      "GFDL-NIV-1.3+",
+      "GPL-2+",
+      "GPL-3",
+      "GPL-3+",
+      "ISC-no-attribution"
+    ]
+  },
+  {
+    "Package": "librtmp1",
+    "Version": "2.4+20151223.gitfa8646d.1-2build7",
+    "Architecture": "amd64",
+    "Source": "rtmpdump",
+    "copyright_file": "usr/share/doc/librtmp1/copyright",
+    "sha256": "4302abcc1ea1b6cbe8d19c79b892acf78878030220210707c19006828866207c",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libsasl2-2",
+    "Version": "2.1.28+dfsg1-5ubuntu3.1",
+    "Architecture": "amd64",
+    "Source": "cyrus-sasl2",
+    "copyright_file": "usr/share/doc/libsasl2-2/copyright",
+    "sha256": "ddb128a81d3a140ef5b3574ae000a1a50d0cb9a2ec59917121a155f91b670166",
+    "declared_license_labels": [
+      "BSD-2-clause",
+      "BSD-2-clause and MIT-CMU",
+      "BSD-2.2-clause",
+      "BSD-3-Clause-Attribution",
+      "BSD-3-Clause-Attribution and IBM-as-is",
+      "BSD-3-Clause-Attribution and MIT-Export",
+      "BSD-3-clause",
+      "BSD-3-clause-JANET",
+      "BSD-3-clause-JANET and BSD-3-Clause-Attribution",
+      "BSD-3-clause-PADL",
+      "BSD-3-clause-PADL and MIT-OpenVision",
+      "BSD-4-clause-UC",
+      "FSFULLR",
+      "FSFULLR and MIT-CMU",
+      "GPL-3",
+      "GPL-3+",
+      "IBM-as-is",
+      "MIT-CMU",
+      "MIT-Export",
+      "MIT-OpenVision",
+      "OpenLDAP",
+      "RSA-MD"
+    ]
+  },
+  {
+    "Package": "libsasl2-modules-db",
+    "Version": "2.1.28+dfsg1-5ubuntu3.1",
+    "Architecture": "amd64",
+    "Source": "cyrus-sasl2",
+    "copyright_file": "usr/share/doc/libsasl2-modules-db/copyright",
+    "sha256": "ddb128a81d3a140ef5b3574ae000a1a50d0cb9a2ec59917121a155f91b670166",
+    "declared_license_labels": [
+      "BSD-2-clause",
+      "BSD-2-clause and MIT-CMU",
+      "BSD-2.2-clause",
+      "BSD-3-Clause-Attribution",
+      "BSD-3-Clause-Attribution and IBM-as-is",
+      "BSD-3-Clause-Attribution and MIT-Export",
+      "BSD-3-clause",
+      "BSD-3-clause-JANET",
+      "BSD-3-clause-JANET and BSD-3-Clause-Attribution",
+      "BSD-3-clause-PADL",
+      "BSD-3-clause-PADL and MIT-OpenVision",
+      "BSD-4-clause-UC",
+      "FSFULLR",
+      "FSFULLR and MIT-CMU",
+      "GPL-3",
+      "GPL-3+",
+      "IBM-as-is",
+      "MIT-CMU",
+      "MIT-Export",
+      "MIT-OpenVision",
+      "OpenLDAP",
+      "RSA-MD"
+    ]
+  },
+  {
+    "Package": "libseccomp2",
+    "Version": "2.5.5-1ubuntu3.1",
+    "Architecture": "amd64",
+    "Source": "libseccomp",
+    "copyright_file": "usr/share/doc/libseccomp2/copyright",
+    "sha256": "6da0653a365b80ab31478dbfe9e7c358e80d58b6d2b52b4e16b4dbb42d7d9f5c",
+    "declared_license_labels": [
+      "LGPL-2.1"
+    ]
+  },
+  {
+    "Package": "libselinux1",
+    "Version": "3.5-2ubuntu2.1",
+    "Architecture": "amd64",
+    "Source": "libselinux",
+    "copyright_file": "usr/share/doc/libselinux1/copyright",
+    "sha256": "864f1bb189f609075d580b8c4aada16d85a44546884f1687989e1cacc8c56751",
+    "declared_license_labels": [
+      "GPL-2",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libsemanage-common",
+    "Version": "3.5-1build5",
+    "Architecture": "all",
+    "Source": "libsemanage",
+    "copyright_file": "usr/share/doc/libsemanage-common/copyright",
+    "sha256": "fe5876a94047cafbeb8b164fd98304912d94b6028e19415f08b7a8a2f90645fe",
+    "declared_license_labels": [
+      "GPL-2",
+      "LGPL-2.1+"
+    ]
+  },
+  {
+    "Package": "libsemanage2",
+    "Version": "3.5-1build5",
+    "Architecture": "amd64",
+    "Source": "libsemanage",
+    "copyright_file": "usr/share/doc/libsemanage2/copyright",
+    "sha256": "fe5876a94047cafbeb8b164fd98304912d94b6028e19415f08b7a8a2f90645fe",
+    "declared_license_labels": [
+      "GPL-2",
+      "LGPL-2.1+"
+    ]
+  },
+  {
+    "Package": "libsepol2",
+    "Version": "3.5-2build1",
+    "Architecture": "amd64",
+    "Source": "libsepol",
+    "copyright_file": "usr/share/doc/libsepol2/copyright",
+    "sha256": "78d2a34606a0302057ec499a3b3c07bcbc43ca334064ce4c80891a0f69c8f6c6",
+    "declared_license_labels": [
+      "GPL-2",
+      "GPL-2+",
+      "LGPL-2.1+",
+      "Zlib"
+    ]
+  },
+  {
+    "Package": "libsmartcols1",
+    "Version": "2.39.3-9ubuntu6.6",
+    "Architecture": "amd64",
+    "Source": "util-linux",
+    "copyright_file": "usr/share/doc/libsmartcols1/copyright",
+    "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "BSD-4-clause",
+      "BSLA",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3+",
+      "LGPL",
+      "LGPL-2+",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "MIT",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libsqlite3-0",
+    "Version": "3.45.1-1ubuntu2.9",
+    "Architecture": "amd64",
+    "Source": "sqlite3",
+    "copyright_file": "usr/share/doc/libsqlite3-0/copyright",
+    "sha256": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873",
+    "declared_license_labels": [
+      "GPL-2+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libss2",
+    "Version": "1.47.0-2.4~exp1ubuntu4.1",
+    "Architecture": "amd64",
+    "Source": "e2fsprogs",
+    "copyright_file": "usr/share/doc/libss2/copyright",
+    "sha256": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db",
+    "declared_license_labels": [
+      "Apache-2",
+      "BSD-3-Clause",
+      "GPL or MIT-US-export",
+      "GPL-2",
+      "GPL-2+ with Texinfo exception",
+      "ISC",
+      "Kazlib",
+      "LGPL-2",
+      "Latex2e"
+    ]
+  },
+  {
+    "Package": "libssh-4",
+    "Version": "0.10.6-2ubuntu0.5",
+    "Architecture": "amd64",
+    "Source": "libssh",
+    "copyright_file": "usr/share/doc/libssh-4/copyright",
+    "sha256": "1b33ec0b1d0d521afb21d8e6b98fa4abf52b1ffb69a8461a045db9d586ce141f",
+    "declared_license_labels": [
+      "BSD-2-clause",
+      "BSD-3-clause",
+      "LGPL-2.1",
+      "LGPL-2.1+~OpenSSL",
+      "LGPL-2.1+~OpenSSL or BSD-2-clause or BSD-3-clause",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libssl3t64",
+    "Version": "3.0.13-0ubuntu3.16",
+    "Architecture": "amd64",
+    "Source": "openssl",
+    "copyright_file": "usr/share/doc/libssl3t64/copyright",
+    "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+    "declared_license_labels": [
+      "Apache-2.0",
+      "Artistic",
+      "Artistic or GPL-1+",
+      "GPL-1+"
+    ]
+  },
+  {
+    "Package": "libstdc++6",
+    "Version": "14.2.0-4ubuntu2~24.04.1",
+    "Architecture": "amd64",
+    "Source": "gcc-14",
+    "copyright_file": "usr/share/doc/gcc-14-base/copyright",
+    "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libsystemd0",
+    "Version": "255.4-1ubuntu8.18",
+    "Architecture": "amd64",
+    "Source": "systemd",
+    "copyright_file": "usr/share/doc/libsystemd0/copyright",
+    "sha256": "a7d06854714a1ca99f6dbd1a1641dde5bcf28635be149f6554449618f8f427f3",
+    "declared_license_labels": [
+      "CC0-1.0",
+      "Expat",
+      "GPL-2 with Linux-syscall-note exception",
+      "GPL-2+",
+      "LGPL-2.1+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libtasn1-6",
+    "Version": "4.19.0-3ubuntu0.24.04.2",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/libtasn1-6/copyright",
+    "sha256": "572ad60ad184d8f52c6dc66d83a61a68f137db560b3452ce00588c9ecf128a65",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "libtinfo6",
+    "Version": "6.4+20240113-1ubuntu2.2",
+    "Architecture": "amd64",
+    "Source": "ncurses",
+    "copyright_file": "usr/share/doc/libtinfo6/copyright",
+    "sha256": "7c9d2c8dbee48b6f4bbbffb1f370cc5858de11cc4f5a70c5c622c274917e1c65",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "MIT/X11",
+      "X11"
+    ]
+  },
+  {
+    "Package": "libudev1",
+    "Version": "255.4-1ubuntu8.18",
+    "Architecture": "amd64",
+    "Source": "systemd",
+    "copyright_file": "usr/share/doc/libudev1/copyright",
+    "sha256": "a7d06854714a1ca99f6dbd1a1641dde5bcf28635be149f6554449618f8f427f3",
+    "declared_license_labels": [
+      "CC0-1.0",
+      "Expat",
+      "GPL-2 with Linux-syscall-note exception",
+      "GPL-2+",
+      "LGPL-2.1+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libunistring5",
+    "Version": "1.1-2build1.1",
+    "Architecture": "amd64",
+    "Source": "libunistring",
+    "copyright_file": "usr/share/doc/libunistring5/copyright",
+    "sha256": "dbbfee567c5eb53ad1c75ce666779e596b5f794b52be7f5834685ddd633185ea",
+    "declared_license_labels": [
+      "FreeSoftware",
+      "GFDL-NIV-1.2+",
+      "GPL-2+",
+      "GPL-2+ with distribution exception",
+      "GPL-2+ with distribution exception, Expat and GPL-2+",
+      "GPL-3+",
+      "GPL-3+ or GFDL-NIV-1.2+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "X11"
+    ]
+  },
+  {
+    "Package": "libuuid1",
+    "Version": "2.39.3-9ubuntu6.6",
+    "Architecture": "amd64",
+    "Source": "util-linux",
+    "copyright_file": "usr/share/doc/libuuid1/copyright",
+    "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "BSD-4-clause",
+      "BSLA",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3+",
+      "LGPL",
+      "LGPL-2+",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "MIT",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "libxxhash0",
+    "Version": "0.8.2-2build1",
+    "Architecture": "amd64",
+    "Source": "xxhash",
+    "copyright_file": "usr/share/doc/libxxhash0/copyright",
+    "sha256": "53acfd069ef57d3a68fc03d3ecdbcb7939c8083bae3fe52851da69b0383d7ee0",
+    "declared_license_labels": [
+      "BSD-2-clause",
+      "BSD-2-clause or GPL-2+",
+      "GPL-2+"
+    ]
+  },
+  {
+    "Package": "libzstd1",
+    "Version": "1.5.5+dfsg2-2build1.1",
+    "Architecture": "amd64",
+    "Source": "libzstd",
+    "copyright_file": "usr/share/doc/libzstd1/copyright",
+    "sha256": "35e85e8e9bbb71492c5f5dddf39ed65b68775a02ad8d710c25d097b497f06c49",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "BSD-3-clause or GPL-2",
+      "Expat",
+      "GPL-2",
+      "zlib"
+    ]
+  },
+  {
+    "Package": "locales",
+    "Version": "2.39-0ubuntu8.9",
+    "Architecture": "all",
+    "Source": "glibc",
+    "copyright_file": "usr/share/doc/locales/copyright",
+    "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "login",
+    "Version": "1:4.13+dfsg1-4ubuntu3.2",
+    "Architecture": "amd64",
+    "Source": "shadow",
+    "copyright_file": "usr/share/doc/login/copyright",
+    "sha256": "a4c3e5b19700dd3cc5961663d204bd7150f65f913314682aede5931548c436d5",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "GPL-1",
+      "GPL-2+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "logsave",
+    "Version": "1.47.0-2.4~exp1ubuntu4.1",
+    "Architecture": "amd64",
+    "Source": "e2fsprogs",
+    "copyright_file": "usr/share/doc/logsave/copyright",
+    "sha256": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db",
+    "declared_license_labels": [
+      "Apache-2",
+      "BSD-3-Clause",
+      "GPL or MIT-US-export",
+      "GPL-2",
+      "GPL-2+ with Texinfo exception",
+      "ISC",
+      "Kazlib",
+      "LGPL-2",
+      "Latex2e"
+    ]
+  },
+  {
+    "Package": "mawk",
+    "Version": "1.3.4.20240123-1build1",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/mawk/copyright",
+    "sha256": "f6b94f461b09398ef192207356d89d7bf59833fe03082a14b910b3c740f2a318",
+    "declared_license_labels": [
+      "CC-BY-3.0",
+      "GPL-2.0-only",
+      "X11"
+    ]
+  },
+  {
+    "Package": "mount",
+    "Version": "2.39.3-9ubuntu6.6",
+    "Architecture": "amd64",
+    "Source": "util-linux",
+    "copyright_file": "usr/share/doc/mount/copyright",
+    "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "BSD-4-clause",
+      "BSLA",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3+",
+      "LGPL",
+      "LGPL-2+",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "MIT",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "ncurses-base",
+    "Version": "6.4+20240113-1ubuntu2.2",
+    "Architecture": "all",
+    "Source": "ncurses",
+    "copyright_file": "usr/share/doc/ncurses-base/copyright",
+    "sha256": "7c9d2c8dbee48b6f4bbbffb1f370cc5858de11cc4f5a70c5c622c274917e1c65",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "MIT/X11",
+      "X11"
+    ]
+  },
+  {
+    "Package": "ncurses-bin",
+    "Version": "6.4+20240113-1ubuntu2.2",
+    "Architecture": "amd64",
+    "Source": "ncurses",
+    "copyright_file": "usr/share/doc/ncurses-bin/copyright",
+    "sha256": "7c9d2c8dbee48b6f4bbbffb1f370cc5858de11cc4f5a70c5c622c274917e1c65",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "MIT/X11",
+      "X11"
+    ]
+  },
+  {
+    "Package": "openssl",
+    "Version": "3.0.13-0ubuntu3.16",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/libssl3t64/copyright",
+    "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+    "declared_license_labels": [
+      "Apache-2.0",
+      "Artistic",
+      "Artistic or GPL-1+",
+      "GPL-1+"
+    ]
+  },
+  {
+    "Package": "p11-kit",
+    "Version": "0.25.3-4ubuntu2.2",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/p11-kit/copyright",
+    "sha256": "d33af1e069981d1c1b576cb22e4bc260a134ffa2fce6ddd3cbbbb5b181113f0c",
+    "declared_license_labels": [
+      "Apache-2.0",
+      "BSD-3-clause",
+      "FSFAP",
+      "FSFULLR",
+      "GPL-2+ with Autoconf-data exception",
+      "GPL-3+ with Autoconf-data exception",
+      "ISC",
+      "LGPL-2.1+",
+      "X11",
+      "customFSFUL",
+      "customFSFULLRWD"
+    ]
+  },
+  {
+    "Package": "p11-kit-modules",
+    "Version": "0.25.3-4ubuntu2.2",
+    "Architecture": "amd64",
+    "Source": "p11-kit",
+    "copyright_file": "usr/share/doc/libp11-kit0/copyright",
+    "sha256": "d33af1e069981d1c1b576cb22e4bc260a134ffa2fce6ddd3cbbbb5b181113f0c",
+    "declared_license_labels": [
+      "Apache-2.0",
+      "BSD-3-clause",
+      "FSFAP",
+      "FSFULLR",
+      "GPL-2+ with Autoconf-data exception",
+      "GPL-3+ with Autoconf-data exception",
+      "ISC",
+      "LGPL-2.1+",
+      "X11",
+      "customFSFUL",
+      "customFSFULLRWD"
+    ]
+  },
+  {
+    "Package": "passwd",
+    "Version": "1:4.13+dfsg1-4ubuntu3.2",
+    "Architecture": "amd64",
+    "Source": "shadow",
+    "copyright_file": "usr/share/doc/passwd/copyright",
+    "sha256": "a4c3e5b19700dd3cc5961663d204bd7150f65f913314682aede5931548c436d5",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "GPL-1",
+      "GPL-2+",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "perl-base",
+    "Version": "5.38.2-3.2ubuntu0.6",
+    "Architecture": "amd64",
+    "Source": "perl",
+    "copyright_file": "usr/share/doc/perl-base/copyright",
+    "sha256": "657ac19622868be1f2bf8ac3823a952b28c7a2a467f61353743e9c9d89291921",
+    "declared_license_labels": [
+      "Artistic",
+      "Artistic or GPL-1+ or Artistic-dist",
+      "Artistic-2",
+      "Artistic-dist",
+      "BSD-3-clause",
+      "BSD-3-clause-GENERIC",
+      "BSD-3-clause-with-weird-numbering",
+      "BSD-4-clause-POWERDOG",
+      "BZIP",
+      "CC0-1.0",
+      "DONT-CHANGE-THE-GPL",
+      "Expat",
+      "Expat or GPL-1+ or Artistic",
+      "FSFAP",
+      "GPL-1+",
+      "GPL-1+ or Artistic",
+      "GPL-1+ or Artistic or Artistic-dist",
+      "GPL-1+ or Artistic, and BSD-3-clause-GENERIC",
+      "GPL-1+ or Artistic, and BSD-4-clause-POWERDOG",
+      "GPL-1+ or Artistic, and Expat",
+      "GPL-1+ or Artistic, and Unicode",
+      "GPL-2+",
+      "GPL-2+ or Artistic",
+      "GPL-3+-WITH-BISON-EXCEPTION",
+      "LGPL-2.1",
+      "REGCOMP",
+      "REGCOMP, and GPL-1+ or Artistic",
+      "SDBM-PUBLIC-DOMAIN",
+      "TEXT-TABS",
+      "Unicode",
+      "ZLIB"
+    ]
+  },
+  {
+    "Package": "pinentry-curses",
+    "Version": "1.2.1-3ubuntu5",
+    "Architecture": "amd64",
+    "Source": "pinentry",
+    "copyright_file": "usr/share/doc/pinentry-curses/copyright",
+    "sha256": "77de76c8641705a00dd174939155bc26b6cfa03e3d6a2d8d41990940a59fad82",
+    "declared_license_labels": [
+      "GPL-2",
+      "GPL-2+",
+      "LGPL-3+",
+      "LGPL-3+ or GPL-2+",
+      "X11"
+    ]
+  },
+  {
+    "Package": "procps",
+    "Version": "2:4.0.4-4ubuntu3.3",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/procps/copyright",
+    "sha256": "90a66617c36d83068b52bbb77cbfef1234f526bfa287156d9d05f7df4d339539",
+    "declared_license_labels": [
+      "GPL-2.0+",
+      "LGPL-2.0+",
+      "LGPL-2.1+"
+    ]
+  },
+  {
+    "Package": "readline-common",
+    "Version": "8.2-4build1",
+    "Architecture": "all",
+    "Source": "readline",
+    "copyright_file": "usr/share/doc/readline-common/copyright",
+    "sha256": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866",
+    "declared_license_labels": [
+      "GFDL-NIV-1.3+",
+      "GPL-2+",
+      "GPL-3",
+      "GPL-3+",
+      "ISC-no-attribution"
+    ]
+  },
+  {
+    "Package": "sed",
+    "Version": "4.9-2ubuntu0.24.04.1",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/sed/copyright",
+    "sha256": "719320e425e8e6da53a55e0fcfa2f2ed9b1332cea16abd65321bd651b2a88568",
+    "declared_license_labels": [
+      "BSD-4-clause-UC",
+      "BSL-1",
+      "GFDL-NIV-1.3+",
+      "GPL-3+",
+      "GPL-3+ and ISC",
+      "ISC",
+      "X11",
+      "pcre"
+    ]
+  },
+  {
+    "Package": "sensible-utils",
+    "Version": "0.0.22",
+    "Architecture": "all",
+    "Source": null,
+    "copyright_file": "usr/share/doc/sensible-utils/copyright",
+    "sha256": "4405a7fb92b693f790887d5f1d6b190e2fd00d824d80ef0b3d10e64cf21275dc",
+    "declared_license_labels": [
+      "All-permissive",
+      "BSD-2-clause",
+      "GPL-2+",
+      "configure",
+      "installsh"
+    ]
+  },
+  {
+    "Package": "sysvinit-utils",
+    "Version": "3.08-6ubuntu3",
+    "Architecture": "amd64",
+    "Source": "sysvinit",
+    "copyright_file": "usr/share/doc/sysvinit-utils/copyright",
+    "sha256": "53c7ef3839f64b24cc25a0937d11ce228517a48be0cc794f0d67b7e209b2a9ba",
+    "declared_license_labels": [
+      "GPL-2.0",
+      "GPL-2.0+",
+      "GPL-3.0",
+      "LGPL-2.1+"
+    ]
+  },
+  {
+    "Package": "tar",
+    "Version": "1.35+dfsg-3ubuntu0.4",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/tar/copyright",
+    "sha256": "a0a44d41b2a045eb5946a8952487151cfa6ff0cd080bbf4b2eec220751d23024",
+    "declared_license_labels": [
+      "GPL-2+",
+      "GPL-3+",
+      "GPL-3+ with Bison exception",
+      "LGPL-2.1+",
+      "LGPL-3+"
+    ]
+  },
+  {
+    "Package": "tzdata",
+    "Version": "2026e-0ubuntu0.24.04.1",
+    "Architecture": "all",
+    "Source": null,
+    "copyright_file": "usr/share/doc/tzdata/copyright",
+    "sha256": "97fad960bf4aea7cb5faf6dc8a536bf91bf85a69a7869cfa8254a0162134c1d8",
+    "declared_license_labels": [
+      "ICU",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "ubuntu-keyring",
+    "Version": "2023.11.28.1",
+    "Architecture": "all",
+    "Source": null,
+    "copyright_file": "usr/share/doc/ubuntu-keyring/copyright",
+    "sha256": "191cdb1291b2fc3b9fdcd8648b16ab7f9e4f15b74dc5b30959a9fdcfb4782b6c",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "unminimize",
+    "Version": "0.2.1",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/unminimize/copyright",
+    "sha256": "3d2c2c55ac1cc4a77652fa1d33aa7cb9b3f3cbc92c200c69f52b32825585085f",
+    "declared_license_labels": [
+      "GPL-2.0+"
+    ]
+  },
+  {
+    "Package": "util-linux",
+    "Version": "2.39.3-9ubuntu6.6",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/util-linux/copyright",
+    "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab",
+    "declared_license_labels": [
+      "BSD-3-clause",
+      "BSD-4-clause",
+      "BSLA",
+      "GPL-2",
+      "GPL-2+",
+      "GPL-3+",
+      "LGPL",
+      "LGPL-2+",
+      "LGPL-2.1+",
+      "LGPL-3+",
+      "MIT",
+      "public-domain"
+    ]
+  },
+  {
+    "Package": "wget",
+    "Version": "1.21.4-1ubuntu4.5",
+    "Architecture": "amd64",
+    "Source": null,
+    "copyright_file": "usr/share/doc/wget/copyright",
+    "sha256": "c58cb5a2d94f35f0e9b0f1a038d48b73477aa12782ff17328c21d8a86f5f99d5",
+    "declared_license_labels": []
+  },
+  {
+    "Package": "zlib1g",
+    "Version": "1:1.3.dfsg-3.1ubuntu2.3",
+    "Architecture": "amd64",
+    "Source": "zlib",
+    "copyright_file": "usr/share/doc/zlib1g/copyright",
+    "sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6",
+    "declared_license_labels": [
+      "Zlib"
+    ]
+  }
+]

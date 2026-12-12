@@ -26,6 +26,8 @@
 // Modified for Java Collections Visualizer, 2026-11-06 through 2026-11-12:
 // Selected algorithms adapted with semantic trace hooks and stable node IDs;
 // Map views, serialization and LinkedHashMap hooks omitted.
+// Original JCV contributions are covered by licenses/JCV_LINKING_EXCEPTION.txt.
+// The OpenJDK Classpath Exception above also applies to those contributions.
 package dev.collectionsviz.core.collections.hashmap;
 
 import java.util.*;

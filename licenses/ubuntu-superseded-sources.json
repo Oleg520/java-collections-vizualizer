@@ -1,0 +1,321 @@
+[
+  {
+    "source": "ca-certificates",
+    "version": "20260816ubuntu0.24.04.2",
+    "binaries": [
+      "ca-certificates"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/ca-certificates/20260816ubuntu0.24.04.2",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18924151",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/ca-certificates/20260816ubuntu0.24.04.2/ca-certificates_20260816ubuntu0.24.04.2.dsc",
+    "files": [
+      {
+        "sha256": "1d377f2d37bc8af1b49ec215582d269e3d6602a7318222669d008b40cf971f5b",
+        "size": 273500,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/ca-certificates/20260816ubuntu0.24.04.2/ca-certificates_20260816ubuntu0.24.04.2.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "cyrus-sasl2",
+    "version": "2.1.28+dfsg1-5ubuntu3.1",
+    "binaries": [
+      "libsasl2-2",
+      "libsasl2-modules-db"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/cyrus-sasl2/2.1.28+dfsg1-5ubuntu3.1",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/16410610",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/cyrus-sasl2/2.1.28+dfsg1-5ubuntu3.1/cyrus-sasl2_2.1.28+dfsg1-5ubuntu3.1.dsc",
+    "files": [
+      {
+        "sha256": "e796a5d85d1a85e1b433d43504e467f9075c7ebc0b45730a3996cf11b1deada4",
+        "size": 794540,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/cyrus-sasl2/2.1.28+dfsg1-5ubuntu3.1/cyrus-sasl2_2.1.28+dfsg1.orig.tar.xz"
+      },
+      {
+        "sha256": "a1017cf9d4fd098325338d1d7f1f71cb87102934e7b35c8f5e726d246360689e",
+        "size": 98324,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/cyrus-sasl2/2.1.28+dfsg1-5ubuntu3.1/cyrus-sasl2_2.1.28+dfsg1-5ubuntu3.1.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "expat",
+    "version": "2.6.1-2ubuntu0.6",
+    "binaries": [
+      "libexpat1"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/expat/2.6.1-2ubuntu0.6",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18796531",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/expat/2.6.1-2ubuntu0.6/expat_2.6.1-2ubuntu0.6.dsc",
+    "files": [
+      {
+        "sha256": "14113ed69357172a0bf5a268793c8b5b01afc77c7a2e5fb8dd0b06cb87c02c4a",
+        "size": 8414649,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/expat/2.6.1-2ubuntu0.6/expat_2.6.1.orig.tar.gz"
+      },
+      {
+        "sha256": "95ae84284d153f5108255b21bc0e76f8cdabaf0bb74cdc61ef410f4b77146517",
+        "size": 75472,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/expat/2.6.1-2ubuntu0.6/expat_2.6.1-2ubuntu0.6.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "glibc",
+    "version": "2.39-0ubuntu8.9",
+    "binaries": [
+      "libc-bin",
+      "libc6",
+      "locales"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/glibc/2.39-0ubuntu8.9",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18725976",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/glibc/2.39-0ubuntu8.9/glibc_2.39-0ubuntu8.9.dsc",
+    "files": [
+      {
+        "sha256": "f77bd47cf8170c57365ae7bf86696c118adb3b120d3259c64c502d3dc1e2d926",
+        "size": 18520988,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/glibc/2.39-0ubuntu8.9/glibc_2.39.orig.tar.xz"
+      },
+      {
+        "sha256": "2cce427ef7933c17379f5514e4f0ccf8dffae5bf8c72f0f7e0bf8b8401f34be5",
+        "size": 833,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/glibc/2.39-0ubuntu8.9/glibc_2.39.orig.tar.xz.asc"
+      },
+      {
+        "sha256": "d6114f2302896a3c8612453e1bf1d0e61603e3029ba4a7c246fbb1ab4c48d2b0",
+        "size": 491440,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/glibc/2.39-0ubuntu8.9/glibc_2.39-0ubuntu8.9.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "krb5",
+    "version": "1.20.1-6ubuntu2.10",
+    "binaries": [
+      "libgssapi-krb5-2",
+      "libk5crypto3",
+      "libkrb5-3",
+      "libkrb5support0"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/krb5/1.20.1-6ubuntu2.10",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18733719",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/krb5/1.20.1-6ubuntu2.10/krb5_1.20.1-6ubuntu2.10.dsc",
+    "files": [
+      {
+        "sha256": "704aed49b19eb5a7178b34b2873620ec299db08752d6a8574f95d41879ab8851",
+        "size": 8661660,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/krb5/1.20.1-6ubuntu2.10/krb5_1.20.1.orig.tar.gz"
+      },
+      {
+        "sha256": "e3a9136f4c3d93f41b5ffb3533ff472fedf52efecebaba79127fbc1fbdced6ca",
+        "size": 132764,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/krb5/1.20.1-6ubuntu2.10/krb5_1.20.1-6ubuntu2.10.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "libssh",
+    "version": "0.10.6-2ubuntu0.5",
+    "binaries": [
+      "libssh-4"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/libssh/0.10.6-2ubuntu0.5",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18709778",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/libssh/0.10.6-2ubuntu0.5/libssh_0.10.6-2ubuntu0.5.dsc",
+    "files": [
+      {
+        "sha256": "1861d498f5b6f1741b6abc73e608478491edcf9c9d4b6630eef6e74596de9dc1",
+        "size": 561036,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/libssh/0.10.6-2ubuntu0.5/libssh_0.10.6.orig.tar.xz"
+      },
+      {
+        "sha256": "140420406d7796548b0beaf736e73864c32291787cf2bd3983fdbc41741494ae",
+        "size": 833,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/libssh/0.10.6-2ubuntu0.5/libssh_0.10.6.orig.tar.xz.asc"
+      },
+      {
+        "sha256": "5ea1b360802689a7daa557470a661665d95996ab8c0b8dc700083ed8caf8f8d8",
+        "size": 63744,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/libssh/0.10.6-2ubuntu0.5/libssh_0.10.6-2ubuntu0.5.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "libzstd",
+    "version": "1.5.5+dfsg2-2build1.1",
+    "binaries": [
+      "libzstd1"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/libzstd/1.5.5+dfsg2-2build1.1",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/16410686",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/libzstd/1.5.5+dfsg2-2build1.1/libzstd_1.5.5+dfsg2-2build1.1.dsc",
+    "files": [
+      {
+        "sha256": "d7cf3c10d416fd999cb8fcf7685d9268ba7bec8eb78121fc2d0d916fa393d22b",
+        "size": 1784164,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/libzstd/1.5.5+dfsg2-2build1.1/libzstd_1.5.5+dfsg2.orig.tar.xz"
+      },
+      {
+        "sha256": "c1df6d2628b26d085259b8e7ac020eb060e4c1feca98d6103058eda5ded725bc",
+        "size": 21288,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/libzstd/1.5.5+dfsg2-2build1.1/libzstd_1.5.5+dfsg2-2build1.1.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "nghttp2",
+    "version": "1.59.0-1ubuntu0.4",
+    "binaries": [
+      "libnghttp2-14"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/nghttp2/1.59.0-1ubuntu0.4",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18550644",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/nghttp2/1.59.0-1ubuntu0.4/nghttp2_1.59.0-1ubuntu0.4.dsc",
+    "files": [
+      {
+        "sha256": "0dd5c980f1262ff5f03676fd99f46f250b66c842f7d864fa1ca9f8453e5f8868",
+        "size": 1055492,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/nghttp2/1.59.0-1ubuntu0.4/nghttp2_1.59.0.orig.tar.gz"
+      },
+      {
+        "sha256": "f9f73792cc9c1b903dac7ab6742674e275cc8fb0489c536dba644baccc777119",
+        "size": 18840,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/nghttp2/1.59.0-1ubuntu0.4/nghttp2_1.59.0-1ubuntu0.4.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "openssl",
+    "version": "3.0.13-0ubuntu3.16",
+    "binaries": [
+      "libssl3t64",
+      "openssl"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/openssl/3.0.13-0ubuntu3.16",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18805779",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/openssl/3.0.13-0ubuntu3.16/openssl_3.0.13-0ubuntu3.16.dsc",
+    "files": [
+      {
+        "sha256": "88525753f79d3bec27d2fa7c66aa0b92b3aa9498dafd93d7cfa4b3780cdae313",
+        "size": 15294843,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/openssl/3.0.13-0ubuntu3.16/openssl_3.0.13.orig.tar.gz"
+      },
+      {
+        "sha256": "77893129922c917792dd187c2853fb36ce1c98597c442b42d8190252959b7f6c",
+        "size": 223332,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/openssl/3.0.13-0ubuntu3.16/openssl_3.0.13-0ubuntu3.16.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "perl",
+    "version": "5.38.2-3.2ubuntu0.6",
+    "binaries": [
+      "perl-base"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/perl/5.38.2-3.2ubuntu0.6",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18736803",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/perl/5.38.2-3.2ubuntu0.6/perl_5.38.2-3.2ubuntu0.6.dsc",
+    "files": [
+      {
+        "sha256": "4d1b34cc058f9963cb89785ecc040d57f6d7725cd83329cfa4ef8b27566454d2",
+        "size": 418808,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/perl/5.38.2-3.2ubuntu0.6/perl_5.38.2.orig-regen-configure.tar.xz"
+      },
+      {
+        "sha256": "d91115e90b896520e83d4de6b52f8254ef2b70a8d545ffab33200ea9f1cf29e8",
+        "size": 13679524,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/perl/5.38.2-3.2ubuntu0.6/perl_5.38.2.orig.tar.xz"
+      },
+      {
+        "sha256": "5c94f7708145fbe1ca97233c5c83c2bb70c6875013fc17ac50137ec735242bb7",
+        "size": 184740,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/perl/5.38.2-3.2ubuntu0.6/perl_5.38.2-3.2ubuntu0.6.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "sqlite3",
+    "version": "3.45.1-1ubuntu2.9",
+    "binaries": [
+      "libsqlite3-0"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/sqlite3/3.45.1-1ubuntu2.9",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18920777",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/sqlite3/3.45.1-1ubuntu2.9/sqlite3_3.45.1-1ubuntu2.9.dsc",
+    "files": [
+      {
+        "sha256": "79b60798195a024d447e661e5bbc1eb40af50387ebf840e6f581190cc02064b6",
+        "size": 5693812,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/sqlite3/3.45.1-1ubuntu2.9/sqlite3_3.45.1.orig-www.tar.xz"
+      },
+      {
+        "sha256": "e32e817f7b4166a301f60b14a711871bfab7d35c1d7e29b585dfc479ae150aa4",
+        "size": 8257884,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/sqlite3/3.45.1-1ubuntu2.9/sqlite3_3.45.1.orig.tar.xz"
+      },
+      {
+        "sha256": "0d5c2b03160a06abba18bc6e41117ee76141aeca3542b6ffbd8dfd2b19dadf4b",
+        "size": 41668,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/sqlite3/3.45.1-1ubuntu2.9/sqlite3_3.45.1-1ubuntu2.9.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "tzdata",
+    "version": "2026e-0ubuntu0.24.04.1",
+    "binaries": [
+      "tzdata"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/tzdata/2026e-0ubuntu0.24.04.1",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18887928",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/tzdata/2026e-0ubuntu0.24.04.1/tzdata_2026e-0ubuntu0.24.04.1.dsc",
+    "files": [
+      {
+        "sha256": "b26882805f26aac59d5b222978e6580484b834ccdc98be89df2f05a6dc53a652",
+        "size": 481989,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/tzdata/2026e-0ubuntu0.24.04.1/tzdata_2026e.orig.tar.gz"
+      },
+      {
+        "sha256": "91b37052145786c4a238115bc69f5edb947d9cdd19164910c40c249be27a7eda",
+        "size": 833,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/tzdata/2026e-0ubuntu0.24.04.1/tzdata_2026e.orig.tar.gz.asc"
+      },
+      {
+        "sha256": "3a4832de76177e0f77785b9a538a335ef8638c29f6986b844443dc3fe6dc6cb6",
+        "size": 189608,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/tzdata/2026e-0ubuntu0.24.04.1/tzdata_2026e-0ubuntu0.24.04.1.debian.tar.xz"
+      }
+    ]
+  },
+  {
+    "source": "util-linux",
+    "version": "2.39.3-9ubuntu6.6",
+    "binaries": [
+      "bsdutils",
+      "libblkid1",
+      "libmount1",
+      "libsmartcols1",
+      "libuuid1",
+      "mount",
+      "util-linux"
+    ],
+    "launchpad": "https://launchpad.net/ubuntu/+source/util-linux/2.39.3-9ubuntu6.6",
+    "launchpad_publication": "https://api.launchpad.net/1.0/ubuntu/+archive/primary/+sourcepub/18709819",
+    "dsc": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/util-linux/2.39.3-9ubuntu6.6/util-linux_2.39.3-9ubuntu6.6.dsc",
+    "files": [
+      {
+        "sha256": "7b6605e48d1a49f43cc4b4cfc59f313d0dd5402fa40b96810bd572e167dfed0f",
+        "size": 8526168,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/util-linux/2.39.3-9ubuntu6.6/util-linux_2.39.3.orig.tar.xz"
+      },
+      {
+        "sha256": "d63476e26c149179ae8a19f4c701e27cf9235c3df2482714d369211683824e37",
+        "size": 155164,
+        "url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/util-linux/2.39.3-9ubuntu6.6/util-linux_2.39.3-9ubuntu6.6.debian.tar.xz"
+      }
+    ]
+  }
+]

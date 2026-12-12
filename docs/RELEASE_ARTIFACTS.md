@@ -96,3 +96,22 @@ For local development, empty `VITE_API_URL` uses Vite's existing `/api` proxy.
 That proxy is not included in production `dist`. Local builds need no hosting
 account, credentials or environment file. See [local startup](../README.md#quick-start),
 [API security](API_SECURITY.md) and [diagnostics](OBSERVABILITY.md).
+
+## License and corresponding source materials
+
+The build verifies runtime JAR digests, the frontend lockfile and the Dockerfile
+against the reviewed license inventory. For releases containing the license
+material generator it creates an additional license-materials-v1 Actions artifact.
+The two delivery ZIPs keep their existing entry lists and schemas. The additional
+artifact contains the exact tagged JCV source archive, reviewed license and
+notice texts, and upstream source archives identified by SHA-256. The frontend
+TAR contains the GPL text, third-party notices and a source link. The image's
+notices and Ubuntu and Temurin source package inventory are included in the
+separate license materials.
+
+When distributing a release, make the source archives, license texts, notices
+and linking permission available with the binaries for the same release.
+Publish frontend notices and the corresponding source link where the browser
+receives the application. Review the dependency licensing rules in CONTRIBUTING
+when changing dependencies. Historical tags that predate the license generator
+retain their existing build contract and require separately prepared materials.

@@ -1,0 +1,10 @@
+{
+  "vendor_url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/OpenJDK21U-jre_x64_linux_hotspot_21.0.13_9.tar.gz",
+  "vendor_sha256": "a535a1df9c6284d9618872984e026ae0352d1f7e9e0605425c0e6114f47351dd",
+  "matching_image_files": {
+    "bin/java": "7afc28801f744050aeba646b20e7314265279f76f9d0273b21a2b66411e1bf6d",
+    "lib/modules": "90ec5343b26043a661c14ecec41b7188efe8bebb8403d52d126262c85f898c60",
+    "lib/server/libjvm.so": "032ff9adc105a8a6f34c43ad4aab90746f8e1d55f6d7ebc9cc80007273b9992d",
+    "release": "d77b94a78beb6e50af5a16acf0497626b485d8e7b44b97612fabf917c93478cb"
+  }
+}

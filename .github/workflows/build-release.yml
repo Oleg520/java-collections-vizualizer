@@ -112,6 +112,16 @@ jobs:
           test -f frontend/dist/index.html
           test ! -e frontend/dist/404.html
           test ! -e frontend/dist/_redirects
+      - name: Prepare release license materials
+        id: licenses
+        run: |
+          if [[ ! -f scripts/license_materials.py ]]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "available=true" >> "$GITHUB_OUTPUT"
+          RELEASE_VERSION="$RELEASE_VERSION" python3 scripts/license_materials.py \
+            "$(sh scripts/backend-jar.sh)" frontend/dist license-bundle
       - name: Package verified release
         run: GITHUB_SHA="$RELEASE_SHA" GITHUB_REF="refs/tags/$RELEASE_VERSION" python3 scripts/package-release.py
       - name: Package and verify the exact tested JAR as a Java image
@@ -137,6 +147,14 @@ jobs:
         with:
           name: backend-image-v2-${{ steps.release_ref.outputs.version }}-${{ steps.release_ref.outputs.sha }}-${{ github.run_attempt }}
           path: release-source/image-bundle/*
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.licenses.outputs.available == 'true'
+        with:
+          name: license-materials-v1-${{ steps.release_ref.outputs.version }}-${{ steps.release_ref.outputs.sha }}-${{ github.run_attempt }}
+          path: release-source/license-bundle/*
           if-no-files-found: error
           retention-days: 7
           compression-level: 0

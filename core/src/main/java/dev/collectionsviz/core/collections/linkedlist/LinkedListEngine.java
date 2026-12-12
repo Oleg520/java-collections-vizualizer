@@ -26,6 +26,8 @@
 // Modified for Java Collections Visualizer, 2026-12-10 through 2026-12-11:
 // Selected algorithms adapted with validation, node IDs, snapshots
 // and semantic trace events.
+// Original JCV contributions are covered by licenses/JCV_LINKING_EXCEPTION.txt.
+// The OpenJDK Classpath Exception above also applies to those contributions.
 package dev.collectionsviz.core.collections.linkedlist;
 
 import dev.collectionsviz.core.engine.CollectionEngine;

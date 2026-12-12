@@ -23,8 +23,13 @@ calls, immutable snapshot observation, stable node identifiers, and exposure of
 resize's temporary local nodes for visualization. Collection values are never
 read from private JVM objects through reflection.
 
-The application's original source is distributed under GPL-2.0; the OpenJDK
-portions retain their original notices and Classpath exception. Dependency
+Original JCV Java code is distributed under GPL-2.0-only with the
+[JCV linking exception](licenses/JCV_LINKING_EXCEPTION.txt). The exception applies
+to original Java source files carrying its notice and the original contributions
+in the three OpenJDK-derived files. The latter retain the upstream copyright,
+GPL-2.0-only and Classpath Exception notices. The owner extends the OpenJDK
+Classpath Exception to their changes in those files. Other JCV source remains
+under GPL-2.0-only. Dependency
 licenses remain with their respective projects; exact dependencies are recorded
 in Maven POM files and `frontend/package-lock.json`.
 

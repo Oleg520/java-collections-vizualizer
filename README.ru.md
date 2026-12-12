@@ -170,3 +170,5 @@ LinkedList адаптирован из того же тега [jdk-21.0.5+11](ht
 Исходные copyright/license headers сохранены. Проект GPL-2.0; участки OpenJDK
 сохраняют Classpath exception. Подробности, перечень изменений и checksum исходника:
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [LICENSE](LICENSE).
+
+Original JCV Java code includes the [linking exception](licenses/JCV_LINKING_EXCEPTION.txt).

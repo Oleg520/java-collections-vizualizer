@@ -50,6 +50,26 @@ jobs:
         timeout-minutes: 5
         run: npm run build && npm test
         working-directory: frontend
+      - name: Check built dependencies against the license inventory
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, zipfile
+          from pathlib import Path
+          from scripts import license_materials as licenses
+
+          jar = Path(subprocess.check_output(['sh', 'scripts/backend-jar.sh'], text=True).strip())
+          with zipfile.ZipFile(jar) as archive:
+              info = archive.read('META-INF/build-info.properties').decode().splitlines()
+          versions = [line.removeprefix('build.version=') for line in info if line.startswith('build.version=')]
+          if len(versions) != 1:
+              raise ValueError('Missing or ambiguous backend version')
+          os.environ['RELEASE_VERSION'] = versions[0]
+          approved = json.loads(Path('licenses/approved-linking-components.json').read_text())
+          licenses.verify_backend(jar, approved)
+          licenses.verify_frontend(json.loads(Path('frontend/package-lock.json').read_text()))
+          if licenses.digest(Path('docker/Dockerfile').read_bytes()) != approved['dockerfile_sha256']:
+              raise ValueError('Docker image policy differs from the reviewed source inventory')
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:

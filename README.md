@@ -76,3 +76,5 @@ on page reload. Collection sizes are deliberately bounded for teaching.
 The project is GPL-2.0. Adapted OpenJDK portions retain their original notices
 and Classpath exception. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 for source provenance and attribution.
+
+Original JCV Java code includes the [linking exception](licenses/JCV_LINKING_EXCEPTION.txt).

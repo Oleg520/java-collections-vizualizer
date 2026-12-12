@@ -1,0 +1,79 @@
+[
+  {
+    "repository": "qos-ch/logback",
+    "commit": "e62272ac152469aec1ede056c3c7d0d7314e7bfe",
+    "url": "https://github.com/qos-ch/logback/archive/e62272ac152469aec1ede056c3c7d0d7314e7bfe.tar.gz",
+    "downloaded": true,
+    "sha256": "396f1ec5a92b995051933ddb56432473f4de8919375c2dd3d77a049057530442"
+  },
+  {
+    "repository": "micrometer-metrics/micrometer",
+    "commit": "dc2e5e2ea33a41a271b4b40e796ef39f1ed056af",
+    "url": "https://github.com/micrometer-metrics/micrometer/archive/dc2e5e2ea33a41a271b4b40e796ef39f1ed056af.tar.gz",
+    "downloaded": true,
+    "sha256": "2dafba30d09fd8f3ac5f050054e52e4ef31e1d789755410f0020f5b74532bd7e"
+  },
+  {
+    "repository": "qos-ch/slf4j",
+    "commit": "58b66c2c7e840f525c07db4509534ea53ef95b82",
+    "url": "https://github.com/qos-ch/slf4j/archive/58b66c2c7e840f525c07db4509534ea53ef95b82.tar.gz",
+    "downloaded": true,
+    "sha256": "ffa44f6abde874c71e7480ad266483028a86782db50c51412966645a97abadcf"
+  },
+  {
+    "repository": "spring-projects/spring-framework",
+    "commit": "6214eae8bd02c2ed7ab382bb8d16a9cc6de49522",
+    "url": "https://github.com/spring-projects/spring-framework/archive/6214eae8bd02c2ed7ab382bb8d16a9cc6de49522.tar.gz",
+    "downloaded": true,
+    "sha256": "db343d291148e80b28a1abd76c1a6dfbb12a0cf78d08170032754d95d7a278ce"
+  },
+  {
+    "repository": "spring-projects/spring-boot",
+    "commit": "0566f6933049aca6bc5ffc6d559fffade9cd2e0c",
+    "url": "https://github.com/spring-projects/spring-boot/archive/0566f6933049aca6bc5ffc6d559fffade9cd2e0c.tar.gz",
+    "downloaded": true,
+    "sha256": "bc09de2f54ed5ba4bc083f6afded7cd41a85d6abd420633138c025db4e8179bc"
+  },
+  {
+    "repository": "hibernate/hibernate-validator",
+    "commit": "40292e2563a7cf2b3d927a694c5adc29cc0e3907",
+    "url": "https://github.com/hibernate/hibernate-validator/archive/40292e2563a7cf2b3d927a694c5adc29cc0e3907.tar.gz",
+    "downloaded": true,
+    "sha256": "c684340a9a67597fefcd0a31d1d05543817ea0d4bf183298219393edefa836ee"
+  },
+  {
+    "repository": "jakartaee/validation",
+    "commit": "883781357b5b263301aeb70dc27d7475dbda6c16",
+    "url": "https://github.com/jakartaee/validation/archive/883781357b5b263301aeb70dc27d7475dbda6c16.tar.gz",
+    "downloaded": true,
+    "sha256": "e4859a1add8ab3358b73f017fcee0acc90edabf5fce6cc320de1721c0994b858"
+  },
+  {
+    "repository": "jboss-logging/jboss-logging",
+    "commit": "ccb7d0a8e6800c68ba2194784439b5e88afe11f5",
+    "url": "https://github.com/jboss-logging/jboss-logging/archive/ccb7d0a8e6800c68ba2194784439b5e88afe11f5.tar.gz",
+    "downloaded": true,
+    "sha256": "bad01d59289631bd1392d5612037613a4a69aa7b34e59ecdd94f105dbc0eb239"
+  },
+  {
+    "repository": "LatencyUtils/LatencyUtils",
+    "commit": "fa856f73028cd6f05d6f99477c13b248cfadc7f7",
+    "url": "https://github.com/LatencyUtils/LatencyUtils/archive/fa856f73028cd6f05d6f99477c13b248cfadc7f7.tar.gz",
+    "downloaded": true,
+    "sha256": "6601038e72f03e8776a913c2fc8ae83b03d180ae5f8d212c3e295e5660b8ecd9"
+  },
+  {
+    "repository": "eclipse-ee4j/common-annotations-api",
+    "commit": "3443c70a3c0942887d04649841947aad755a257e",
+    "url": "https://github.com/eclipse-ee4j/common-annotations-api/archive/3443c70a3c0942887d04649841947aad755a257e.tar.gz",
+    "downloaded": true,
+    "sha256": "fac6bb403ee7e2fc98c2da778d958f67fbd6e09f4cd23aca002a6d430d4bc92d"
+  },
+  {
+    "repository": "bitbucket/snakeyaml",
+    "commit": "e39a974bff7f1f75e5af32d172d063b39453d08c",
+    "url": "https://bitbucket.org/snakeyaml/snakeyaml/get/e39a974bff7f1f75e5af32d172d063b39453d08c.tar.gz",
+    "downloaded": true,
+    "sha256": "fb4bea6d6584b6b8243a814552ca61020785c7f55e099c4b69e058498f909a7b"
+  }
+]

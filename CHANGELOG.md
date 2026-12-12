@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.5.2
+
+- Clarify GPL-2.0-only licensing and the linking permission for original Java code.
+- Package third-party notices and corresponding source information for release builds.
+
 ## 0.5.1
 
 - Update Jackson to 2.21.8 and embedded Tomcat to 10.1.62 to address

@@ -26,6 +26,8 @@
 // Modified for Java Collections Visualizer, 2026-11-08 through 2026-12-10:
 // Selected algorithms adapted with validation, occurrence IDs, snapshots
 // and semantic trace events.
+// Original JCV contributions are covered by licenses/JCV_LINKING_EXCEPTION.txt.
+// The OpenJDK Classpath Exception above also applies to those contributions.
 package dev.collectionsviz.core.collections.arraylist;
 
 import dev.collectionsviz.core.protocol.Step;

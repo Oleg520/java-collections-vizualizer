@@ -1,0 +1,20 @@
+JCV Linking Exception
+
+As an additional permission, the copyright holders of the original Java
+Collections Visualizer code to which this notice applies permit you to link
+that code with the independent third-party runtime components identified in
+the release's Approved Linking Components list, and to copy and distribute the
+resulting executable under GPL version 2 for the covered code and the
+applicable licenses for those components.
+
+You must comply with GPL version 2 for the covered code, including its
+corresponding-source requirements, and with the applicable license terms of
+each component. This permission also covers embedding the listed components
+as separate modules in the executable archive. It does not grant permission
+to copy code from those components into a covered source file or to change
+the terms applicable to anyone else's code.
+
+If you modify a covered file, you may extend this permission to your
+modifications. If you choose not to extend it, remove the reference to this
+permission from your version of that file. Any permission for pre-existing
+code remains available from its original copyright holders.

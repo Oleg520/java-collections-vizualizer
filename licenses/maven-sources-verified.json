@@ -1,0 +1,211 @@
+[
+  {
+    "component": "org.hdrhistogram:HdrHistogram:2.2.2",
+    "url": "https://repo.maven.apache.org/maven2/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2-sources.jar",
+    "sha256": "d3933c83a764994930f4477d4199539eaf413b42e32127ec2b68c61d711ac1a9"
+  },
+  {
+    "component": "org.latencyutils:LatencyUtils:2.0.3",
+    "url": "https://repo.maven.apache.org/maven2/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3-sources.jar",
+    "sha256": "717e271b5d67c190afba092795d79bba496434256aca7151cf6a02f83564e724"
+  },
+  {
+    "component": "com.fasterxml:classmate:1.7.3",
+    "url": "https://repo.maven.apache.org/maven2/com/fasterxml/classmate/1.7.3/classmate-1.7.3-sources.jar",
+    "sha256": "b0690a771dc54865c3d0ad9ab6abb319633b6b88849900a28f719e792c15fc68"
+  },
+  {
+    "component": "BOOT-INF/lib/core-0.5.1.jar",
+    "project_source": "jcv-0.5.1-source-review.tar.gz"
+  },
+  {
+    "component": "org.hibernate.validator:hibernate-validator:8.0.3.Final",
+    "url": "https://repo.maven.apache.org/maven2/org/hibernate/validator/hibernate-validator/8.0.3.Final/hibernate-validator-8.0.3.Final-sources.jar",
+    "sha256": "5505b435dfc8887ebe2d272831bd77a7e984061e477182932fef897cdc3e197d"
+  },
+  {
+    "component": "com.fasterxml.jackson.core:jackson-annotations:2.21",
+    "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.21/jackson-annotations-2.21-sources.jar",
+    "sha256": "71fe6323d91b16d5d1007fd1e1533fa06bb369abde74f68a42a68c0f8f061a8b"
+  },
+  {
+    "component": "com.fasterxml.jackson.core:jackson-core:2.21.8",
+    "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.21.8/jackson-core-2.21.8-sources.jar",
+    "sha256": "64184ca2a88a36e2d4e72c4a2d1e68c493e16c1e23352c1047637670e766ad9a"
+  },
+  {
+    "component": "com.fasterxml.jackson.core:jackson-databind:2.21.8",
+    "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.21.8/jackson-databind-2.21.8-sources.jar",
+    "sha256": "0e32c2b17b5e2798e099fea70d28268b3cd83b2a420789b3334078b2bf42c792"
+  },
+  {
+    "component": "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.21.8",
+    "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.21.8/jackson-dataformat-yaml-2.21.8-sources.jar",
+    "sha256": "bf584ad39f46a06b3c02919decaf435584cde18cc190a6d4dd42d614c72f74a2"
+  },
+  {
+    "component": "com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.8",
+    "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.21.8/jackson-datatype-jdk8-2.21.8-sources.jar",
+    "sha256": "3853a8e3c1f513380c1793c20b1f12b8ab67eb92299e48af267767d810ae2581"
+  },
+  {
+    "component": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.8",
+    "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.21.8/jackson-datatype-jsr310-2.21.8-sources.jar",
+    "sha256": "7822f3a53e4a1ea6e1f379361113a9972cef10917b3182850792c245d9b272b5"
+  },
+  {
+    "component": "com.fasterxml.jackson.module:jackson-module-parameter-names:2.21.8",
+    "url": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/module/jackson-module-parameter-names/2.21.8/jackson-module-parameter-names-2.21.8-sources.jar",
+    "sha256": "a362730adacd2dd22774958f4c76b20a322dc1ff95201577419b11173b3e39a6"
+  },
+  {
+    "component": "jakarta.annotation:jakarta.annotation-api:2.1.1",
+    "url": "https://repo.maven.apache.org/maven2/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1-sources.jar",
+    "sha256": "4b8abc5d33e33ad0cc53588532dafece90135cc83629429534af1c0900747094"
+  },
+  {
+    "component": "jakarta.validation:jakarta.validation-api:3.0.2",
+    "url": "https://repo.maven.apache.org/maven2/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2-sources.jar",
+    "sha256": "77df917738f0f91718dfc5456d1f2b5aaa6326f3bf3bdf5606cf64f6c0512689"
+  },
+  {
+    "component": "org.jboss.logging:jboss-logging:3.6.3.Final",
+    "url": "https://repo.maven.apache.org/maven2/org/jboss/logging/jboss-logging/3.6.3.Final/jboss-logging-3.6.3.Final-sources.jar",
+    "sha256": "e8a2b9aaac82b0082aa040e6bdf6cd7f225cdbc75d2bd1a79fa7b17007ec1b15"
+  },
+  {
+    "component": "org.slf4j:jul-to-slf4j:2.0.18",
+    "url": "https://repo.maven.apache.org/maven2/org/slf4j/jul-to-slf4j/2.0.18/jul-to-slf4j-2.0.18-sources.jar",
+    "sha256": "b6dd2138f3e83d876bf07206d09f2b48ca655bc36a8e80b0c2a32ad19ab8f1d5"
+  },
+  {
+    "component": "org.apache.logging.log4j:log4j-api:2.24.3",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3-sources.jar",
+    "sha256": "a7e2290fd22242d85d8423efb8eff5fd7e14f80fed94bc959415d61cb8aa0d11"
+  },
+  {
+    "component": "org.apache.logging.log4j:log4j-to-slf4j:2.24.3",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3-sources.jar",
+    "sha256": "fd107f5fe863d1f6535c5a465f2ae13109620b8049e8faf17368e0f795281c67"
+  },
+  {
+    "component": "ch.qos.logback:logback-classic:1.5.34",
+    "url": "https://repo.maven.apache.org/maven2/ch/qos/logback/logback-classic/1.5.34/logback-classic-1.5.34-sources.jar",
+    "sha256": "c2e39cb4d6d9b8c2343c6da2469e21e1d6aef2dde16c2227762c084d549ad0a0"
+  },
+  {
+    "component": "ch.qos.logback:logback-core:1.5.34",
+    "url": "https://repo.maven.apache.org/maven2/ch/qos/logback/logback-core/1.5.34/logback-core-1.5.34-sources.jar",
+    "sha256": "6a9f217ef206caf2880810c505e057fd2bb90a6024013906815e9513c6e488c5"
+  },
+  {
+    "component": "io.micrometer:micrometer-commons:1.15.12",
+    "url": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-commons/1.15.12/micrometer-commons-1.15.12-sources.jar",
+    "sha256": "c8ad6212413976ef327dd29e67a65f99c4ad623a0a8eec78d1ba0373c58452b7"
+  },
+  {
+    "component": "io.micrometer:micrometer-core:1.15.12",
+    "url": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-core/1.15.12/micrometer-core-1.15.12-sources.jar",
+    "sha256": "a069cf8725ffbc7720a85aee4716cf402a6956fca8c7990916ca1513e6474ea3"
+  },
+  {
+    "component": "io.micrometer:micrometer-jakarta9:1.15.12",
+    "url": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-jakarta9/1.15.12/micrometer-jakarta9-1.15.12-sources.jar",
+    "sha256": "06f0c7839b010374a3eaa3302aaa71dffa5833d73ffc8be1aa0c33ee5c8dd4fe"
+  },
+  {
+    "component": "io.micrometer:micrometer-observation:1.15.12",
+    "url": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-observation/1.15.12/micrometer-observation-1.15.12-sources.jar",
+    "sha256": "36514345052174ba739b70846bb85ba441624844434873ecc5560bb81efe2fa4"
+  },
+  {
+    "component": "org.slf4j:slf4j-api:2.0.18",
+    "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18-sources.jar",
+    "sha256": "192e007cf7f2be41d40574e44521fc0b7ce55e01f13dbe0fa8707c8ae3329075"
+  },
+  {
+    "component": "org.yaml:snakeyaml:2.4",
+    "url": "https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.4/snakeyaml-2.4-sources.jar",
+    "sha256": "0a3c537e86cbb13a9a31ab138c13cee0b2c2cedc17dba38e0dc1f24a2053d8af"
+  },
+  {
+    "component": "org.springframework:spring-aop:6.2.19",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-aop/6.2.19/spring-aop-6.2.19-sources.jar",
+    "sha256": "271da649df272b707659437264a4597956ec1014966c25ee5bec29c4b27d5caa"
+  },
+  {
+    "component": "org.springframework:spring-beans:6.2.19",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-beans/6.2.19/spring-beans-6.2.19-sources.jar",
+    "sha256": "2de8e35cd48e42c11e58816b53fa709bbe72d58f3bddf1c791fca652d48cc2be"
+  },
+  {
+    "component": "org.springframework.boot:spring-boot:3.5.16",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot/3.5.16/spring-boot-3.5.16-sources.jar",
+    "sha256": "252e2d42bb55f0dba3694bf22d777ced16a73c501b5eac7e762df6d8fc5c0196"
+  },
+  {
+    "component": "org.springframework.boot:spring-boot-actuator:3.5.16",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-actuator/3.5.16/spring-boot-actuator-3.5.16-sources.jar",
+    "sha256": "d550dbe193c29b308bdf3aa19a1d94f90880341c5ff1e4bc71f07eb68c414886"
+  },
+  {
+    "component": "org.springframework.boot:spring-boot-actuator-autoconfigure:3.5.16",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-actuator-autoconfigure/3.5.16/spring-boot-actuator-autoconfigure-3.5.16-sources.jar",
+    "sha256": "ccfa7a42757a3ff74732977b7998c1a4280e234a17c9e4e1ee749c936d48059e"
+  },
+  {
+    "component": "org.springframework.boot:spring-boot-autoconfigure:3.5.16",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-autoconfigure/3.5.16/spring-boot-autoconfigure-3.5.16-sources.jar",
+    "sha256": "577c8541d2c4dc32285a26bc618afbea646f4f0c8563e1c2bb308346c37f57c7"
+  },
+  {
+    "component": "org.springframework.boot:spring-boot-jarmode-tools:3.5.16",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-jarmode-tools/3.5.16/spring-boot-jarmode-tools-3.5.16-sources.jar",
+    "sha256": "3fbafb26016ee2c67b13a15a5931ecf7fd58840b3bcaec8b9531c4d267ca9eba"
+  },
+  {
+    "component": "org.springframework:spring-context:6.2.19",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-context/6.2.19/spring-context-6.2.19-sources.jar",
+    "sha256": "d0af048842b1ded26b584808441e910a412b6f3b52bc4d1f1d242bc0ccd3a1f0"
+  },
+  {
+    "component": "org.springframework:spring-core:6.2.19",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-core/6.2.19/spring-core-6.2.19-sources.jar",
+    "sha256": "92c917c8a7aabb6cc3295fbb07cbb8dbb754bccceadd10838b24c7f99ba14835"
+  },
+  {
+    "component": "org.springframework:spring-expression:6.2.19",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-expression/6.2.19/spring-expression-6.2.19-sources.jar",
+    "sha256": "f8cf9ed05a7edc2b3642a60b737a49e96362312b93531b8151ff57afc6466b19"
+  },
+  {
+    "component": "org.springframework:spring-jcl:6.2.19",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-jcl/6.2.19/spring-jcl-6.2.19-sources.jar",
+    "sha256": "7a2ca51a16622ac79a7f491f516e837ec7502cad43f0d9dbb1710c1ff9ef2297"
+  },
+  {
+    "component": "org.springframework:spring-web:6.2.19",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-web/6.2.19/spring-web-6.2.19-sources.jar",
+    "sha256": "40b02dbbcbfd7bdbe03f934dc8f173f37e3cc578f2c79974a59342ebf4818fad"
+  },
+  {
+    "component": "org.springframework:spring-webmvc:6.2.19",
+    "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-webmvc/6.2.19/spring-webmvc-6.2.19-sources.jar",
+    "sha256": "20cea1d2aaa322b7429ea7b85d63bcac7c8ef2520c582dc0f9296d953f08a274"
+  },
+  {
+    "component": "org.apache.tomcat.embed:tomcat-embed-core:10.1.62",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-core/10.1.62/tomcat-embed-core-10.1.62-sources.jar",
+    "sha256": "826b878318d61981f6f8a2616991c70fcdad24b69e9d4d157c13b04e80707943"
+  },
+  {
+    "component": "org.apache.tomcat.embed:tomcat-embed-el:10.1.62",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-el/10.1.62/tomcat-embed-el-10.1.62-sources.jar",
+    "sha256": "533242720327dd119ef6bdd64208abb60690a09007a1f9439a0d352e4c4b36a2"
+  },
+  {
+    "component": "org.apache.tomcat.embed:tomcat-embed-websocket:10.1.62",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.62/tomcat-embed-websocket-10.1.62-sources.jar",
+    "sha256": "add0c3d4bcc80e902d42e5334c28fa6aced374267026ef69318d709c4a215861"
+  }
+]

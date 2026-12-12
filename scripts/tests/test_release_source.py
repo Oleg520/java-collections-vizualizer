@@ -171,9 +171,9 @@ class ReleaseWorkflowTest(unittest.TestCase):
         self.assertIn('run: python3 release-control/scripts/select_release.py --check release-source\n'
                       '      - uses: actions/upload-artifact@', uploads)
         publication = uploads.split('      - name: Clean job-owned', 1)[0]
-        self.assertNotIn('if:', publication)
+        self.assertIn("if: steps.licenses.outputs.available == 'true'", publication)
         for name in ('release', 'backend-image'):
             self.assertIn(f'name: {name}-v2-${{{{ steps.release_ref.outputs.version }}}}-'
                           '${{ steps.release_ref.outputs.sha }}-${{ github.run_attempt }}', publication)
-        self.assertEqual(2, publication.count('retention-days: 7'))
+        self.assertEqual(3, publication.count('retention-days: 7'))
 

@@ -1,0 +1,2365 @@
+{
+  "snapshot": "20261212T000000Z",
+  "index_errors": [],
+  "sources": [
+    {
+      "source": "acl",
+      "version": "2.3.2-1build1.1",
+      "binaries": [
+        "libacl1"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "97203a72cae99ab89a067fe2210c1cbf052bc492b479eca7d226d9830883b0bd",
+          "size": 371680,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/acl/acl_2.3.2.orig.tar.xz"
+        },
+        {
+          "sha256": "184c6a903490885a096095db67b433a04542c6569f167cbe8115268c0f227273",
+          "size": 833,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/acl/acl_2.3.2.orig.tar.xz.asc"
+        },
+        {
+          "sha256": "0d324adb403a50aa2889a11e098d34ce5adecd1cb89f83799f66dbb1d8b71280",
+          "size": 23472,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/acl/acl_2.3.2-1build1.1.debian.tar.xz"
+        },
+        {
+          "sha256": "da831b979338d324df2adcedd5a06f9a5f303e83be2b43d58ee39288dde8fc88",
+          "size": 2616,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/acl/acl_2.3.2-1build1.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "adduser",
+      "version": "3.137ubuntu1",
+      "binaries": [
+        "adduser"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "3f9e61ffef61902c9eaf1c8738bb987ff882dbba2d22385fccefaa3fcd53a77b",
+          "size": 1862,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/adduser/adduser_3.137ubuntu1.dsc"
+        },
+        {
+          "sha256": "f4b0669a5731e1a63fc6eb56a8a4b9e54b19d76ed6c819bf48c1028790e395f3",
+          "size": 280408,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/adduser/adduser_3.137ubuntu1.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "apt",
+      "version": "2.8.4ubuntu0.1",
+      "binaries": [
+        "apt",
+        "libapt-pkg6.0t64"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "727dc3beaf35623cb49120843b2c0255bd23eeaa00d0481864b2e6e4f50c01e3",
+          "size": 2355692,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/apt/apt_2.8.4ubuntu0.1.tar.xz"
+        },
+        {
+          "sha256": "3e3bdf99a2cd5fb0ab519beb8eaddc825a855107b3a8c23c0a2899594dfbbb8a",
+          "size": 3017,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/apt/apt_2.8.4ubuntu0.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "attr",
+      "version": "1:2.5.2-1ubuntu0.1",
+      "binaries": [
+        "libattr1"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "f2e97b0ab7ce293681ab701915766190d607a1dba7fae8a718138150b700a70b",
+          "size": 334180,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/attr/attr_2.5.2.orig.tar.xz"
+        },
+        {
+          "sha256": "eeac729088d3c6379e91b7596cb3582e46b047c47f0fa3c5c77f9c9e84dc3a4c",
+          "size": 833,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/attr/attr_2.5.2.orig.tar.xz.asc"
+        },
+        {
+          "sha256": "11d4663edfac0d6738201ff942b65706cb1eb29ae0e8dad50790c9bf6509fc1f",
+          "size": 39340,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/attr/attr_2.5.2-1ubuntu0.1.debian.tar.xz"
+        },
+        {
+          "sha256": "3b0921ea6607447a2c61e5fa6136a72977712d1b1c7d24a205d107a17e7b3ad6",
+          "size": 2592,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/attr/attr_2.5.2-1ubuntu0.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "audit",
+      "version": "1:3.1.2-2.1ubuntu0.1",
+      "binaries": [
+        "libaudit-common",
+        "libaudit1"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "c0b1792d1f0a88c6f1828710509cbb987059fc68712c97669ca90eae103d287d",
+          "size": 1219860,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/audit/audit_3.1.2.orig.tar.gz"
+        },
+        {
+          "sha256": "4af490a6361d5f4e4fca5b72fd72e1b265e01d95c511ee0a85e89a67c33a98df",
+          "size": 19524,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/audit/audit_3.1.2-2.1ubuntu0.1.debian.tar.xz"
+        },
+        {
+          "sha256": "22df755ed1da11800c58a7b967398a8438e0c9381c53076172218fea74eb262a",
+          "size": 2902,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/a/audit/audit_3.1.2-2.1ubuntu0.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "base-files",
+      "version": "13ubuntu10.5",
+      "binaries": [
+        "base-files"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "536ba84ca53e25f5c0aa46c144fddcdad1e477c7a470e70baccd17d7ecfdfc41",
+          "size": 94204,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/base-files/base-files_13ubuntu10.5.tar.xz"
+        },
+        {
+          "sha256": "326996812284298ceb029ae175af1bc55480c977f652469775983b53ae005d9a",
+          "size": 1625,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/base-files/base-files_13ubuntu10.5.dsc"
+        }
+      ]
+    },
+    {
+      "source": "base-passwd",
+      "version": "3.6.3build1",
+      "binaries": [
+        "base-passwd"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "6c7289264d48fd871e1c516c8dd0814160558e339202cffa8768621785302185",
+          "size": 1779,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/base-passwd/base-passwd_3.6.3build1.dsc"
+        },
+        {
+          "sha256": "ea51df18f6f7d969ff93d25ce42780ded35ccb4292353780ba6ad9861857d787",
+          "size": 58252,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/base-passwd/base-passwd_3.6.3build1.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "bash",
+      "version": "5.2.21-2ubuntu4",
+      "binaries": [
+        "bash"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "d5a89c09f42c828d5e31dc3a1680882aa0ddaad5072963e563dec7dfc4919d33",
+          "size": 2437,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/bash/bash_5.2.21-2ubuntu4.dsc"
+        },
+        {
+          "sha256": "ec21ab4efd6bd7a6e2802fbda622b81bfc43a8095d721234d4bf075797683014",
+          "size": 5598816,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/bash/bash_5.2.21.orig.tar.xz"
+        },
+        {
+          "sha256": "bdb10c18d167dda3b265cb3db75314d524edbf7794fed36f0fb0dcc32f5e6ac9",
+          "size": 94124,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/bash/bash_5.2.21-2ubuntu4.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "brotli",
+      "version": "1.1.0-2ubuntu0.1",
+      "binaries": [
+        "libbrotli1"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "10973f4b4199eafa1d5735ef661ddb2ec2f97319ee9fd1824d4aabe08cff5265",
+          "size": 512036,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/brotli/brotli_1.1.0.orig.tar.gz"
+        },
+        {
+          "sha256": "744230cae71f1ba9fbef6b897195393dca0f94641b286a3a183898fe6a77ef59",
+          "size": 7892,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/brotli/brotli_1.1.0-2ubuntu0.1.debian.tar.xz"
+        },
+        {
+          "sha256": "20d71900a6ed7f7edf6ef3b0084892510aae1b3b72ed7b99f38919f802c2a779",
+          "size": 2376,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/brotli/brotli_1.1.0-2ubuntu0.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "bzip2",
+      "version": "1.0.8-5.1ubuntu0.1",
+      "binaries": [
+        "libbz2-1.0"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+          "size": 810029,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/bzip2/bzip2_1.0.8.orig.tar.gz"
+        },
+        {
+          "sha256": "77c61e0490ff7cf49aa8ffe62e117e85b3af08e14341c4b851f8d7ec757fe099",
+          "size": 27529,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/bzip2/bzip2_1.0.8-5.1ubuntu0.1.debian.tar.bz2"
+        },
+        {
+          "sha256": "87d782671790af480ab3c3b258885ad2c239e41772e0116ceda6446c493f9dd4",
+          "size": 1699,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/b/bzip2/bzip2_1.0.8-5.1ubuntu0.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "ca-certificates",
+      "version": "20260816ubuntu0.24.04.2",
+      "binaries": [
+        "ca-certificates"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/ca-certificates/20260816ubuntu0.24.04.2"
+    },
+    {
+      "source": "cdebconf",
+      "version": "0.271ubuntu3",
+      "binaries": [
+        "libdebconfclient0"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "87a9567bdbdc9401d5cde6e5dbc8fb48619d7a2ef38795156c24a7fef3200ef5",
+          "size": 2910,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/c/cdebconf/cdebconf_0.271ubuntu3.dsc"
+        },
+        {
+          "sha256": "a4b242e7aef7923fd16d3aeb5a220ab6f4d27bc005b9d1e7d67449faaa68bcd1",
+          "size": 285500,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/c/cdebconf/cdebconf_0.271ubuntu3.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "coreutils",
+      "version": "9.4-3ubuntu6.3",
+      "binaries": [
+        "coreutils"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "ea613a4cf44612326e917201bbbcdfbd301de21ffc3b59b6e5c07e040b275e52",
+          "size": 5979200,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/c/coreutils/coreutils_9.4.orig.tar.xz"
+        },
+        {
+          "sha256": "23eb9e94564e2451ea02a879daa0ee9ba8db3777e84e020fcd08d49aaebc57d4",
+          "size": 43156,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/c/coreutils/coreutils_9.4-3ubuntu6.3.debian.tar.xz"
+        },
+        {
+          "sha256": "419fea2f0fec8299d95cafb11425391fe45d60b30d052c7f1e3a162ea56a6653",
+          "size": 2030,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/c/coreutils/coreutils_9.4-3ubuntu6.3.dsc"
+        }
+      ]
+    },
+    {
+      "source": "curl",
+      "version": "8.5.0-2ubuntu10.16",
+      "binaries": [
+        "curl",
+        "libcurl4t64"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "05fc17ff25b793a437a0906e0484b82172a9f4de02be5ed447e0cab8c3475add",
+          "size": 4372979,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/c/curl/curl_8.5.0.orig.tar.gz"
+        },
+        {
+          "sha256": "4ccc6c6a0c4b41c4d753d60c2991541c7f2a41d81c0000f582cf6b4901c746a4",
+          "size": 97764,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/c/curl/curl_8.5.0-2ubuntu10.16.debian.tar.xz"
+        },
+        {
+          "sha256": "ff4ae5226e471829f638b94b1b8bb74bb2f7e57ca999353f6ad7274bf43a8abf",
+          "size": 3096,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/c/curl/curl_8.5.0-2ubuntu10.16.dsc"
+        }
+      ]
+    },
+    {
+      "source": "cyrus-sasl2",
+      "version": "2.1.28+dfsg1-5ubuntu3.1",
+      "binaries": [
+        "libsasl2-2",
+        "libsasl2-modules-db"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/cyrus-sasl2/2.1.28+dfsg1-5ubuntu3.1"
+    },
+    {
+      "source": "dash",
+      "version": "0.5.12-6ubuntu5",
+      "binaries": [
+        "dash"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "be4a5ba81756b24d0d22f30cd9e609f5b84f8a8d685cb9825e9eae6201c52cf9",
+          "size": 2124,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/dash/dash_0.5.12-6ubuntu5.dsc"
+        },
+        {
+          "sha256": "6a474ac46e8b0b32916c4c60df694c82058d3297d8b385b74508030ca4a8f28a",
+          "size": 246054,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/dash/dash_0.5.12.orig.tar.gz"
+        },
+        {
+          "sha256": "84671be9725b738725575d44069f9e7a41344ae6a8027d8ba2d6a172b5e406d6",
+          "size": 39616,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/dash/dash_0.5.12-6ubuntu5.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "db5.3",
+      "version": "5.3.28+dfsg2-7",
+      "binaries": [
+        "libdb5.3t64"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "f7313fb306b5bf7ad6a428bffb581e649318859df139e35dd47c3d1f733803b2",
+          "size": 2374,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/db5.3/db5.3_5.3.28+dfsg2-7.dsc"
+        },
+        {
+          "sha256": "ad41b507415dec8316e828b2230242af2251d2c86eefa3c7aa9ef47c5239ef33",
+          "size": 21287688,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/db5.3/db5.3_5.3.28+dfsg2.orig.tar.xz"
+        },
+        {
+          "sha256": "9cee8969e1f440ec8aa2fbacd3a5819907829e0e7e7f1f746dccaa2c93fbf3f2",
+          "size": 35232,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/db5.3/db5.3_5.3.28+dfsg2-7.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "debconf",
+      "version": "1.5.86ubuntu1",
+      "binaries": [
+        "debconf"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "fc3475b7134c7780b34d21dde63bea3be2a225215a3e9f9c90e27df40189f1bc",
+          "size": 2030,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/debconf/debconf_1.5.86ubuntu1.dsc"
+        },
+        {
+          "sha256": "1a50d1697b9c36b3600d1746b6a47864ed4adfd26c3d180f2d2b1286ad51c6f4",
+          "size": 574112,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/debconf/debconf_1.5.86ubuntu1.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "debianutils",
+      "version": "5.17build1",
+      "binaries": [
+        "debianutils"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "f6479aa03505646f946cc42d7d093bc0d47dd2d374b7dcc84d84330f7e86095d",
+          "size": 1771,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/debianutils/debianutils_5.17build1.dsc"
+        },
+        {
+          "sha256": "f1f157a50769fcf8117909938dd8cbb75d39da26cff5a5aa15aa34b4d6c9acc2",
+          "size": 80468,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/debianutils/debianutils_5.17build1.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "diffutils",
+      "version": "1:3.10-1ubuntu0.1",
+      "binaries": [
+        "diffutils"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "90e5e93cc724e4ebe12ede80df1634063c7a855692685919bfe60b556c9bd09e",
+          "size": 1624240,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/diffutils/diffutils_3.10.orig.tar.xz"
+        },
+        {
+          "sha256": "a94faf8f1baa04ff220f7b2ccb137c16337284e023ebc4a1d5df475c08d810f7",
+          "size": 833,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/diffutils/diffutils_3.10.orig.tar.xz.asc"
+        },
+        {
+          "sha256": "5010764e1ebbb3e2a99b90e0c14b86d44d15508f8ba7fa2ec7a51ffcba706d49",
+          "size": 15332,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/diffutils/diffutils_3.10-1ubuntu0.1.debian.tar.xz"
+        },
+        {
+          "sha256": "cd25a52b3cc70a46c98462e3893491d9a461cebbf8600461c879c0c900ae88b4",
+          "size": 2175,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/diffutils/diffutils_3.10-1ubuntu0.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "dpkg",
+      "version": "1.22.6ubuntu6.6",
+      "binaries": [
+        "dpkg"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "7048ee31e30066ae123cdcb891cfa1ad55b2f42a4e04fca2c5db41607ae25196",
+          "size": 5548716,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/dpkg/dpkg_1.22.6ubuntu6.6.tar.xz"
+        },
+        {
+          "sha256": "5828d5dd77635c8bd0197116446bc64ec76913500affbcb42aaae1644acb749d",
+          "size": 3156,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/d/dpkg/dpkg_1.22.6ubuntu6.6.dsc"
+        }
+      ]
+    },
+    {
+      "source": "e2fsprogs",
+      "version": "1.47.0-2.4~exp1ubuntu4.1",
+      "binaries": [
+        "e2fsprogs",
+        "libcom-err2",
+        "libext2fs2t64",
+        "libss2",
+        "logsave"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "6667afde56eef0c6af26684974400e4d2288ea49e9441bf5e6229195d51a3578",
+          "size": 9637717,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/e/e2fsprogs/e2fsprogs_1.47.0.orig.tar.gz"
+        },
+        {
+          "sha256": "704928204a52ddaa0ac8ef549c1bfba3c38e66c361d3853c8a4c38e6082b90f1",
+          "size": 488,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/e/e2fsprogs/e2fsprogs_1.47.0.orig.tar.gz.asc"
+        },
+        {
+          "sha256": "26b381ec175ff52d1cc2fd1b217f84b9e1d7d33a58dcbaf8942115dd27a03f84",
+          "size": 90580,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/e/e2fsprogs/e2fsprogs_1.47.0-2.4~exp1ubuntu4.1.debian.tar.xz"
+        },
+        {
+          "sha256": "215fe7b95c246894654c59a01514dfdc16ec17a0dcb09dc7a7c1ec1246ed4964",
+          "size": 3294,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/e/e2fsprogs/e2fsprogs_1.47.0-2.4~exp1ubuntu4.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "expat",
+      "version": "2.6.1-2ubuntu0.6",
+      "binaries": [
+        "libexpat1"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/expat/2.6.1-2ubuntu0.6"
+    },
+    {
+      "source": "findutils",
+      "version": "4.9.0-5build1",
+      "binaries": [
+        "findutils"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "c586baab1e53ace30420e86364df848fb8c6f754c1935ff556060b030052f603",
+          "size": 2404,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/findutils/findutils_4.9.0-5build1.dsc"
+        },
+        {
+          "sha256": "a2bfb8c09d436770edc59f50fa483e785b161a3b7b9d547573cb08065fd462fe",
+          "size": 2046252,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/findutils/findutils_4.9.0.orig.tar.xz"
+        },
+        {
+          "sha256": "924c3719d066eda1b3e47175f8b83e90e9a23f0a639ebe7445621917b283c385",
+          "size": 488,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/findutils/findutils_4.9.0.orig.tar.xz.asc"
+        },
+        {
+          "sha256": "c266ae3fdf861d29b71436237f7a564058d68810029daa95e581b219c5c69d5c",
+          "size": 32864,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/findutils/findutils_4.9.0-5build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "fontconfig",
+      "version": "2.15.0-1.1ubuntu2",
+      "binaries": [
+        "fontconfig",
+        "fontconfig-config",
+        "libfontconfig1"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "3bf8ffe75d6932ba542646c6816b769d49f90c673bbd4ebc728e0e9622bcce0f",
+          "size": 2817,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/fontconfig/fontconfig_2.15.0-1.1ubuntu2.dsc"
+        },
+        {
+          "sha256": "63a0658d0e06e0fa886106452b58ef04f21f58202ea02a94c39de0d3335d7c0e",
+          "size": 1447820,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/fontconfig/fontconfig_2.15.0.orig.tar.xz"
+        },
+        {
+          "sha256": "29ebacc2cd8f2d336150b3895feea8bb35e4340f7a34dfb37d915be76fb36b91",
+          "size": 30556,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/fontconfig/fontconfig_2.15.0-1.1ubuntu2.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "fonts-dejavu",
+      "version": "2.37-8",
+      "binaries": [
+        "fonts-dejavu-core",
+        "fonts-dejavu-mono"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "219f7f8fba98827caaa296520730171ec230d3090ed8b6d663edb66839b48847",
+          "size": 2156,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/fonts-dejavu/fonts-dejavu_2.37-8.dsc"
+        },
+        {
+          "sha256": "4b21c5203f792343d5e90ab1cb0cf07e99887218abe3d83cd9a98cea9085e799",
+          "size": 12050109,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/fonts-dejavu/fonts-dejavu_2.37.orig.tar.bz2"
+        },
+        {
+          "sha256": "2401402245dec8a59fc5f0f8eff76d203a38440797f7f223e1d044e07c2d41fb",
+          "size": 13176,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/fonts-dejavu/fonts-dejavu_2.37-8.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "freetype",
+      "version": "2.13.2+dfsg-1ubuntu0.2",
+      "binaries": [
+        "libfreetype6"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "99ee2ed8b98bcfad17bc57c2d9699d764f20fe29ad304c69b8eb28834ca3b48e",
+          "size": 341140,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/freetype/freetype_2.13.2+dfsg.orig-ft2demos.tar.xz"
+        },
+        {
+          "sha256": "e58ba462f7bdcdc5899f777d33453c1ce6f6e46b080047580f45c9fd9f2dc08c",
+          "size": 833,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/freetype/freetype_2.13.2+dfsg.orig-ft2demos.tar.xz.asc"
+        },
+        {
+          "sha256": "685c25e1035a5076e5097186b3143b9c06878f3f9087d0a81e4d8538d5d15424",
+          "size": 2173920,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/freetype/freetype_2.13.2+dfsg.orig-ft2docs.tar.xz"
+        },
+        {
+          "sha256": "d7e17c8a3bce50181530ebe06346f506cbfc92ecc5ca7cc395c7dbb24a71a5c0",
+          "size": 833,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/freetype/freetype_2.13.2+dfsg.orig-ft2docs.tar.xz.asc"
+        },
+        {
+          "sha256": "48c78a4194adfcd15a4d089f3206dab8454c311f5577f3ef7eaef95f777f86e6",
+          "size": 2220368,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/freetype/freetype_2.13.2+dfsg.orig.tar.xz"
+        },
+        {
+          "sha256": "9d0624fe997a7574250dfac286275dc5469b49bdc7a4fe5814c1ca35110dcb5e",
+          "size": 45236,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/freetype/freetype_2.13.2+dfsg-1ubuntu0.2.debian.tar.xz"
+        },
+        {
+          "sha256": "c0dfb7768d0c48dfc294bbc3f6ce4826f7062b69a0adc0dc7bb8e1a7ad78bb71",
+          "size": 3780,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/f/freetype/freetype_2.13.2+dfsg-1ubuntu0.2.dsc"
+        }
+      ]
+    },
+    {
+      "source": "gcc-14",
+      "version": "14.2.0-4ubuntu2~24.04.1",
+      "binaries": [
+        "gcc-14-base",
+        "libgcc-s1",
+        "libstdc++6"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "768c314c11eeab56ccebb91eb42ec4a41122fa94f0d83400126401942622197b",
+          "size": 97158172,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gcc-14/gcc-14_14.2.0.orig.tar.gz"
+        },
+        {
+          "sha256": "cfece214c2fb790ef5f3baffb9a53e40618e7ae12d053610b251e94d77d08ade",
+          "size": 1950432,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gcc-14/gcc-14_14.2.0-4ubuntu2~24.04.1.debian.tar.xz"
+        },
+        {
+          "sha256": "50950080874a6ec6780dd60c243e21d9cda9d736bb32bca98d16095d27cc01b5",
+          "size": 46930,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gcc-14/gcc-14_14.2.0-4ubuntu2~24.04.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "glibc",
+      "version": "2.39-0ubuntu8.9",
+      "binaries": [
+        "libc-bin",
+        "libc6",
+        "locales"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/glibc/2.39-0ubuntu8.9"
+    },
+    {
+      "source": "gmp",
+      "version": "2:6.3.0+dfsg-2ubuntu6.1",
+      "binaries": [
+        "libgmp10"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "bd2966e6d277f79328e894a5a9f3ba3fbf2ed2be81def5f48623e30c23fb1572",
+          "size": 1870556,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gmp/gmp_6.3.0+dfsg.orig.tar.xz"
+        },
+        {
+          "sha256": "0a7592ee94876fcc0dba60c9a9fba806a72752c104c04d553803e1b7a97026a3",
+          "size": 38908,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gmp/gmp_6.3.0+dfsg-2ubuntu6.1.debian.tar.xz"
+        },
+        {
+          "sha256": "7fdd2464ee453296e33598dad6f84dd489640c08f50552389469bcf90537582e",
+          "size": 2345,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gmp/gmp_6.3.0+dfsg-2ubuntu6.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "gnupg2",
+      "version": "2.4.4-2ubuntu17.6",
+      "binaries": [
+        "dirmngr",
+        "gnupg",
+        "gnupg-utils",
+        "gpg",
+        "gpg-agent",
+        "gpgconf",
+        "gpgsm",
+        "gpgv",
+        "keyboxd"
+      ],
+      "pocket": "noble-security",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "184e9477116db186e312e3c4d390bc2ffe933957fa29c9724af112717b8bb216",
+      "files": [
+        {
+          "sha256": "67ebe016ca90fa7688ce67a387ebd82c6261e95897db7b23df24ff335be85bc6",
+          "size": 7886036,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gnupg2/gnupg2_2.4.4.orig.tar.bz2"
+        },
+        {
+          "sha256": "47986167998b2cb6be4e4cdeef0c468139e06580ed65ce2cf241c527d74e54db",
+          "size": 386,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gnupg2/gnupg2_2.4.4.orig.tar.bz2.asc"
+        },
+        {
+          "sha256": "c66b2623b54792f70c6598367ad1f3c4dcf7c65e68c2a4e4e98f0ba6eaa8ba80",
+          "size": 97820,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gnupg2/gnupg2_2.4.4-2ubuntu17.6.debian.tar.xz"
+        },
+        {
+          "sha256": "67504c8f474dce8880c25a5a14993d419b3f39db2a77039f24e65903ce93f4b9",
+          "size": 3947,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gnupg2/gnupg2_2.4.4-2ubuntu17.6.dsc"
+        }
+      ]
+    },
+    {
+      "source": "gnutls28",
+      "version": "3.8.3-1.1ubuntu3.6",
+      "binaries": [
+        "libgnutls30t64"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "f74fc5954b27d4ec6dfbb11dea987888b5b124289a3703afcada0ee520f4173e",
+          "size": 6463720,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gnutls28/gnutls28_3.8.3.orig.tar.xz"
+        },
+        {
+          "sha256": "b2b90d225728890b0e2aa7c05e5f25f8ba1282821b46e72cd99f0c732b639cef",
+          "size": 854,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gnutls28/gnutls28_3.8.3.orig.tar.xz.asc"
+        },
+        {
+          "sha256": "b4cc6ebad4cb21ffe82d094f6d9c90de31e08a8b31ed36911a2adbe5aaa56d47",
+          "size": 124984,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gnutls28/gnutls28_3.8.3-1.1ubuntu3.6.debian.tar.xz"
+        },
+        {
+          "sha256": "34455be2f5fb343b5833ff40cc00623106326e6cc88aaf9862943f6b3aa5ab60",
+          "size": 3397,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gnutls28/gnutls28_3.8.3-1.1ubuntu3.6.dsc"
+        }
+      ]
+    },
+    {
+      "source": "grep",
+      "version": "3.11-4build1",
+      "binaries": [
+        "grep"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "2d0a5ced73347bbf22f35421c31360fc2fe4a0e6267dc31578e2630abe97afa4",
+          "size": 2379,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/grep/grep_3.11-4build1.dsc"
+        },
+        {
+          "sha256": "1db2aedde89d0dea42b16d9528f894c8d15dae4e190b59aecc78f5a951276eab",
+          "size": 1703776,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/grep/grep_3.11.orig.tar.xz"
+        },
+        {
+          "sha256": "89ec23ffd59b68822732dc8204fc89883c3af30a90ae390feb94346d9d09a589",
+          "size": 833,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/grep/grep_3.11.orig.tar.xz.asc"
+        },
+        {
+          "sha256": "f87cd3d0db16527f5c3a8eb6c737a72b0404eaafdbba19d707f8d89315d32e4a",
+          "size": 20584,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/grep/grep_3.11-4build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "gzip",
+      "version": "1.12-1ubuntu3.2",
+      "binaries": [
+        "gzip"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "ce5e03e519f637e1f814011ace35c4f87b33c0bbabeec35baf5fbd3479e91956",
+          "size": 825548,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gzip/gzip_1.12.orig.tar.xz"
+        },
+        {
+          "sha256": "13008977038dcf4058301a96006e994a5c3c48877d2bc39ee4c29d234ba21832",
+          "size": 22820,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gzip/gzip_1.12-1ubuntu3.2.debian.tar.xz"
+        },
+        {
+          "sha256": "5919ccc72dbb8a02b7c461345f3c04bd3b33445ff2a23035b8d5837db3f09d44",
+          "size": 2042,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/g/gzip/gzip_1.12-1ubuntu3.2.dsc"
+        }
+      ]
+    },
+    {
+      "source": "hostname",
+      "version": "3.23+nmu2ubuntu2",
+      "binaries": [
+        "hostname"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "547a860636d92c3696b47ca33807293b74a0c80a92e6f1210b75aa1f27650e79",
+          "size": 1567,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/h/hostname/hostname_3.23+nmu2ubuntu2.dsc"
+        },
+        {
+          "sha256": "38e2dcc815ccebd90a7623197a530da2538d8f14f64546147c95cffba5138e7f",
+          "size": 13276,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/h/hostname/hostname_3.23+nmu2ubuntu2.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "init-system-helpers",
+      "version": "1.66ubuntu1",
+      "binaries": [
+        "init-system-helpers"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "99bad9c4c7b98a89f4cb6b2a7151f4ed0dee46d5671712782ae98cc879d1feb2",
+          "size": 2353,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/i/init-system-helpers/init-system-helpers_1.66ubuntu1.dsc"
+        },
+        {
+          "sha256": "ca60a744414997068de76bfeff98a6834ebd92c1c691bfc28d49df93e67b6a78",
+          "size": 45100,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/i/init-system-helpers/init-system-helpers_1.66ubuntu1.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "keyutils",
+      "version": "1.6.3-3build1",
+      "binaries": [
+        "libkeyutils1"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "d81679165d93bfcadd5bf3fdca123ce0e4562e2ad9712aa2b9d8c2d1c701324d",
+          "size": 2211,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/k/keyutils/keyutils_1.6.3-3build1.dsc"
+        },
+        {
+          "sha256": "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4",
+          "size": 137022,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/k/keyutils/keyutils_1.6.3.orig.tar.gz"
+        },
+        {
+          "sha256": "71904f9f862c496333fd04c7af70c15b42198b90b41f460c501c80e86c3f1d3d",
+          "size": 13456,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/k/keyutils/keyutils_1.6.3-3build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "krb5",
+      "version": "1.20.1-6ubuntu2.10",
+      "binaries": [
+        "libgssapi-krb5-2",
+        "libk5crypto3",
+        "libkrb5-3",
+        "libkrb5support0"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/krb5/1.20.1-6ubuntu2.10"
+    },
+    {
+      "source": "libassuan",
+      "version": "2.5.6-1build1",
+      "binaries": [
+        "libassuan0"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "f1f7508772b8f7c4620b115cf5d6adce5133d3f43d2d61cf5d9ea7152fa7cf9e",
+          "size": 2734,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/liba/libassuan/libassuan_2.5.6-1build1.dsc"
+        },
+        {
+          "sha256": "e9fd27218d5394904e4e39788f9b1742711c3e6b41689a31aa3380bd5aa4f426",
+          "size": 577012,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/liba/libassuan/libassuan_2.5.6.orig.tar.bz2"
+        },
+        {
+          "sha256": "a1be6f5611de2f563a904c539e0415dd5823d9e1c4c0c1071418e7412174eaea",
+          "size": 228,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/liba/libassuan/libassuan_2.5.6.orig.tar.bz2.asc"
+        },
+        {
+          "sha256": "f6e12195adc071a935556ccea239a64cd305ce667dde4ce9a11691e41278a1c4",
+          "size": 14412,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/liba/libassuan/libassuan_2.5.6-1build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "libcap-ng",
+      "version": "0.8.4-2build2",
+      "binaries": [
+        "libcap-ng0"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "fb7456a3439418628d6c62c5545da55a7ee1a65e539b44b48c39ee9c2d3d9ce4",
+          "size": 2351,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libc/libcap-ng/libcap-ng_0.8.4-2build2.dsc"
+        },
+        {
+          "sha256": "5615c76a61039e283a6bd107c4faf345ae5ad4dcd45907defe5e474d8fdb6fd2",
+          "size": 59317,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libc/libcap-ng/libcap-ng_0.8.4.orig.tar.gz"
+        },
+        {
+          "sha256": "dcbce4356e06358e39e94ea66c9fdf9ef4e635e560467918345c732df5237691",
+          "size": 7384,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libc/libcap-ng/libcap-ng_0.8.4-2build2.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "libcap2",
+      "version": "1:2.66-5ubuntu2.4",
+      "binaries": [
+        "libcap2"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "15c40ededb3003d70a283fe587a36b7d19c8b3b554e33f86129c059a4bb466b2",
+          "size": 181592,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libc/libcap2/libcap2_2.66.orig.tar.xz"
+        },
+        {
+          "sha256": "7eb46752c6b59984494d2f641a049b9d4b394b7d1fe067729ccbc413c5943136",
+          "size": 24724,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libc/libcap2/libcap2_2.66-5ubuntu2.4.debian.tar.xz"
+        },
+        {
+          "sha256": "8178019803f285b92e52e82cf84b0a6fc18840041270b2c588db826b8277e3e0",
+          "size": 2319,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libc/libcap2/libcap2_2.66-5ubuntu2.4.dsc"
+        }
+      ]
+    },
+    {
+      "source": "libffi",
+      "version": "3.4.6-1build1",
+      "binaries": [
+        "libffi8"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "a7a2c320c04149192a6dd78df8be28b2b27fd38e48d76f2ee6ba0c19ae0758f6",
+          "size": 2055,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libf/libffi/libffi_3.4.6-1build1.dsc"
+        },
+        {
+          "sha256": "9ac790464c1eb2f5ab5809e978a1683e9393131aede72d1b0a0703771d3c6cda",
+          "size": 598175,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libf/libffi/libffi_3.4.6.orig.tar.gz"
+        },
+        {
+          "sha256": "9d8712818b833baf002a2413552194b8770800cb20b802ba1d3714156eba14fe",
+          "size": 10736,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libf/libffi/libffi_3.4.6-1build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "libgcrypt20",
+      "version": "1.10.3-2ubuntu0.2",
+      "binaries": [
+        "libgcrypt20"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "8b0870897ac5ac67ded568dcfadf45969cfa8a6beb0fd60af2a9eadc2a3272aa",
+          "size": 3783827,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libg/libgcrypt20/libgcrypt20_1.10.3.orig.tar.bz2"
+        },
+        {
+          "sha256": "f02a5f961b89c034a78decbb355ea5a8d9356df5a9636dec53ae548d7d814b14",
+          "size": 390,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libg/libgcrypt20/libgcrypt20_1.10.3.orig.tar.bz2.asc"
+        },
+        {
+          "sha256": "8298a57538f427d3c1112f2d86e374dd8223156e06b403f5c7945dd3d86f2050",
+          "size": 66364,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libg/libgcrypt20/libgcrypt20_1.10.3-2ubuntu0.2.debian.tar.xz"
+        },
+        {
+          "sha256": "688df10bc9c90b241926470d1f12a4d5092157263a6c1555996c53bcf40ca7d1",
+          "size": 2914,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libg/libgcrypt20/libgcrypt20_1.10.3-2ubuntu0.2.dsc"
+        }
+      ]
+    },
+    {
+      "source": "libgpg-error",
+      "version": "1.47-3build2.1",
+      "binaries": [
+        "libgpg-error0"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "9e3c670966b96ecc746c28c2c419541e3bcb787d1a73930f5e5f5e1bcbbb9bdb",
+          "size": 1020862,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libg/libgpg-error/libgpg-error_1.47.orig.tar.bz2"
+        },
+        {
+          "sha256": "6ab547bf020761e1df80b08335773a91c345ff2c1344f15b1f7d195293ab21a5",
+          "size": 228,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libg/libgpg-error/libgpg-error_1.47.orig.tar.bz2.asc"
+        },
+        {
+          "sha256": "f02a079a6ddf9930659c3402820b6bd190687e8f1c223f340c965a9da74abcd5",
+          "size": 18776,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libg/libgpg-error/libgpg-error_1.47-3build2.1.debian.tar.xz"
+        },
+        {
+          "sha256": "3c8abf463c9ade945fe2e9d87c4aa2bff0026964207b07e99432d9ef6d9436d8",
+          "size": 3007,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libg/libgpg-error/libgpg-error_1.47-3build2.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "libidn2",
+      "version": "2.3.7-2build1.1",
+      "binaries": [
+        "libidn2-0"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "4c21a791b610b9519b9d0e12b8097bf2f359b12f8dd92647611a929e6bfd7d64",
+          "size": 2155214,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libi/libidn2/libidn2_2.3.7.orig.tar.gz"
+        },
+        {
+          "sha256": "d4e78fc1c5a5c35980be3a04dd864574f450d55921360b0aa19326c75ada4a98",
+          "size": 228,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libi/libidn2/libidn2_2.3.7.orig.tar.gz.asc"
+        },
+        {
+          "sha256": "50d3154a3a5b3506aa340c1784f96bfe0f4c5608e2a1a9dd265aa204da4ef327",
+          "size": 16468,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libi/libidn2/libidn2_2.3.7-2build1.1.debian.tar.xz"
+        },
+        {
+          "sha256": "fa2970145d391578511ef78bc74a9ba7a57cff510d9e5fba39520f63b023986c",
+          "size": 2651,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libi/libidn2/libidn2_2.3.7-2build1.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "libksba",
+      "version": "1.6.6-1build1",
+      "binaries": [
+        "libksba8"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "a9fc5c2c4d878d6d8bbbbc57254ab5ffa131a580017efbc61ac68a87857f0410",
+          "size": 2622,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libk/libksba/libksba_1.6.6-1build1.dsc"
+        },
+        {
+          "sha256": "5dec033d211559338838c0c4957c73dfdc3ee86f73977d6279640c9cd08ce6a4",
+          "size": 708510,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libk/libksba/libksba_1.6.6.orig.tar.bz2"
+        },
+        {
+          "sha256": "09d3c401810fa97d7f8f09ce53a1d788894c220ff7ff52af48e4255477f029ea",
+          "size": 228,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libk/libksba/libksba_1.6.6.orig.tar.bz2.asc"
+        },
+        {
+          "sha256": "efd216e823d18d40135ac8040c9f2c850e9588e334e62737717648ca8463a806",
+          "size": 14816,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libk/libksba/libksba_1.6.6-1build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "libmd",
+      "version": "1.1.0-2build1.1",
+      "binaries": [
+        "libmd0"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "1bd6aa42275313af3141c7cf2e5b964e8b1fd488025caf2f971f43b00776b332",
+          "size": 271228,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libm/libmd/libmd_1.1.0.orig.tar.xz"
+        },
+        {
+          "sha256": "402fd3024e43ab975733d09e661804a58ca58697194e4b15216b1217cfe1dadb",
+          "size": 833,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libm/libmd/libmd_1.1.0.orig.tar.xz.asc"
+        },
+        {
+          "sha256": "ed337af7e336b7dbb6b246c339baa34c9e832bf614a44d06158238259df12307",
+          "size": 8448,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libm/libmd/libmd_1.1.0-2build1.1.debian.tar.xz"
+        },
+        {
+          "sha256": "11dfd22bba97a4c4ca6c09f34743ac6c72a34eb81344e3a1681c45e2d60ce239",
+          "size": 2391,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libm/libmd/libmd_1.1.0-2build1.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "libpng1.6",
+      "version": "1.6.43-5ubuntu0.7",
+      "binaries": [
+        "libpng16-16t64"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "fecc95b46cf05e8e3fc8a414750e0ba5aad00d89e9fdf175e94ff041caf1a03a",
+          "size": 1554715,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libp/libpng1.6/libpng1.6_1.6.43.orig.tar.gz"
+        },
+        {
+          "sha256": "ea25368d26281cff3282c18ffbec6c75335e6ba0458d79841936c959395c15e6",
+          "size": 51640,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libp/libpng1.6/libpng1.6_1.6.43-5ubuntu0.7.debian.tar.xz"
+        },
+        {
+          "sha256": "956b23034b8dd709deb9cbaa13dd3e41d8dbef2a3042c7ff30166a72d8031b37",
+          "size": 2421,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libp/libpng1.6/libpng1.6_1.6.43-5ubuntu0.7.dsc"
+        }
+      ]
+    },
+    {
+      "source": "libpsl",
+      "version": "0.21.2-1.1build1",
+      "binaries": [
+        "libpsl5t64"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "bc742d8be05151fc4e5a5e20f48a03a276dd3094286861f19da1346a0dd761b4",
+          "size": 2425,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libp/libpsl/libpsl_0.21.2-1.1build1.dsc"
+        },
+        {
+          "sha256": "11e34380f2c81d6e72c710464aae3b680df4ddcc1007826c630fb03c7ca6aa54",
+          "size": 1870352,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libp/libpsl/libpsl_0.21.2.orig.tar.xz"
+        },
+        {
+          "sha256": "70e66bec75c564eee5ce7b1b422a51753601bd64d9738b68551127093321eabc",
+          "size": 12244,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libp/libpsl/libpsl_0.21.2-1.1build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "libseccomp",
+      "version": "2.5.5-1ubuntu3.1",
+      "binaries": [
+        "libseccomp2"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "248a2c8a4d9b9858aa6baf52712c34afefcf9c9e94b76dce02c1c9aa25fb3375",
+          "size": 642445,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libseccomp/libseccomp_2.5.5.orig.tar.gz"
+        },
+        {
+          "sha256": "f3bf8a946020d3047581f11fe6ac71971a842115ddb362562b193861ef57d97b",
+          "size": 833,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libseccomp/libseccomp_2.5.5.orig.tar.gz.asc"
+        },
+        {
+          "sha256": "ee1e79bc46f18a992ac80f349fdd5cfa0b5f2f6b298473b587c7cf5af89a8df6",
+          "size": 24484,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libseccomp/libseccomp_2.5.5-1ubuntu3.1.debian.tar.xz"
+        },
+        {
+          "sha256": "8039579c8cd02819d8246b40483d69e2113979b5acc5900d7206e0b4bebff392",
+          "size": 2838,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libseccomp/libseccomp_2.5.5-1ubuntu3.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "libselinux",
+      "version": "3.5-2ubuntu2.1",
+      "binaries": [
+        "libselinux1"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "9a3a3705ac13a2ccca2de6d652b6356fead10f36fb33115c185c5ccdf29eec19",
+          "size": 211453,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libselinux/libselinux_3.5.orig.tar.gz"
+        },
+        {
+          "sha256": "fd37d441e0c08cabe9ac8f7815f52355bab2011549ec5792424fe18be9e1e015",
+          "size": 981,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libselinux/libselinux_3.5.orig.tar.gz.asc"
+        },
+        {
+          "sha256": "13e47e0983f59235e34f5abe07a2a0d1af3dd2d255962c6a50fac4698c3fe891",
+          "size": 38112,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libselinux/libselinux_3.5-2ubuntu2.1.debian.tar.xz"
+        },
+        {
+          "sha256": "96134581a745ed85b3d5f1c24cdd88fa7d3e29548c0f80a683094ed886b7f150",
+          "size": 3098,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libselinux/libselinux_3.5-2ubuntu2.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "libsemanage",
+      "version": "3.5-1build5",
+      "binaries": [
+        "libsemanage-common",
+        "libsemanage2"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "352d869841ec5d98fd97791aa9b9896af905d5f3517ec99850f48b095c8c3193",
+          "size": 3105,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libsemanage/libsemanage_3.5-1build5.dsc"
+        },
+        {
+          "sha256": "f53534e50247538280ed0d76c6ce81d8fb3939bd64cadb89da10dba42e40dd9c",
+          "size": 185060,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libsemanage/libsemanage_3.5.orig.tar.gz"
+        },
+        {
+          "sha256": "f9126c861c666f3308b60cea4405c5e686a056113ca3cbd0a5b0e4af7600c8f5",
+          "size": 981,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libsemanage/libsemanage_3.5.orig.tar.gz.asc"
+        },
+        {
+          "sha256": "522654c2f5e0f508ce7c82f3c58cd394e1b9386226a2a6ac917e7fed9d8895b7",
+          "size": 30188,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libsemanage/libsemanage_3.5-1build5.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "libsepol",
+      "version": "3.5-2build1",
+      "binaries": [
+        "libsepol2"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "476b00c198591e38927f274a17dc91bc716e619537f13db58180b10c3daa16e0",
+          "size": 2458,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libsepol/libsepol_3.5-2build1.dsc"
+        },
+        {
+          "sha256": "78fdaf69924db780bac78546e43d9c44074bad798c2c415d0b9bb96d065ee8a2",
+          "size": 497522,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libsepol/libsepol_3.5.orig.tar.gz"
+        },
+        {
+          "sha256": "2309ab5e7cd38e2eb9196f92a60e00d4508cb293f1181d34a5a050128c9b7b24",
+          "size": 981,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libsepol/libsepol_3.5.orig.tar.gz.asc"
+        },
+        {
+          "sha256": "2e0b6c45b864f36e58c2e1fdeed262283e5ad1aed1599ebb43a859a8760b2307",
+          "size": 27716,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libs/libsepol/libsepol_3.5-2build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "libssh",
+      "version": "0.10.6-2ubuntu0.5",
+      "binaries": [
+        "libssh-4"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/libssh/0.10.6-2ubuntu0.5"
+    },
+    {
+      "source": "libtasn1-6",
+      "version": "4.19.0-3ubuntu0.24.04.2",
+      "binaries": [
+        "libtasn1-6"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "1613f0ac1cf484d6ec0ce3b8c06d56263cc7242f1c23b30d82d23de345a63f7a",
+          "size": 1786576,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libt/libtasn1-6/libtasn1-6_4.19.0.orig.tar.gz"
+        },
+        {
+          "sha256": "8410c0c004f3509c218a98b276b3308b9c46f48068e8b1a6d9ebfd61ea9f357a",
+          "size": 228,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libt/libtasn1-6/libtasn1-6_4.19.0.orig.tar.gz.asc"
+        },
+        {
+          "sha256": "23e6e79b1be16c247e0d3b152a5838d5d182a788ba053c640b2a120b8b00adad",
+          "size": 25112,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libt/libtasn1-6/libtasn1-6_4.19.0-3ubuntu0.24.04.2.debian.tar.xz"
+        },
+        {
+          "sha256": "a322b48ad14f13ef24ccebcc1feab975817c67000382096146a281d0b4354e7e",
+          "size": 2801,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libt/libtasn1-6/libtasn1-6_4.19.0-3ubuntu0.24.04.2.dsc"
+        }
+      ]
+    },
+    {
+      "source": "libunistring",
+      "version": "1.1-2build1.1",
+      "binaries": [
+        "libunistring5"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "827c1eb9cb6e7c738b171745dac0888aa58c5924df2e59239318383de0729b98",
+          "size": 2397676,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libu/libunistring/libunistring_1.1.orig.tar.xz"
+        },
+        {
+          "sha256": "dadae6c38f85f9e8776231436c601c386924ceb44d511456c61c9be73608933d",
+          "size": 833,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libu/libunistring/libunistring_1.1.orig.tar.xz.asc"
+        },
+        {
+          "sha256": "06254c8f2ad989bd8ff267fd921d6711fbc0390ff10b99bc3be09fe870baab5e",
+          "size": 14188,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libu/libunistring/libunistring_1.1-2build1.1.debian.tar.xz"
+        },
+        {
+          "sha256": "496ec65625b57a9c5cd0577843814cbd4701ab123a6146a56053dcc9463ae09e",
+          "size": 2292,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libu/libunistring/libunistring_1.1-2build1.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "libxcrypt",
+      "version": "1:4.4.36-4build1",
+      "binaries": [
+        "libcrypt1"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "68df46e1ca34983971acc5490a3eec493c6e88cdf4868acdcafba2831e910d78",
+          "size": 2300,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libx/libxcrypt/libxcrypt_4.4.36-4build1.dsc"
+        },
+        {
+          "sha256": "7b7abbc89f13f5194211aa6861ed954e4fa3a210a4cb64f7e13dc8cf413e7f2a",
+          "size": 392732,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libx/libxcrypt/libxcrypt_4.4.36.orig.tar.xz"
+        },
+        {
+          "sha256": "b75925e5d2c40abab99f8078c40f2a666125067b080466a38eb670730188ca4a",
+          "size": 8356,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/libx/libxcrypt/libxcrypt_4.4.36-4build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "libzstd",
+      "version": "1.5.5+dfsg2-2build1.1",
+      "binaries": [
+        "libzstd1"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/libzstd/1.5.5+dfsg2-2build1.1"
+    },
+    {
+      "source": "lz4",
+      "version": "1.9.4-1build1.1",
+      "binaries": [
+        "liblz4-1"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "0b0e3aa07c8c063ddf40b082bdf7e37a1562bda40a0ff5272957f3e987e0e54b",
+          "size": 354063,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/l/lz4/lz4_1.9.4.orig.tar.gz"
+        },
+        {
+          "sha256": "9551b039576db7c87f38c3c847283877de65114cca06488accb9596a7c4f1ead",
+          "size": 8356,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/l/lz4/lz4_1.9.4-1build1.1.debian.tar.xz"
+        },
+        {
+          "sha256": "ba7b585b15d8b4c955dd68c7af5aa89901cfbb3fdb4f2607ccad51628857d669",
+          "size": 2061,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/l/lz4/lz4_1.9.4-1build1.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "mawk",
+      "version": "1.3.4.20240123-1build1",
+      "binaries": [
+        "mawk"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "3b5a9d204c10db2e6793e4b0c10e2dda1c7584771567e6a9b8fc4e96e4124979",
+          "size": 2312,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/m/mawk/mawk_1.3.4.20240123-1build1.dsc"
+        },
+        {
+          "sha256": "a8e319a83744b1f1fb6988dfa189d61887f866e9140cc9a49eb003b2b0655e88",
+          "size": 413943,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/m/mawk/mawk_1.3.4.20240123.orig.tar.gz"
+        },
+        {
+          "sha256": "3b688572de36ecbb8a013cda92e294038324ed2745485e883508e9a6fdbd2472",
+          "size": 729,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/m/mawk/mawk_1.3.4.20240123.orig.tar.gz.asc"
+        },
+        {
+          "sha256": "354344a65a3626c162b69430aabc5e4861d5c4ad0c862c3df5a44c6186f273ef",
+          "size": 15704,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/m/mawk/mawk_1.3.4.20240123-1build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "ncurses",
+      "version": "6.4+20240113-1ubuntu2.2",
+      "binaries": [
+        "libncursesw6",
+        "libtinfo6",
+        "ncurses-base",
+        "ncurses-bin"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "37a12a0f8ae2605012c9a164dd286b0cfa02b51b5055836d09eb3d597fc351b1",
+          "size": 3688489,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/n/ncurses/ncurses_6.4+20240113.orig.tar.gz"
+        },
+        {
+          "sha256": "b70cfa4f155f61dfa7c085ad1e3f90c73132ad198764d7793a44cd7fdca51f1b",
+          "size": 729,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/n/ncurses/ncurses_6.4+20240113.orig.tar.gz.asc"
+        },
+        {
+          "sha256": "c7bbb8483d7ec358fb925a370575d8ebef63d6e455edce140de2ca7b86cf98d1",
+          "size": 50532,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/n/ncurses/ncurses_6.4+20240113-1ubuntu2.2.debian.tar.xz"
+        },
+        {
+          "sha256": "a7dea4604db5c8bc113eda2c4a7353f357618a74d96e404ae98655128e2f03ec",
+          "size": 3942,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/n/ncurses/ncurses_6.4+20240113-1ubuntu2.2.dsc"
+        }
+      ]
+    },
+    {
+      "source": "nettle",
+      "version": "3.9.1-2.2build1.1",
+      "binaries": [
+        "libhogweed6t64",
+        "libnettle8t64"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "ccfeff981b0ca71bbd6fbcb054f407c60ffb644389a5be80d6716d5b550c6ce3",
+          "size": 2396741,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/n/nettle/nettle_3.9.1.orig.tar.gz"
+        },
+        {
+          "sha256": "9746017a1a7fe60aad4b929ea592bc6ac51e12ea7179f289944eb44828d958af",
+          "size": 573,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/n/nettle/nettle_3.9.1.orig.tar.gz.asc"
+        },
+        {
+          "sha256": "be4ad3b97b32c4c4bacc10aa4caef2f3fa0840c21c642407fc3d48c4535b7c5e",
+          "size": 24848,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/n/nettle/nettle_3.9.1-2.2build1.1.debian.tar.xz"
+        },
+        {
+          "sha256": "db439554d51174b657660a2a47d3d4128838e063f3c9c7da67bb3fe91931d1d2",
+          "size": 2325,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/n/nettle/nettle_3.9.1-2.2build1.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "nghttp2",
+      "version": "1.59.0-1ubuntu0.4",
+      "binaries": [
+        "libnghttp2-14"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/nghttp2/1.59.0-1ubuntu0.4"
+    },
+    {
+      "source": "npth",
+      "version": "1.6-3.1build1",
+      "binaries": [
+        "libnpth0t64"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "7e83a0dc387e8ab8cf152500526fefd46440b2b652470007b57b65b579539a32",
+          "size": 2107,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/n/npth/npth_1.6-3.1build1.dsc"
+        },
+        {
+          "sha256": "1393abd9adcf0762d34798dc34fdcf4d0d22a8410721e76f1e3afcd1daa4e2d1",
+          "size": 300486,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/n/npth/npth_1.6.orig.tar.bz2"
+        },
+        {
+          "sha256": "5ca6d77eef4b2d04db11ab1c1a4691769a419ba42391d41ae36cf8a0968ef94e",
+          "size": 11036,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/n/npth/npth_1.6-3.1build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "openldap",
+      "version": "2.6.10+dfsg-0ubuntu0.24.04.1",
+      "binaries": [
+        "libldap2"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "e871102bda1e42155fd4d6be4825a297e1c593cb0907b84fc7dde888dc847877",
+          "size": 3754560,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/o/openldap/openldap_2.6.10+dfsg.orig.tar.xz"
+        },
+        {
+          "sha256": "91bdd643954645ce8ba51152516831ce4dcb497a222b88a5df847c4780e5f79e",
+          "size": 191132,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/o/openldap/openldap_2.6.10+dfsg-0ubuntu0.24.04.1.debian.tar.xz"
+        },
+        {
+          "sha256": "63be3643ff4157d84ef8bd9763fb7252695ceaea46773277600377417ecd21de",
+          "size": 3653,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/o/openldap/openldap_2.6.10+dfsg-0ubuntu0.24.04.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "openssl",
+      "version": "3.0.13-0ubuntu3.16",
+      "binaries": [
+        "libssl3t64",
+        "openssl"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/openssl/3.0.13-0ubuntu3.16"
+    },
+    {
+      "source": "p11-kit",
+      "version": "0.25.3-4ubuntu2.2",
+      "binaries": [
+        "libp11-kit0",
+        "p11-kit",
+        "p11-kit-modules"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "d8ddce1bb7e898986f9d250ccae7c09ce14d82f1009046d202a0eb1b428b2adc",
+          "size": 991528,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/p11-kit/p11-kit_0.25.3.orig.tar.xz"
+        },
+        {
+          "sha256": "297b8c03f6cf5bc9a00487ddcfee8ab674040afb7b256029a5eeaf8c5edb18a5",
+          "size": 28712,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/p11-kit/p11-kit_0.25.3-4ubuntu2.2.debian.tar.xz"
+        },
+        {
+          "sha256": "c3975f825965d6ee899edcfb8bce29d56716b322859df37f200e3aa80d0da69e",
+          "size": 2406,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/p11-kit/p11-kit_0.25.3-4ubuntu2.2.dsc"
+        }
+      ]
+    },
+    {
+      "source": "pam",
+      "version": "1.5.3-5ubuntu5.7",
+      "binaries": [
+        "libpam-modules",
+        "libpam-modules-bin",
+        "libpam-runtime",
+        "libpam0g"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "7ac4b50feee004a9fa88f1dfd2d2fa738a82896763050cd773b3c54b0a818283",
+          "size": 1020076,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/pam/pam_1.5.3.orig.tar.xz"
+        },
+        {
+          "sha256": "20a011e675ba5c2fdb22b681c395b3282128dfff119b8bec9adc39f4e87cddf9",
+          "size": 207384,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/pam/pam_1.5.3-5ubuntu5.7.debian.tar.xz"
+        },
+        {
+          "sha256": "df25ccfc35891011b8976281516ea239a6eb2cb17bec07c17d4ee2fc7a7be96e",
+          "size": 2772,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/pam/pam_1.5.3-5ubuntu5.7.dsc"
+        }
+      ]
+    },
+    {
+      "source": "pcre2",
+      "version": "10.42-4ubuntu2.2",
+      "binaries": [
+        "libpcre2-8-0"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "c33b418e3b936ee3153de2c61cc638e7e4fe3156022a5c77d0711bcbb9d64f1f",
+          "size": 2397194,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/pcre2/pcre2_10.42.orig.tar.gz"
+        },
+        {
+          "sha256": "45fcc50b0a7ad9e479d572ca02e3b7847718f9c4f79d6f89e115cc37cbf6fea5",
+          "size": 16312,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/pcre2/pcre2_10.42-4ubuntu2.2.diff.gz"
+        },
+        {
+          "sha256": "cea847918ed4fed0230215255f3aaf97676b9751f6da0ea78515731f8589ea60",
+          "size": 2317,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/pcre2/pcre2_10.42-4ubuntu2.2.dsc"
+        }
+      ]
+    },
+    {
+      "source": "perl",
+      "version": "5.38.2-3.2ubuntu0.6",
+      "binaries": [
+        "perl-base"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/perl/5.38.2-3.2ubuntu0.6"
+    },
+    {
+      "source": "pinentry",
+      "version": "1.2.1-3ubuntu5",
+      "binaries": [
+        "pinentry-curses"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "ac13bc692f7af06d35d9d46d7a110b72341e53ddad6ea55df9b30cfc33b38f07",
+          "size": 3322,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/pinentry/pinentry_1.2.1-3ubuntu5.dsc"
+        },
+        {
+          "sha256": "457a185e5a85238fb945a955dc6352ab962dc8b48720b62fc9fa48c7540a4067",
+          "size": 547698,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/pinentry/pinentry_1.2.1.orig.tar.bz2"
+        },
+        {
+          "sha256": "9f7d9c7509e4ff4161a043893d76183bd975230fcad671b643c90f78e500ba95",
+          "size": 390,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/pinentry/pinentry_1.2.1.orig.tar.bz2.asc"
+        },
+        {
+          "sha256": "30d64a000227417679ab2f80c6c5c37145b7b915b790e504bdbad09ef88012d6",
+          "size": 19244,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/pinentry/pinentry_1.2.1-3ubuntu5.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "procps",
+      "version": "2:4.0.4-4ubuntu3.3",
+      "binaries": [
+        "libproc2-0",
+        "procps"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "22870d6feb2478adb617ce4f09a787addaf2d260c5a8aa7b17d889a962c5e42e",
+          "size": 1401540,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/procps/procps_4.0.4.orig.tar.xz"
+        },
+        {
+          "sha256": "895493786388b9ffa8a9ba894f473371cd4bbd2aa5089a8327cfdf00cf7cbc2d",
+          "size": 39588,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/procps/procps_4.0.4-4ubuntu3.3.debian.tar.xz"
+        },
+        {
+          "sha256": "0a57e936bcadc6f226991a0d02f20a190763eba59a830784ef51669c04745d58",
+          "size": 2280,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/p/procps/procps_4.0.4-4ubuntu3.3.dsc"
+        }
+      ]
+    },
+    {
+      "source": "readline",
+      "version": "8.2-4build1",
+      "binaries": [
+        "libreadline8t64",
+        "readline-common"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "442c688eb851652987a0b1a7f85d236c6fa445757f188bc275ec475d0fabf22f",
+          "size": 2926,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/r/readline/readline_8.2-4build1.dsc"
+        },
+        {
+          "sha256": "3feb7171f16a84ee82ca18a36d7b9be109a52c04f492a053331d7d1095007c35",
+          "size": 3043952,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/r/readline/readline_8.2.orig.tar.gz"
+        },
+        {
+          "sha256": "d3b4bfa92d0026f5d3f5d2b21e2bf6d8ae163f9ccdebdcef20afde77901c7b70",
+          "size": 33816,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/r/readline/readline_8.2-4build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "rtmpdump",
+      "version": "2.4+20151223.gitfa8646d.1-2build7",
+      "binaries": [
+        "librtmp1"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "076006f9c26e898a8da252ee8dbd6f04252833fac08898b9fd9344ccba848853",
+          "size": 2439,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/r/rtmpdump/rtmpdump_2.4+20151223.gitfa8646d.1-2build7.dsc"
+        },
+        {
+          "sha256": "5c032f5c8cc2937eb55a81a94effdfed3b0a0304b6376147b86f951e225e3ab5",
+          "size": 142213,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/r/rtmpdump/rtmpdump_2.4+20151223.gitfa8646d.1.orig.tar.gz"
+        },
+        {
+          "sha256": "bbc24a32c42f37238190944ecfc640387373d7dfa8e570fa23353d6a1f0e3d0b",
+          "size": 8464,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/r/rtmpdump/rtmpdump_2.4+20151223.gitfa8646d.1-2build7.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "sed",
+      "version": "4.9-2ubuntu0.24.04.1",
+      "binaries": [
+        "sed"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "6e226b732e1cd739464ad6862bd1a1aba42d7982922da7a53519631d24975181",
+          "size": 1397092,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/sed/sed_4.9.orig.tar.xz"
+        },
+        {
+          "sha256": "81ac2757638817c9628f51dbdf425e0bfc820dd8a97e2bdef10cdaeba1dec7c0",
+          "size": 63288,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/sed/sed_4.9-2ubuntu0.24.04.1.debian.tar.xz"
+        },
+        {
+          "sha256": "b62f26deec4d06d8d096d577e0a0eb004f4e79da2c75ed5338e1ed8c175f9fcf",
+          "size": 1999,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/sed/sed_4.9-2ubuntu0.24.04.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "sensible-utils",
+      "version": "0.0.22",
+      "binaries": [
+        "sensible-utils"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "2a49b3be4b85b3f455f9c15c26f9bfb6c508496025a414f32649b16fe6326773",
+          "size": 1737,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/sensible-utils/sensible-utils_0.0.22.dsc"
+        },
+        {
+          "sha256": "c744d604ad6e1f3c8b4831cd84d653cf86bf9867a856724bf3f4fceb2de215b5",
+          "size": 74412,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/sensible-utils/sensible-utils_0.0.22.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "shadow",
+      "version": "1:4.13+dfsg1-4ubuntu3.2",
+      "binaries": [
+        "login",
+        "passwd"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "a8bb3a2aceff1cbe39d0f50687dcc1d7e7be0516a9d954d8e2eedb93f5906207",
+          "size": 1811752,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/shadow/shadow_4.13+dfsg1.orig.tar.xz"
+        },
+        {
+          "sha256": "ff01a3e94111ca8c4dca097ebe54edbee912cbdeba042c214bfa4c34e7839f61",
+          "size": 96392,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/shadow/shadow_4.13+dfsg1-4ubuntu3.2.debian.tar.xz"
+        },
+        {
+          "sha256": "0be17fd044f3e23f714a5b286a04bd040f246af1ac32fcc406b63756baa9c368",
+          "size": 2400,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/shadow/shadow_4.13+dfsg1-4ubuntu3.2.dsc"
+        }
+      ]
+    },
+    {
+      "source": "sqlite3",
+      "version": "3.45.1-1ubuntu2.9",
+      "binaries": [
+        "libsqlite3-0"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/sqlite3/3.45.1-1ubuntu2.9"
+    },
+    {
+      "source": "systemd",
+      "version": "255.4-1ubuntu8.18",
+      "binaries": [
+        "libsystemd0",
+        "libudev1"
+      ],
+      "pocket": "noble-security",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "184e9477116db186e312e3c4d390bc2ffe933957fa29c9724af112717b8bb216",
+      "files": [
+        {
+          "sha256": "96e75bd08c57ad401677456fb88ef54a9f05bb1695693013bc6ecce839640fd5",
+          "size": 14952427,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/systemd/systemd_255.4.orig.tar.gz"
+        },
+        {
+          "sha256": "ec3ce620c3e072d34bbeaf9a4155cd91b5bee94eb412071bf81182f230ae2657",
+          "size": 273272,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/systemd/systemd_255.4-1ubuntu8.18.debian.tar.xz"
+        },
+        {
+          "sha256": "04154737afced0898fc7966b85e88505fb3a17f46c8c7079576d022cdeb67304",
+          "size": 7324,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/systemd/systemd_255.4-1ubuntu8.18.dsc"
+        }
+      ]
+    },
+    {
+      "source": "sysvinit",
+      "version": "3.08-6ubuntu3",
+      "binaries": [
+        "sysvinit-utils"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "e440a6f97aaf42f8067f87e2589dd7636bd0e95bc6fcb8b902f50631f83157c0",
+          "size": 2495,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/sysvinit/sysvinit_3.08-6ubuntu3.dsc"
+        },
+        {
+          "sha256": "325e42ae4ae5ae3e4d989e0604aeb5e4eae5f3ee21e401db3c79000718f8c836",
+          "size": 513674,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/sysvinit/sysvinit_3.08.orig.tar.gz"
+        },
+        {
+          "sha256": "1a8a8365cdc393e349fc115094a8ef7c52082ed22e7f1337ab1b8dd6b5e0103b",
+          "size": 140128,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/s/sysvinit/sysvinit_3.08-6ubuntu3.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "tar",
+      "version": "1.35+dfsg-3ubuntu0.4",
+      "binaries": [
+        "tar"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "9ae57e981c1e73c0eebc2b26c9b0c4497fe310ef1d516ea430efb5470b71f7a8",
+          "size": 2111608,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/t/tar/tar_1.35+dfsg.orig.tar.xz"
+        },
+        {
+          "sha256": "66111c3bd3ca8c4d619ae67c6f80eaeee46f239dbfecad78d1f08ce0a924a133",
+          "size": 52244,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/t/tar/tar_1.35+dfsg-3ubuntu0.4.debian.tar.xz"
+        },
+        {
+          "sha256": "08ed7d5680f4d342723e0ef5c568c95be1c5053b4c2d0f2723b63ddd378a908d",
+          "size": 2124,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/t/tar/tar_1.35+dfsg-3ubuntu0.4.dsc"
+        }
+      ]
+    },
+    {
+      "source": "tzdata",
+      "version": "2026e-0ubuntu0.24.04.1",
+      "binaries": [
+        "tzdata"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/tzdata/2026e-0ubuntu0.24.04.1"
+    },
+    {
+      "source": "ubuntu-keyring",
+      "version": "2023.11.28.1",
+      "binaries": [
+        "ubuntu-keyring"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "c71c8e5a1dd5e8ef682b7104645a88f0bc9eeb9380bf64288adcf78f40bcf68b",
+          "size": 1872,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/u/ubuntu-keyring/ubuntu-keyring_2023.11.28.1.dsc"
+        },
+        {
+          "sha256": "aecd455ae15561371d6e454f121f079f0641d5e1b579a5563a2bc363fc74aa2e",
+          "size": 20236,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/u/ubuntu-keyring/ubuntu-keyring_2023.11.28.1.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "unminimize",
+      "version": "0.2.1",
+      "binaries": [
+        "unminimize"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "f15f4c1df275fa116024ea1142730f524cc552da1222effeec981aebc04f7461",
+          "size": 9400,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/u/unminimize/unminimize_0.2.1.tar.xz"
+        },
+        {
+          "sha256": "04cec314558830aba7f2c0a47fc156875c083db3f711d5525bea25a9a26fb638",
+          "size": 1554,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/u/unminimize/unminimize_0.2.1.dsc"
+        }
+      ]
+    },
+    {
+      "source": "util-linux",
+      "version": "2.39.3-9ubuntu6.6",
+      "binaries": [
+        "bsdutils",
+        "libblkid1",
+        "libmount1",
+        "libsmartcols1",
+        "libuuid1",
+        "mount",
+        "util-linux"
+      ],
+      "launchpad": "https://launchpad.net/ubuntu/+source/util-linux/2.39.3-9ubuntu6.6"
+    },
+    {
+      "source": "wget",
+      "version": "1.21.4-1ubuntu4.5",
+      "binaries": [
+        "wget"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "81542f5cefb8faacc39bbbc6c82ded80e3e4a88505ae72ea51df27525bcde04c",
+          "size": 5059591,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/w/wget/wget_1.21.4.orig.tar.gz"
+        },
+        {
+          "sha256": "fb1ce21577dee962be8bf95cbf86f806815778264622a5d756324ff8dd3bfc57",
+          "size": 854,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/w/wget/wget_1.21.4.orig.tar.gz.asc"
+        },
+        {
+          "sha256": "2382d8abe8f53721777752a701e6de90715c4993b4c75e6d69a96cf9296ea411",
+          "size": 70064,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/w/wget/wget_1.21.4-1ubuntu4.5.debian.tar.xz"
+        },
+        {
+          "sha256": "0cf2b463b1cebf45eb994cb926490d4e0e4067b87d71f32f6be9902dbadde0ab",
+          "size": 2288,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/w/wget/wget_1.21.4-1ubuntu4.5.dsc"
+        }
+      ]
+    },
+    {
+      "source": "xxhash",
+      "version": "0.8.2-2build1",
+      "binaries": [
+        "libxxhash0"
+      ],
+      "pocket": "noble",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "4f8e45d8f84dd2a6b7ce87695c70336114b9e96e6fd6db066c115f758e39308e",
+      "files": [
+        {
+          "sha256": "a500864f82084ce3c431c0f4a233fb1c0c48a3a8486cc49989ea073e05814d31",
+          "size": 2076,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/x/xxhash/xxhash_0.8.2-2build1.dsc"
+        },
+        {
+          "sha256": "baee0c6afd4f03165de7a4e67988d16f0f2b257b51d0e3cb91909302a26a79c4",
+          "size": 1141188,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/x/xxhash/xxhash_0.8.2.orig.tar.gz"
+        },
+        {
+          "sha256": "2ec69c1d868b3634a91c6f9e4921b86101fd9384b186f2401fdbac532c78830c",
+          "size": 5048,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/x/xxhash/xxhash_0.8.2-2build1.debian.tar.xz"
+        }
+      ]
+    },
+    {
+      "source": "xz-utils",
+      "version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "binaries": [
+        "liblzma5"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "da9dec6c12cf2ecf269c31ab65b5de18e8e52b96f35d5bcd08c12b43e6878803",
+          "size": 1680520,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/x/xz-utils/xz-utils_5.6.1+really5.4.5.orig.tar.xz"
+        },
+        {
+          "sha256": "b11106c2e0e0898d87cf186d14073770c1ff8999e7c8c4cb02b55bfc0cc8b424",
+          "size": 33844,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/x/xz-utils/xz-utils_5.6.1+really5.4.5-1ubuntu0.4.debian.tar.xz"
+        },
+        {
+          "sha256": "a9d6c2e7561c928d75594277a3b9f2ffe3b61293d272e282aab5110de18d0109",
+          "size": 2684,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/x/xz-utils/xz-utils_5.6.1+really5.4.5-1ubuntu0.4.dsc"
+        }
+      ]
+    },
+    {
+      "source": "zlib",
+      "version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "binaries": [
+        "zlib1g"
+      ],
+      "pocket": "noble-updates",
+      "component": "main",
+      "archive_signature": "verified",
+      "index_sha256": "99ccab18ef04f6f0d7616f28331d3ba416f1e91ef510adb2655d613caeb23006",
+      "files": [
+        {
+          "sha256": "5eea0322c1c21c75cad3b607ac1c43ff5c71e014b8ac4a34300b5e2b80d02e70",
+          "size": 1128572,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/z/zlib/zlib_1.3.dfsg.orig.tar.xz"
+        },
+        {
+          "sha256": "ada8a0c4a1016eb8cd549f4689fd9f73b04d9c55163a318cabdfb0c3872cfe1c",
+          "size": 61772,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/z/zlib/zlib_1.3.dfsg-3.1ubuntu2.3.debian.tar.xz"
+        },
+        {
+          "sha256": "01d8c26d0549eacbbd65bc4b51c076c407e9e429d081e4d472a13ec499ec2a3a",
+          "size": 3162,
+          "url": "https://snapshot.ubuntu.com/ubuntu/20261212T000000Z/pool/main/z/zlib/zlib_1.3.dfsg-3.1ubuntu2.3.dsc"
+        }
+      ]
+    }
+  ]
+}

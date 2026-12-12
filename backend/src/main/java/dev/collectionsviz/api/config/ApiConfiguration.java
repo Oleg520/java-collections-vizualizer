@@ -1,3 +1,6 @@
+// JCV original code is GPL-2.0-only with the linking permission in
+// licenses/JCV_LINKING_EXCEPTION.txt.
+
 package dev.collectionsviz.api.config;
 
 import org.springframework.beans.factory.annotation.Value;
