@@ -51,7 +51,9 @@ Downloads include this audit and cannot identify all prior recipients.
    MIT terms in JS/CSS. Reconstruct each build's bundled dependencies and
    assets from its lockfile and output. Supply version-specific attribution,
    permission and warranty texts, including React, Motion, icons and CSS where
-   present. Include historical JCV GPL terms and matching frontend source,
+   present. Check affected Motion DOM builds for the earlier HSL converter
+   and resolve its provenance separately. Replacing it in a new bundle does
+   not change historical copies. Include historical JCV GPL terms and matching frontend source,
    build scripts and lockfile. Cover previously served sites and retained
    assets, including rollback versions. Prioritize correcting the live site
    under separate deployment approval.
@@ -96,7 +98,12 @@ not establish the health of live backups.
    preserved evidence. Mark expired IDs absent. Stop on mismatches or new
    candidates. Confirm the public build gate remains disabled, no pending
    delivery references these downloads and both retained slots and their
-   recovery copies verify independently. Never replace accepted bytes by a rebuild.
+   recovery copies verify independently. Match both host slots to the durable
+   transaction, original ZIPs, receipts, JAR, frontend and image digests.
+   Require a stable off-host manifest matching the host and verify every
+   referenced object by read-back. Stop on pending publication or a changed
+   selection. This integrity check does not exercise decryption or restore.
+   Never replace accepted bytes by a rebuild.
 2. Obtain explicit owner approval for the remaining IDs and evidence retention.
    Only then use GitHub's individual [release asset](https://docs.github.com/en/rest/releases/assets#delete-a-release-asset)
    and [Actions artifact](https://docs.github.com/en/rest/actions/artifacts#delete-an-artifact)

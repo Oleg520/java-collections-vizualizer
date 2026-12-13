@@ -86,10 +86,15 @@ semantic events and omits iterators, modCount, bulk operations and serialization
 Serve the generated `/licenses.txt` alongside the SPA. The HTML links to it.
 Vite collects licenses from bundled JavaScript modules, including transitive
 dependencies. Lucide's file includes both ISC and Feather MIT terms. The build
-adds the JCV MIT grant and Tailwind CSS license. Motion DOM credits
-[Michael Jackson’s HSL conversion](https://gist.github.com/mjackson/5311256).
-The published package declares MIT. The referenced gist has no separate
-license statement. Review that provenance before redistribution.
+adds the JCV MIT grant and Tailwind CSS license.
+
+Motion DOM's MIT terms remain in the report. The browser build replaces only
+its HSL converter with [independent JCV code](frontend/src/motionColor.ts)
+using six hue sectors. The upstream module cites a
+[gist](https://gist.github.com/mjackson/5311256) without a separate license.
+The build checks the rendered module list. Recheck this substitution when
+upgrading Motion. Earlier builds require separate assessment.
+
 The single-entry build omits the unused Vite module preload polyfill.
 The favicon and inline SVG
 controls are original. Fonts are selected from the system.
