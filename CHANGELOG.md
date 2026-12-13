@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Allow the owner to retire public CI binary builds after the private Infra
+  build is qualified ([Infra #106](https://github.com/Oleg520/infra/issues/106)).
+
 ## 0.5.1
 
 - Update Jackson to 2.21.8 and embedded Tomcat to 10.1.62 to address

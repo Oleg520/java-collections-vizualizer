@@ -1,5 +1,7 @@
 # CI/CD Java Collections Visualizer
 
+После квалификации приватной сборки Infra и перехода CD владелец может установить `JCV_PUBLIC_BINARY_BUILD=disabled`. Публичный Build release тогда завершится до checkout, а Verify и Verify image продолжат работать на GitHub-hosted runners. [Порядок перехода](https://github.com/Oleg520/infra/issues/106)
+
 Публичный JCV выполняет продуктовые проверки и сборку на GitHub-hosted
 `ubuntu-24.04`. Операции доставки с credentials выполняются оператором
 в отдельном приватном репозитории. Формат передачи описан в
