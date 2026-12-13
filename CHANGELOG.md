@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.5.3
+
+- Consolidate current product and maintenance guides, archive historical
+  reports and keep the three current collection screenshots ([#119](https://github.com/Oleg520/java-collections-vizualizer/issues/119)).
+
 ## 0.5.2
 
 - License independent JCV work under MIT, preserve GPLv2 with the Classpath

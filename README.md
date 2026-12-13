@@ -21,8 +21,8 @@ JVM objects or read `java.util` internals through reflection.
   removal by value, clear and reset. Follow node links and individual field writes.
   Eight scenarios.
 
-All three support String, Integer and null values; HashMap also has teaching keys
-with controlled hash codes. Replay the latest operation or complete scenario,
+Lists accept String, Integer and null elements. HashMap accepts String, Integer,
+null and controlled-hash keys, with String or null values. Replay the latest operation or complete scenario,
 seek through steps, change speed and inspect the diagram. Playback is local.
 
 ![HashMap visualization](docs/screenshots/hashmap.png)

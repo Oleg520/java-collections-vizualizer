@@ -72,11 +72,13 @@ for both collections and encodings. Unit tests cover lifecycle gauges, rejection
 cardinality, streaming a large response, resets and failed writes; existing API
 limit/concurrency tests continue to check serialization coverage and recovery.
 
-Reproduce the comparison against a baseline JAR from unmodified main:
+Build the baseline in a separate checkout of main. Substitute the actual JAR
+name below and keep it in that checkout so the probe can read its Git revision.
 
 ```bash
 python3 scripts/profile-observability.py \
-  --baseline /tmp/jcv-baseline.jar \
+  --output "$HOME/jcv-local/backend-observability.json" \
+  --baseline "$HOME/jcv-baseline/backend/target/backend-BASELINE_VERSION.jar" \
   --candidate "$(sh scripts/backend-jar.sh)" \
   --java-home "$JAVA_HOME"
 ```
@@ -88,26 +90,6 @@ candidate / candidate / baseline, warms up 1000 requests per process, measures
 2000 mixed HashMap/ArrayList compact scenarios, records CPU/RSS/retained heap,
 and checks a large split response and gzip. Explicit local `jcmd GC.run` calls
 bound retained-heap measurements; they are outside the timed request interval.
-
-Results against main `49b5f3f` (OpenJDK 21.0.13, Serial GC, Linux x86_64;
-full hardware/JAR hashes in the [local comparison](verification/backend-observability.json)):
-
-| Measurement, two runs each | Baseline | Observability |
-|---|---:|---:|
-| HTTP p50 | 1.516–1.649 ms | 1.555–1.577 ms |
-| HTTP p95 | 2.152–2.461 ms | 2.219–2.259 ms |
-| Process CPU / 2000 measured requests | 2.41–2.60 s | 2.79–2.89 s |
-| Retained heap after measured batch | 14.73 MiB | 18.70–18.71 MiB |
-| RSS after measured batch and explicit GC | 189.2–193.0 MiB | 214.5–218.1 MiB |
-
-Mean process CPU increased about 13% (0.17 ms/request), retained heap about
-4 MiB and RSS about 25 MiB. Latency ranges overlap; this does not establish a
-latency improvement. Both builds produced identical response byte counts,
-including a 1,433,743-byte split trace, and passed gzip checks. Candidate runs
-also verified the management socket's loopback binding via the Linux socket table.
-No additional response buffer or trace traversal is introduced by measurement.
-Short local measurements include JIT, host scheduling and JVM attach noise;
-they do not establish an SLA, long-term absence of leaks or hosting capacity.
 
 References: [Spring Boot metrics](https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html),
 [management listener configuration](https://docs.spring.io/spring-boot/3.5/how-to/actuator.html).

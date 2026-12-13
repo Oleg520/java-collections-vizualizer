@@ -20,7 +20,7 @@
 - LinkedList: индексные операции, поиск в обе стороны, операции на обоих концах, удаление по значению, clear и reset. Видны отдельные изменения ссылок, значений и размера. String, Integer, null и восемь сценариев.
 - ArrayList: `add`, `add(index)`, `get`, `set`, `remove(index)`, `indexOf`, `clear`, `reset`, `ensureCapacity`, `trimToSize`; String, Integer, null и девять сценариев.
 - Переключение коллекций создаёт пустую структуру в том же изолированном слоте сессии. Для ArrayList доступен выбор конструктора: default, explicit-zero и положительная ёмкость.
-- Операции HashMap `put`, `get`, `remove`, `clear`, `reset`; String, Integer, null и учебные ключи с заданным hashCode.
+- Операции HashMap `put`, `get`, `remove`, `clear`, `reset`; String, Integer, null и учебные ключи с заданным hashCode. Значения — String или null.
 - Коллизии, resize/split, treeification и балансировка красно-чёрного дерева; девять готовых сценариев.
 - Пошаговое воспроизведение последней операции или полного сценария, перемотка и выбор скорости.
 - SVG-диаграмма с масштабированием и мобильным интерфейсом.
@@ -156,11 +156,10 @@ LinkedList: до 128 узлов, значение до 128 UTF-16 code units.
 - [Контракт API](docs/API.md) и [OpenAPI](docs/openapi.yml)
 - [Ограничения API и доверие proxy](docs/API_SECURITY.md)
 - [CI/CD](docs/CI_CD.md) и [CHANGELOG](CHANGELOG.md)
-- [Проверки](docs/TESTING.md) и [результаты измерений](docs/verification/README.md)
-- [Надёжность](docs/RELIABILITY.md) и [направление развития архитектуры](docs/ARCHITECTURE_VISION.md)
+- [Проверки](docs/TESTING.md) и [диагностика](docs/OBSERVABILITY.md)
+- [Надёжность](docs/RELIABILITY.md) и [формат сценариев](docs/SCENARIOS.md)
 - [Версионирование](docs/VERSIONING.md) и [контракт артефактов](docs/RELEASE_ARTIFACTS.md)
 - [Участие в разработке](CONTRIBUTING.md)
-- [Мобильный интерфейс](docs/hashmap-mobile.png)
 
 ## Исходник и лицензия
 
