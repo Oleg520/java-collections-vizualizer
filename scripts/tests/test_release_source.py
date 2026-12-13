@@ -147,6 +147,11 @@ class ReleaseWorkflowTest(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertEqual(1, self.guard(**{key: value}).returncode)
 
+    def test_retired_public_build_stops_before_checkout(self):
+        for setting, status in (('enabled', 0), ('disabled', 1), ('unexpected', 2)):
+            with self.subTest(setting=setting):
+                self.assertEqual(status, self.guard(JCV_PUBLIC_BINARY_BUILD=setting).returncode)
+
     def test_release_origin_is_fixed_with_empty_test_override(self):
         self.assertIn("workflow_dispatch:\n    inputs:\n      version:", WORKFLOW)
         self.assertIn("type: string\n        required: false", WORKFLOW)

@@ -34,7 +34,14 @@ jobs:
       - name: Require an owner dispatch on exact main before checkout
         shell: bash
         working-directory: .
+        env:
+          JCV_PUBLIC_BINARY_BUILD: ${{ vars.JCV_PUBLIC_BINARY_BUILD }}
         run: |
+          case "${JCV_PUBLIC_BINARY_BUILD:-}" in
+            ''|enabled) ;;
+            disabled) echo 'Use the private Infra JCV build.' >&2; exit 1 ;;
+            *) exit 2 ;;
+          esac
           if [[ "$GITHUB_REPOSITORY" != Oleg520/java-collections-vizualizer || "$GITHUB_EVENT_NAME" != workflow_dispatch ||
                 "$GITHUB_ACTOR" != Oleg520 || "$GITHUB_TRIGGERING_ACTOR" != Oleg520 ]]; then
             echo 'Release requires an owner dispatch in Oleg520/java-collections-vizualizer' >&2
