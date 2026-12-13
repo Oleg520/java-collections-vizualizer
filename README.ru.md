@@ -167,6 +167,8 @@ LinkedList: до 128 узлов, значение до 128 UTF-16 code units.
 Алгоритмы адаптированы из [OpenJDK 21 HashMap.java](https://github.com/openjdk/jdk21u/blob/3f3a1f534b7f2f5be6d7ded9d9832fa9394e763c/src/java.base/share/classes/java/util/HashMap.java).
 ArrayList адаптирован из тега [jdk-21.0.5+11](https://github.com/openjdk/jdk21u/blob/jdk-21.0.5%2B11/src/java.base/share/classes/java/util/ArrayList.java).
 LinkedList адаптирован из того же тега [jdk-21.0.5+11](https://github.com/openjdk/jdk21u/blob/jdk-21.0.5%2B11/src/java.base/share/classes/java/util/LinkedList.java).
-Исходные copyright/license headers сохранены. Проект GPL-2.0; участки OpenJDK
-сохраняют Classpath exception. Подробности, перечень изменений и checksum исходника:
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [LICENSE](LICENSE).
+Самостоятельно написанные код, документация и скрипты JCV распространяются
+по MIT. Три файла на основе OpenJDK, включая изменения JCV, сохраняют
+GPL-2.0-only WITH Classpath-exception-2.0. Границы лицензий указаны в
+[LICENSE](LICENSE), источники и сведения о браузерной сборке (`/licenses.txt`)
+в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

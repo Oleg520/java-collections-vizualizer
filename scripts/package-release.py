@@ -42,6 +42,13 @@ def add_frontend_file(archive, name, content):
     archive.addfile(entry, io.BytesIO(content))
 
 
+def check_browser_notices(dist):
+    notices = dist / 'licenses.txt'
+    if (not notices.is_file() or not notices.read_text().strip()
+            or '/licenses.txt' not in (dist / 'index.html').read_text()):
+        raise ValueError('Missing browser license notices or link')
+
+
 def package_frontend(dist, destination):
     with tarfile.open(destination, 'w') as archive:
         for path in sorted(dist.rglob('*')):
@@ -84,6 +91,7 @@ def main():
     if (not (dist / 'index.html').is_file()
             or any((dist / name).exists() for name in ('404.html', '_redirects', '_worker.js', 'functions'))):
         raise ValueError('Unexpected static SPA output')
+    check_browser_notices(dist)
     (dist / 'release.json').write_text(json.dumps({'sha': sha, 'version': version}) + '\n')
     package_frontend(dist, output / 'frontend.tar')
     files = {name: (output / name).read_bytes() for name in ('backend.jar', 'frontend.tar')}

@@ -1,6 +1,9 @@
 # CI/CD Java Collections Visualizer
 
-После квалификации приватной сборки Infra и перехода CD владелец может установить `JCV_PUBLIC_BINARY_BUILD=disabled`. Публичный Build release тогда завершится до checkout, а Verify и Verify image продолжат работать на GitHub-hosted runners. [Порядок перехода](https://github.com/Oleg520/infra/issues/106)
+Публичная сборка бинарных артефактов отключена (`JCV_PUBLIC_BINARY_BUILD=disabled`).
+Verify и Verify image остаются активными. Сборка для доставки выполняется
+в приватном Infra по [согласованной схеме](https://github.com/Oleg520/infra/issues/106).
+[План по историческим дистрибутивам](HISTORICAL_DISTRIBUTIONS.md) требует отдельного разрешения.
 
 Публичный JCV выполняет продуктовые проверки и сборку на GitHub-hosted
 `ubuntu-24.04`. Операции доставки с credentials выполняются оператором
@@ -11,7 +14,7 @@
 | --- | --- | --- | --- |
 | Verify | verify.yml / verify | PR в main, включая docs-only, или manual branch | 35 мин |
 | Verify image | production-image.yml / image | manual branch | 35 мин |
-| Build release | build-release.yml / release | owner manual main, optional `version` | 35 мин |
+| Build release | build-release.yml / release | отключён до checkout | 35 мин |
 
 Для любого PR в main сверяйте effective merge SHA, actual checkout и результат
 Verify. PR с изменениями только документации проходит тот же check `verify`.
@@ -28,7 +31,7 @@ Buildx, свободное место и результат AppArmor smoke. Work
 gh workflow run production-image.yml --ref "$BRANCH"
 ```
 
-## Среда сборки
+## Среда публичных проверок и прежней сборки
 
 Все три workflow используют закреплённые SHA действий, `contents: read` и
 checkout с `persist-credentials: false`. Для Maven устанавливается Temurin 21
@@ -54,31 +57,16 @@ event, actor, triggering actor и ref перед checkout. Для доступа
 2. После согласованного merge выбрать коммит из истории main, содержащий
    поддерживаемый контракт сборки и согласованный раздел версии. С отдельного разрешения
    создать неизменяемый plain `X.Y.Z` тег на выбранном SHA.
-3. Запустить Build release из main. Поле `version` необязательное: пустое выбирает максимальный числовой X.Y.Z тег, непустое — точный тег. Адрес API
-   `https://visualizer.devport.ru` задан в release job и не требует ввода.
+3. После отдельного разрешения использовать **Build private JCV release** в Infra
+   для согласованного тега. Проверить SHA, запуск, попытку, хеши и доступность
+   обоих архивов по процедуре Infra. Публичные Releases и Actions Storage
+   исключены из этого процесса. Сохранить `/licenses.txt` вместе с SPA.
+4. Доставка и восстановление находятся в ведении оператора и требуют отдельного разрешения.
 
-   ```bash
-   gh workflow run build-release.yml -R Oleg520/java-collections-vizualizer \
-     --ref main -f version="$VERSION"
-   ```
+Контракты [versioning](VERSIONING.md), [artifacts](RELEASE_ARTIFACTS.md)
+и [image](../docker/README.md) описывают содержимое сборки.
 
-4. Проверить successful run, dispatch SHA и source SHA, точный title, имена `release-v2-VERSION-SHA-ATTEMPT`
-   и `backend-image-v2-VERSION-SHA-ATTEMPT`, хеши, срок хранения и привязку обоих ZIP. Ручные Verify и
-   Verify image доступны независимо. Build release сам выполняет нужные тесты.
-   Тег можно собрать повторно после продвижения main. Несколько версий могут
-   указывать на один SHA. Сохраняйте доступный предыдущий запуск новым
-   dispatch, если это требуется для повторного выбора старого артефакта.
-5. Доставка и восстановление находятся в ведении оператора и требуют отдельного разрешения.
-
-Старые теги можно собрать через новый main workflow, если исходник имеет совместимый контракт сборки. Неподдерживаемые теги не перемещать; использовать сохранённые артефакты или согласовать отдельный выпуск.
-
-Workflow сверяет локальный checkout, точный remote tag (включая annotated)
-и принадлежность истории main. Перед публикацией он снова проверяет тег и
-ancestry. Перемещение или удаление выбранного тега останавливает сборку.
-Контракты [versioning](VERSIONING.md),
-[artifacts](RELEASE_ARTIFACTS.md) и [image](../docker/README.md) описывают содержимое сборки.
-
-### Квалификация hosted CI
+### Историческая квалификация публичной сборки (отключена)
 
 До merge сверить успешные hosted Verify и Verify image на точном кандидате.
 Закрепление Verify как required check согласуется отдельно. Для docs-only PR

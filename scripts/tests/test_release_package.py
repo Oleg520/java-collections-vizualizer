@@ -64,6 +64,21 @@ class ReleasePackageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Unexpected precompressed frontend output'):
                 package.package_frontend(assets.parent, root / 'frontend.tar')
 
+    def test_requires_linked_browser_notices(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dist = Path(directory)
+            index = dist / 'index.html'
+            index.write_text('<link rel="license" href="/licenses.txt">')
+            with self.assertRaisesRegex(ValueError, 'browser license'):
+                package.check_browser_notices(dist)
+            (dist / 'licenses.txt').write_text('  ')
+            with self.assertRaisesRegex(ValueError, 'browser license'):
+                package.check_browser_notices(dist)
+            (dist / 'licenses.txt').write_text('Browser notices')
+            index.write_text('<html></html>')
+            with self.assertRaisesRegex(ValueError, 'browser license'):
+                package.check_browser_notices(dist)
+
     def test_identity_and_digests(self):
         manifest = package.build_manifest('a' * 40, '1.2.3', 'https://api.example.com', {'backend.jar': b'fixture'})
         self.assertEqual(7, manifest['files']['backend.jar']['size'])
@@ -81,7 +96,8 @@ class ReleasePackageTests(unittest.TestCase):
             public = root / 'frontend/public'
             dist.mkdir(parents=True)
             public.mkdir()
-            (dist / 'index.html').write_bytes(b'inert html')
+            (dist / 'index.html').write_bytes(b'<link rel="license" href="/licenses.txt">')
+            (dist / 'licenses.txt').write_bytes(b'Browser notices')
             with patch.object(package, 'ROOT', root), patch.dict(os.environ, VITE_API_URL='https://api.example.com'), \
                     patch.object(package.subprocess, 'check_output', side_effect=[
                         '1.2.3\n', 'a' * 40 + '\n', 'scripts/../backend/target/backend-1.2.3.jar\n']):
@@ -89,6 +105,7 @@ class ReleasePackageTests(unittest.TestCase):
             manifest = json.loads((root / 'release-bundle/release.json').read_text())
             self.assertEqual('1.2.3', manifest['version'])
             with tarfile.open(root / 'release-bundle/frontend.tar') as archive:
+                self.assertEqual(b'Browser notices', archive.extractfile('licenses.txt').read())
                 self.assertEqual({'sha': 'a' * 40, 'version': '1.2.3'},
                                  json.load(archive.extractfile('release.json')))
                 self.assertTrue(all(e.mtime == 0 and e.uid == e.gid == 0 for e in archive))
@@ -122,7 +139,8 @@ class ReleasePackageTests(unittest.TestCase):
             git('tag', '-a', '7.9.0', '-m', 'Annotated fixture')
             dist = root / 'frontend/dist'
             dist.mkdir(parents=True)
-            (dist / 'index.html').write_bytes(b'inert html')
+            (dist / 'index.html').write_bytes(b'<link rel="license" href="/licenses.txt">')
+            (dist / 'licenses.txt').write_bytes(b'Browser notices')
             target = root / 'backend/target'
             target.mkdir(parents=True)
             with patch.object(package, 'ROOT', root), patch.dict(os.environ, {

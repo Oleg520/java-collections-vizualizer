@@ -73,6 +73,8 @@ on page reload. Collection sizes are deliberately bounded for teaching.
 
 ## License
 
-The project is GPL-2.0. Adapted OpenJDK portions retain their original notices
-and Classpath exception. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
-for source provenance and attribution.
+Independently authored JCV code, documentation and scripts are MIT licensed.
+The three OpenJDK adaptations, including JCV changes, remain under
+GPL-2.0-only WITH Classpath-exception-2.0. See [LICENSE](LICENSE) for the
+file boundaries and [third-party notices](THIRD_PARTY_NOTICES.md) for
+provenance and browser distribution (`/licenses.txt`).

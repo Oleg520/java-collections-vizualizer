@@ -4,7 +4,12 @@ The public application repository owns product source, tests and credential-free
 builds on GitHub-hosted Ubuntu 24.04. Delivery, environment policy, credentials
 and recovery belong to the operator.
 
-## Build from a release tag
+Release builds now run in private Infra. The operator verifies private archives
+against the successful build attempt. Public binary uploads are disabled.
+See the [current procedure](CI_CD.md#выпуск) and
+[historical distribution review](HISTORICAL_DISTRIBUTIONS.md).
+
+## Legacy public build and shared archive format
 
 After review, successful PR CI and owner-approved merge, select a reviewed
 commit in main history with a supported source build contract. Create the approved
@@ -44,7 +49,7 @@ schema above remain unchanged. Image format, digest/run binding, runtime checks
 and release-identity constraints are specified in [the Java image contract](../docker/README.md).
 Both artifacts are retained in Actions for 7 days. No image is published to a registry and neither artifact deploys on build/merge.
 
-## Consumer trust boundary
+## Legacy Actions consumer trust boundary
 
 A delivery consumer must validate the GitHub repository and workflow identity,
 trusted owner manual dispatch, successful completed run, exact tag SHA and
@@ -65,14 +70,12 @@ Restarts discard in-memory sessions. Preserve known-good bundle bytes beyond
 Actions retention. For an expired build not yet deployed, dispatch a new build
 of the same approved immutable tag; do not substitute rebuilt bytes for accepted
 rollback material.
-When publishing a GitHub Release for an existing tag, attach the same verified
-`backend.jar`, `frontend.tar` and `release.json`. Production delivery is outside
-this repository.
 
 ## Static hosting and same-origin API
 
 The frontend is static output from Vite; it needs no Node.js process in production.
-**Build release** sets `VITE_API_URL` to `https://visualizer.devport.ru`
+Serve `/licenses.txt` as a static file alongside `index.html`.
+The release build sets `VITE_API_URL` to `https://visualizer.devport.ru`
 at job scope. The existing setting is compiled into JavaScript; requests then use
 `https://visualizer.devport.ru/api/v1/...`. Do not include `/api` or a trailing slash.
 The manifest records this origin so delivery can reject a bundle for another target.

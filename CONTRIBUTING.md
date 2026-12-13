@@ -38,7 +38,7 @@ protection features or changes to repository settings.
 
 Record meaningful release-impacting changes in `CHANGELOG.md` under `Unreleased` before final review. When a PR completes the agreed release scope, agree the version with the owner before final review and prepare the versioned changelog in that same PR, moving all included entries from `Unreleased` and leaving it available for subsequent changes. A separate changelog-only follow-up PR is exceptional, not routine. A prepared changelog is not evidence of a successful build or deployment. Merge, tag/build and production deployment require their existing separate explicit authorizations.
 
-Follow the [release runbook](docs/CI_CD.md#выпуск) for the public build and release process.
+Follow the [release runbook](docs/CI_CD.md#выпуск) for the private release build process.
 
 ## Verification
 

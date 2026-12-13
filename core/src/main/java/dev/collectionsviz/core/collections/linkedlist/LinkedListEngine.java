@@ -26,6 +26,8 @@
 // Modified for Java Collections Visualizer, 2026-12-10 through 2026-12-11:
 // Selected algorithms adapted with validation, node IDs, snapshots
 // and semantic trace events.
+// 2026-12-13: Clarified licensing and extended the Classpath Exception to JCV changes.
+// SPDX-License-Identifier: GPL-2.0-only WITH Classpath-exception-2.0
 package dev.collectionsviz.core.collections.linkedlist;
 
 import dev.collectionsviz.core.engine.CollectionEngine;
