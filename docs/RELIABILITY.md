@@ -6,7 +6,7 @@
 
 ## Реализованные границы
 
-- Java core исполняет алгоритмы HashMap/ArrayList и публикует неизменяемые
+- Java core исполняет алгоритмы HashMap, ArrayList и LinkedList, публикует неизменяемые
   snapshots. React воспроизводит trace без повторного исполнения команд.
 - Один Spring Boot процесс хранит движки в `SessionStore`. Блокировка сессии
   сериализует операции; `revision` обнаруживает конфликтующие изменения.
@@ -66,8 +66,6 @@ JVM даёт тот же ответ. Окончательный отказ за�
 из уже поставленного в очередь переключения. Явное повторное подключение может
 создать новый слот; неизвестный старый слот остаётся ограничен TTL.
 
-[Session lifecycle](verification/session-lifecycle.md) объясняет причину прежнего
-накопления сессий, исправление и строгий локальный регрессионный прогон.
 Перезагрузка/закрытие вкладки и потерянный ответ создания всё ещё могут оставить
 неизвестный клиенту слот до TTL. Постоянного хранилища и распределённых сессий нет.
 
@@ -91,57 +89,8 @@ IP, секреты и URL с ID не должны попадать в custom tag
 Фиксируйте hardware, JVM, квоты, p50/p95, throughput, ошибки, RSS/CPU/GC и размер
 ответов. Ожидаемые HTTP 429 являются работой защиты, а не падением сервера.
 
-[Сохранённые измерения](verification/README.md) — исторические локальные пробы,
-не доказательство ёмкости произвольного окружения. Дальнейшие воспроизводимые
-нагрузочные проверки отслеживаются в [#29](https://github.com/Oleg520/java-collections-vizualizer/issues/29).
-
-## Развитие по измерениям
-
-Сначала устраняйте утечки, повторные создания, избыточный trace и клиентские
-retries. При устойчивой перегрузке определите узкое место: алгоритм, сериализация,
-GC, число сессий или CPU. Изменение квот должно сопровождаться измерениями.
-
-Несколько backend-процессов потребуют решения маршрутизации mutable-движков,
-атомарных revision, распределённых квот и потери инстанса. Redis сам по себе
-не превращает Java engine в распределённую сессию. БД оправдана при появлении
-учётных записей или сохранённого прогресса; Kafka/Kubernetes не являются
-обязательными шагами роста учебного проекта.
-
-## Проверки изменений
-
-- Алгоритмы: сравнение с JDK, структурные инварианты и пограничные сценарии.
-- API: wire-контракт, сессии/revision, ошибки, квоты и compact encoding.
-- Frontend: Vitest transport/session/trace/layout/presentation/i18n, ручная
-  desktop/mobile приёмка, playback, accessibility и reduced motion.
-- Сборка: точная версия Git, упаковка и неизменность артефактов.
-
-Команды: [TESTING.md](TESTING.md), [VERSIONING.md](VERSIONING.md),
-[RELEASE_ARTIFACTS.md](RELEASE_ARTIFACTS.md), [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-
-## HashMap physical snapshots (Issue #55)
-
-Working snapshots address Java objects by objectId; logical id is retained across
-replacement. Every-frame graph checks and asymmetric split fixtures guard against
-aliasing. Local resource medians and reproduction are recorded in
-[verification/hashmap-physical-identity.md](verification/hashmap-physical-identity.md).
-The probe is bounded and short; it does not prove leak freedom or a universal worst
-case. The historical benchmark measured the cost of validating frame references
-during decoding. HashMap V1 requests are rejected before mutation. Backend must be upgraded before the controlled frontend; old tabs
-reload rather than retry writes or downgrade the protocol. HashMap presentation and transitions are covered by #47/#61; see the
-[local verification](verification/hashmap-visualization/README.md).
-
-## Зависимости CI
-
-Verify использует постоянный repository runner DevPort, JDK 21, Node 22,
-Python 3.12+ и кэши Maven/npm. Системный JDK 21 устанавливается
-один раз в VM; job проверяет его версию и явно задаёт JAVA_HOME. Hosted fallback
-использует setup-java. Нет установки Chromium или apt на job.
-Java Formatter удалён; Verify сохраняет проверку Prettier для изменённых frontend-файлов.
-Job ограничена 35 минутами, Maven verify — 15. Сбой сети остаётся
-ошибкой; лимиты не повышаются без измерений и разрешения владельца.
-Docker/AppArmor проверяются отдельным Verify image. Граница доверия и маршруты:
-[CI/CD](CI_CD.md).
+См. [проверки](TESTING.md), [контракт выпуска](RELEASE_ARTIFACTS.md)
+и [CI/CD](CI_CD.md).
 
 ## Локаль и состояние (#9)
 
@@ -151,7 +100,7 @@ RU/EN переключается в представлении без API-зап
 команды принимается один раз с прежней revision-семантикой; открытая ошибка и
 cooldown переводятся без повторного запроса.
 
-После #76 сохранены unit/contract проверки каталогов и ошибок; сохранение
+Автотесты проверяют каталоги и ошибки. Сохранение
 mounted UI state при переключении проверяется вручную (см. [TESTING](TESTING.md)).
 Каталоги проверяются на совпадение ключей/параметров. Отсутствующий статический
 перевод имеет безопасный текст выбранного языка; неизвестное событие или причина
@@ -162,7 +111,7 @@ localStorage может быть недоступен: язык работает
 Существующие TTL, ограничения запросов и правила восстановления остаются прежними.
 
 
-### Сценарии и граница фиксации
+## Сценарии и граница фиксации
 
 Каталог проходит preflight при запуске. Сценарий занимает один рабочий слот
 и фиксирует одну revision после успешного выполнения всех команд. Неожиданное
