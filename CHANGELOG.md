@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.5.2
+
+- License independent JCV work under MIT, preserve GPLv2 with the Classpath
+  Exception for OpenJDK adaptations and include browser distribution notices
+  ([#115](https://github.com/Oleg520/java-collections-vizualizer/issues/115)).
+
 - Allow the owner to retire public CI binary builds after the private Infra
   build is qualified ([Infra #106](https://github.com/Oleg520/infra/issues/106)).
 

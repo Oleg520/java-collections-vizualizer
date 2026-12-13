@@ -1,98 +1,46 @@
 # Verified release artifacts
 
-The public application repository owns product source, tests and credential-free
-builds on GitHub-hosted Ubuntu 24.04. Delivery, environment policy, credentials
-and recovery belong to the operator.
+The [private release build](CI_CD.md#выпуск) produces two ZIP archives from
+one [tagged JCV commit](VERSIONING.md). Infra stores them privately and
+binds their sizes and SHA-256 digests to the successful build attempt.
 
-## Build from a release tag
+| Archive | File | Contract |
+| --- | --- | --- |
+| `release.zip` | `backend.jar` | Tested Spring Boot executable with the tag version in build-info |
+| | `frontend.tar` | Static Vite output including `index.html`, `licenses.txt`, assets and a `release.json` marker with the source SHA and version |
+| | `release.json` | Schema 1 manifest with repository, full source SHA, version, API origin, sizes and SHA-256 digests of the JAR and TAR |
+| `image.zip` | `image.tar.gz` | Verified Linux/amd64 [Java image](../docker/README.md#artifact-contract) containing the same JAR |
+| | `image.json` | Image metadata binding the archive to the JAR, original release manifest and build attempt |
 
-After review, successful PR CI and owner-approved merge, select a reviewed
-commit in main history with a supported source build contract. Create the approved
-plain `X.Y.Z` tag and keep it fixed to that commit. The repository owner
-dispatches **Build release** from literal main with optional `version`
-(blank = numerically greatest plain X.Y.Z tag). The release job fixes the public HTTPS
-origin to `https://visualizer.devport.ru`; no manual input is needed.
-The build pins the selected tag's source SHA and checks main ancestry of both source and dispatch SHA independently. Other tags on the same commit and earlier successful builds are
-allowed. [Version rules](VERSIONING.md) · [Release procedure](CI_CD.md#выпуск)
+## Verification and retention
 
-The job runs Python fixtures, Maven clean verify with Temurin 21, TypeScript/Vite and frontend
-unit tests, builds assets for the configured origin and smokes the image made
-from the tested JAR. It rechecks the remote tag before publishing both
-artifacts.
+Before delivery, verify the trusted workflow, run and attempt, tag target and
+source commit ancestry on `main`. Check both archive digests and the file
+digests in their manifests. Match the JAR version, frontend marker, API origin
+and image metadata to the selected release. Reject mixed attempts, unsafe
+paths, duplicate entries and oversized archives. Treat downloaded files as data.
 
-| File | Contract |
-| --- | --- |
-| backend.jar | Exact verified executable JAR; build-info version equals the tag |
-| frontend.tar | Static dist files; no symlinks/functions/workers or SPA-breaking 404 |
-| release.json | Schema 1, repository, full SHA, version, API origin, file sizes and SHA-256 |
-
-The bundle name is `release-v2-VERSION-SHA-ATTEMPT`, retained for 7 days. Frontend includes a
-small /release.json marker containing SHA/version for delivery verification.
-JavaScript and CSS under `assets/` are packaged alongside `.gz` and `.zst`
-representations of the same bytes. The packager uses timestamp-free gzip and
-single-threaded `zstd` with fixed settings. All variants share the provenance
-and digest of `frontend.tar`. Preserve the original tar for delivery and
-recovery. When updating compression tools, check byte compatibility for
-retained content-hashed assets.
-The packager normalizes tar timestamps/ownership and the Maven workflow fixes
-outputTimestamp to the source commit timestamp. Do not assume independently
-rebuilt bytes are interchangeable: preserve the original verified bundle.
-
-The same release run also packages that exact tested JAR into a separately
-verifiable `backend-image-v2-VERSION-SHA-ATTEMPT` artifact. The three-entry release ZIP and
-schema above remain unchanged. Image format, digest/run binding, runtime checks
-and release-identity constraints are specified in [the Java image contract](../docker/README.md).
-Both artifacts are retained in Actions for 7 days. No image is published to a registry and neither artifact deploys on build/merge.
-
-## Consumer trust boundary
-
-A delivery consumer must validate the GitHub repository and workflow identity,
-trusted owner manual dispatch, successful completed run, exact tag SHA and
-main ancestry. UI builds use the exact title `Build release refs/heads/main (tag source v2)` and bind both source-qualified artifact names and manifest source identity to the actual dispatch run and attempt. Historical exact-tag builds retain the `Build release refs/tags/X.Y.Z` title and old attempt-qualified names. Retained main-dispatched builds use `release-SHA` and
-`backend-image-SHA` with the existing legacy provenance checks. Reject
-PR/fork/failed/expired/ambiguous artifacts.
-
-Verify the download against GitHub's artifact archive digest and then each file
-against release.json. Enforce bounded expansion, regular files, safe paths and
-no duplicate names; treat all bytes as data. Check frontend API origin against
-the destination environment and JAR/marker version against the selected tag.
-Production credentials must never execute downloaded source, npm hooks or shell
-scripts. Build and delivery run with separate privileges.
-
-Consumers must keep the preceding frontend and already-open tabs compatible
-with a backend update. Version equality alone does not prove API compatibility.
-Restarts discard in-memory sessions. Preserve known-good bundle bytes beyond
-Actions retention. For an expired build not yet deployed, dispatch a new build
-of the same approved immutable tag; do not substitute rebuilt bytes for accepted
-rollback material.
-When publishing a GitHub Release for an existing tag, attach the same verified
-`backend.jar`, `frontend.tar` and `release.json`. Production delivery is outside
-this repository.
+Preserve the exact accepted archives, metadata and receipts for the current
+and previous releases. Rollback uses the retained host transaction and files.
+Recovery uses independently verified off-host copies. Rebuilding the same tag
+does not guarantee identical bytes.
 
 ## Static hosting and same-origin API
 
-The frontend is static output from Vite; it needs no Node.js process in production.
-**Build release** sets `VITE_API_URL` to `https://visualizer.devport.ru`
-at job scope. The existing setting is compiled into JavaScript; requests then use
-`https://visualizer.devport.ru/api/v1/...`. Do not include `/api` or a trailing slash.
-The manifest records this origin so delivery can reject a bundle for another target.
-Changing a server environment variable cannot rewrite an already built frontend.
-Older tags retain their original workflow inputs, including `api_origin` where required.
+The release build embeds `VITE_API_URL=https://visualizer.devport.ru` in
+JavaScript. Changing the origin requires rebuilding the frontend. For
+[local development](../README.md#quick-start), an empty value uses Vite's
+`/api` proxy.
 
-The operator serves `dist`, routes `/api` and `/api/*` to Java **without stripping
-the path**, and returns `index.html` for SPA navigation. Keep API, `/release.json`,
-and `/assets/*` outside the SPA fallback: missing assets/API must not return HTML.
-Cache content-hashed assets immutably; revalidate HTML and disable caching for
-`/release.json` and API responses. Hosting owns these headers; no Pages publishing
-tool, `_headers` file, worker or functions are needed.
-
-Keep preceding content-hashed assets available for open tabs and rollback.
-Add the exact public site origin to backend `ALLOWED_ORIGINS`; the HTTPS origin
-can still need explicit allowance when Java receives HTTP from the local proxy.
-Retain previous allowed origins only for an agreed transition period. Wildcard
-CORS is not supported. Never expose the separate management listener.
-
-For local development, empty `VITE_API_URL` uses Vite's existing `/api` proxy.
-That proxy is not included in production `dist`. Local builds need no hosting
-account, credentials or environment file. See [local startup](../README.md#quick-start),
-[API security](API_SECURITY.md) and [diagnostics](OBSERVABILITY.md).
+- Serve `/licenses.txt` and `/release.json` as static files. Use `index.html`
+  as a fallback only for SPA navigation. Missing assets and API routes must
+  never return the SPA.
+- Forward `/api` and `/api/*` to Java with the path intact. Set the exact
+  public origin in `ALLOWED_ORIGINS` and keep the management listener private.
+  See [API security](API_SECURITY.md) and [diagnostics](OBSERVABILITY.md).
+- Revalidate HTML, disable caching for the release marker and API responses,
+  and cache content-hashed assets immutably. The TAR includes gzip and Zstandard
+  copies of JavaScript and CSS under `assets/`. Check byte compatibility of
+  retained assets when changing compression tools.
+- Keep previous assets available and maintain API compatibility for open tabs
+  during updates and rollback. Backend restarts discard in-memory sessions.
