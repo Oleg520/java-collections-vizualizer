@@ -14,7 +14,11 @@ tests and browser visualizations are independently written. They call the adapte
 algorithms, compare results or explain formulas and replay data. They do not
 incorporate the OpenJDK implementation. Dependencies retain their own licenses.
 Review the actual contents before distributing any JAR or image externally.
-See the [historical distribution review](docs/HISTORICAL_DISTRIBUTIONS.md).
+
+For source or license notices for an earlier binary, contact the maintainer
+through [issue #115](https://github.com/Oleg520/java-collections-vizualizer/issues/115)
+with the version and artifact name, if known. Earlier distributions retain
+their applicable terms.
 
 ## HashMap
 

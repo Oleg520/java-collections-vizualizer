@@ -34,12 +34,8 @@ These tests create sessions only in their own disposable backend.
 
 ## Artifact contract
 
-The repository owner dispatches **Build release** from main on GitHub-hosted
-Ubuntu 24.04. The selected tag supplies the version for the tested JAR, frontend
-marker and image metadata. Each successful attempt publishes two ZIPs retained
-for 7 days. `release-v2-VERSION-SHA-ATTEMPT` contains `backend.jar`,
-`frontend.tar` and `release.json` with schema 1.
-`backend-image-v2-VERSION-SHA-ATTEMPT` contains the following files.
+The [private release build](../docs/CI_CD.md#выпуск) uses the same tested JAR
+for the image and `release.zip`. The accompanying `image.zip` contains two files.
 
 - `image.tar.gz`: docker-save bytes compressed with deterministic gzip timestamp.
 - `image.json`: schema 1, repository, full `sha`, JAR build `version`,
@@ -53,44 +49,6 @@ supported. After loading, record the target-local ID and require the running
 container to use it; verify config/source/JAR binding as well as the archive digest.
 Base defaults (including its maintainer labels) are not application provenance.
 
-Consumers verify both GitHub ZIP digests and bind the pair to the same
-successful trusted repository, workflow, owner dispatch, run, attempt and SHA.
-Current UI builds use the exact `display_title`
-`Build release refs/heads/main (tag source v2)`. Consumers also resolve the
-exact tag, verify main ancestry, match the image metadata to the original
-bundle manifest and JAR, and recheck provenance before privileged activation.
-
-Legacy exact-tag builds use the `Build release refs/tags/X.Y.Z` title and
-attempt-qualified names. Legacy SHA-only main-dispatched builds use
-`release-SHA` and `backend-image-SHA`. For legacy reruns, both ZIPs must
-have been created after the selected
-attempt started and the image metadata must bind that attempt to the bundle.
-
-Repeat builds are allowed. Automatic selection ranks eligible successful runs
-by run number and attempt. An explicit `build_run_id` pins its current attempt.
-A rerun is eligible when both archives belong to that attempt. Automatic
-selection may skip a clearly missing or expired pair. Mixed or ambiguous
-attempt evidence, corrupt bytes or drift during verification stop selection
-without fallback. Use a new dispatch when an earlier build must stay
-independently selectable. Rollback follows retained deployment receipts.
-[Release artifact contract](../docs/RELEASE_ARTIFACTS.md)
-
-Verify image checks the same platform-specific Docker save and config identity
-and requires enforced AppArmor on the GitHub-hosted runner. Routine PR Verify
-covers application tests. Keep original current and previous bundles, images
-and metadata beyond the artifact retention period for recovery.
-Future image rebuilds/base updates are separately reviewed immutable artifacts.
-
-Runtime policy and delivery/recovery belong to the operator. A single-instance
-restart loses in-memory sessions; health status is not automatic rollback.
-An image does not make frontend/backend switching atomic. Preserve previous
-hashed frontend assets and compatibility with old tabs during updates/recovery.
-
-## Release identity before first activation
-
-An operator must explicitly select the first eligible version after review.
-A technical patch is safe only if the
-source diff from the last product release contains packaging/operations changes
-and no unshipped product scope. Otherwise stop and agree a truthful version or a
-separately verified source-artifact handoff. Do not silently retag an existing SHA
-or label unreleased product features as a packaging-only patch.
+Follow the [release artifact contract](../docs/RELEASE_ARTIFACTS.md#verification-and-retention)
+to verify and retain the archive pair. Match the image metadata against the
+original `release.json` bytes and JAR before activation.
